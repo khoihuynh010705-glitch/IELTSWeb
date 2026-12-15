@@ -1,8 +1,8 @@
 # HANDOFF — Đánh giá UI/UX website RISE IELTS
 
-Cập nhật: 15/12/2026 (lần 3, vòng 1 mockup) · Nhánh: `claude/exciting-bell-7du7m6` (tách từ `claude/pensive-pascal-zt72np`; repo `khoihuynh010705-glitch/IELTSWeb`)
+Cập nhật: 15/12/2026 (lần 4, chuyển phiên giữa lúc sửa Nghe chép) · Nhánh: `claude/exciting-bell-7du7m6` (tách từ `claude/pensive-pascal-zt72np`; repo `khoihuynh010705-glitch/IELTSWeb`)
 
-> Phiên mới: đọc file này, rồi `README.md` (mục lục và bảng phân công), rồi `docs/BOI_CANH.md`. Không cần đánh giá lại từ đầu.
+> Phiên mới: **làm tiếp mục 10 trước** (yêu cầu mới cho Nghe chép, chưa làm). Đọc file này, rồi `README.md` (mục lục và bảng phân công), rồi `docs/BOI_CANH.md`. Không cần đánh giá lại từ đầu.
 
 ## 1. Bối cảnh
 - **Website:** https://riseielts.com, hệ thống học IELTS có 2 vai:
@@ -124,6 +124,12 @@ Cập nhật: 15/12/2026 (lần 3, vòng 1 mockup) · Nhánh: `claude/exciting-b
 - Mục lục sinh từ JSON `#mock` của từng trang. Thêm trang thì cập nhật bảng trong `mockups/index.html` theo cùng mẫu.
 
 **Link riêng tư:** đã đăng một bản mockup lên claude.ai (riêng tư, xin link từ chủ dự án). Bản link dùng logo tạm (khung "LOGO") và thư mục `chung/` thay cho `_chung/`, vì máy chủ không nhận tên bắt đầu bằng `_`. Bản trong repo giữ logo thật.
+Đăng lại bản mới:
+1. Chép `mockups/` ra thư mục tạm.
+2. Thay `_chung/logo.js` bằng khung "LOGO".
+3. Bỏ chữ "RISE IELTS" và "riseielts.com" trong tiêu đề, aria-label và chú thích.
+4. Đổi `_chung` thành `chung` (tên thư mục và mọi đường dẫn).
+5. Đăng lại bằng `publish_files` vào đúng artifact cũ. Tìm artifact bằng `list_artifacts` với từ khóa "Mockup vòng 1".
 
 **Đã kiểm tra:**
 - Mở hết 35 trang và 73 trạng thái bằng Playwright: không lỗi JS, không link hỏng, nút nào cũng có tên.
@@ -136,3 +142,37 @@ Cập nhật: 15/12/2026 (lần 3, vòng 1 mockup) · Nhánh: `claude/exciting-b
 - Tự dò mốc giờ cho nghe chép.
 - Nút "Thu hồi gia hạn" ở C14 là đề xuất thêm, cần chốt.
 - Ghi chú bôi đen trên bản dịch (C13) cần IT đánh giá.
+
+## 10. VIỆC ĐANG DỞ: yêu cầu mới của chủ dự án cho Nghe chép (chưa làm)
+Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng tính năng Nghe chép chính tả (Dictation)". Phiên trước chưa sửa gì theo yêu cầu này. Tin nhắn bắt đầu bằng mục "B.", nên có thể còn một mục "A." chưa gửi: hỏi lại chủ dự án.
+
+**Yêu cầu (chép theo lời chủ dự án):**
+1. **Phím tắt, làm hết bằng bàn phím:**
+   - Gõ xong nhấn `Enter` lần 1 để kiểm tra đáp án.
+   - Nếu đúng, nhấn `Enter` lần 2 để sang câu tiếp theo và **tự phát audio câu mới**. Số lần tự phát chỉnh được.
+   - Mọi thao tác nghe và chuyển câu đều làm được bằng phím tắt, không cần chuột.
+2. **Bố cục 2 khung:**
+   - Khung trên: các câu đã chép đúng nối tiếp nhau thành đoạn văn.
+   - Khung dưới: ô nhập của câu hiện tại.
+3. **Đếm lượt nghe và gợi ý:**
+   - Cứ 10 lần nghe mà chưa điền đúng thì tự mở một gợi ý. Lặp lại tới khi làm được.
+   - Học viên bấm bỏ qua, hoặc nghe tới 50 lần (đã nhận 5 gợi ý) mà vẫn chưa xong: câu đó tự đánh dấu **Chưa hoàn thành**.
+
+**Cần sửa ở đâu:**
+- `mockups/B17-nghe-chep/index.html`. Đang có:
+  - Enter kiểm tra rồi Enter sang câu sau, nhưng sang câu **không tự phát**;
+  - nút "Gợi ý 1 từ" bấm tay, nghe lại không giới hạn và không có mốc 10/50;
+  - bố cục: thẻ câu hiện tại ở trên, danh sách "Các câu đã chép" ở dưới (ngược với yêu cầu, và là danh sách chứ không phải đoạn văn);
+  - câu sai vẫn sang được câu sau, chấm theo % từ.
+
+  Cập nhật luôn danh sách mã trong JSON `#mock`, trạng thái mẫu (ví dụ: đang nghe lần 10 tự mở gợi ý, câu Chưa hoàn thành), và màn kết quả (đếm câu Chưa hoàn thành).
+- `tasks/hoc-vien/B17-nghe-chep.md`: thay các mục HV-NC-1 đến HV-NC-4 bằng yêu cầu trên.
+- Có thể cả `mockups/C17-soan-nghe-chep/index.html` và `tasks/giao-vien/C17-soan-nghe-chep.md`, nếu giáo viên là người đặt số lần tự phát, mốc 10 lần và mốc 50 lần.
+- Bản link riêng tư (logo tạm, thư mục `chung/`) phải đăng lại sau khi sửa. Cách dựng bản này ở mục 9.
+
+**Chưa rõ, nên hỏi chủ dự án trước khi làm:**
+- "Đúng" là đúng 100% các từ của câu, hay đạt một ngưỡng? Nếu sai thì Enter lần 2 làm gì: ở lại sửa?
+- Số lần tự phát do học viên tự chỉnh trong bài, hay giáo viên đặt ở C17? Mặc định mấy lần?
+- Gợi ý mở theo cách nào: một từ tiếp theo, chữ cái đầu mỗi từ, hay cả câu? Còn giữ nút gợi ý bấm tay không?
+- Câu Chưa hoàn thành tính điểm thế nào, và có quay lại làm được không?
+- Phím tắt cụ thể cho nghe lại, chậm lại, bỏ qua (hiện có `Ctrl + Space` để nghe lại).
