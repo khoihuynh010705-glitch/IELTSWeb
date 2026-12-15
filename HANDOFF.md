@@ -223,4 +223,4 @@ Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng 
 - Bài chỉ tính **Hoàn thành khi đạt ≥ 70%**, cố định cho mọi loại bài (Luyện đề, Dịch bài: từ 7/10 điểm, Nghe chép: ≥ 70% số câu, thay cho 80% trước đây). Giáo viên không đổi ngưỡng ở C11.
 - Quá hạn mà không có đơn: +1 điểm phạt, bài vẫn nằm ở "Cần làm" cho tới khi đạt 70%.
 - Mockup đã đổi theo: toàn bộ chữ "gia hạn" thành "đơn xin nộp muộn" (B05, B06, B14, C01, C02, C04, C12, C14, C15, menu giáo viên); B05 có khung quy định đầu trang; C11 bỏ ô chọn ngưỡng; B17/C17/C07 đổi 80% thành 70%. Tên thư mục (B12-gia-han, C14-gia-han) giữ nguyên để không gãy link.
-- Link riêng tư chưa đăng lại sau thay đổi này.
+- Chủ dự án xác nhận 70% cho Nghe chép. Link riêng tư đã đăng lại sau thay đổi này.
