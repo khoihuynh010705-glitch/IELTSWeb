@@ -9,7 +9,7 @@ Tài liệu mô tả **website đang chạy hiện nay (chưa sửa gì)**, theo
 - Dữ liệu thử đang có: 1 khóa "IR221226 — Advanced IELTS Listening & Reading" (trạng thái *Sắp mở*), 1 học viên "Demo 1", 7 phiên bản đề Reading "Huhu…" (1 câu), 1 bài giao đã hết hạn.
 
 ## Những gì chưa quét được lần này (ghi rõ để khỏi hiểu nhầm)
-- **Phòng thi (`/student/exam/:id`, màn làm bài có đồng hồ).** Vào được phòng thi nghĩa là bắt đầu một lượt làm bài mới, tạo dữ liệu thật cho "Demo 1", nên chưa chụp lần này. Mô tả phòng thi lấy từ lần đánh giá trước: xem `tasks/hoc-vien/B09-phong-thi.md`. Cần chủ dự án đồng ý trước khi chụp.
+- **Phòng thi từ bài tập được giao** (vào bằng "Mở Phòng thi CBT"): đồng hồ ở đó khác phòng thi luyện tự do (xem L4b). Chưa chụp riêng.
 - **Các hành động ghi dữ liệu thật:** gửi form gia hạn/góp ý/đổi mật khẩu có nội dung, tạo khóa, lên lịch buổi học, giao bài, xuất bản/gỡ/xóa đề, ghi danh/rút học viên. Với giáo viên, báo lỗi khi bấm gửi form trống ở trang giao bài, tạo khóa và tạo đề cũng chưa chụp lại lần này (đã có mô tả ở `tasks/`).
 - **Đáp án mở khóa, luyện dịch, chấm bài dịch:** cần một đề có đáp án đúng để học viên đạt ≥ 70%.
 - Ảnh của lần quét đầu đã mất; bộ ảnh này là bộ mới.
@@ -45,6 +45,22 @@ Menu trái (11 mục, 3 nhóm): **Học tập** (Tổng quan, Lịch học, Khó
 4. Bấm một thẻ đề → `/student/practice/:id` **[HV-13-practice-detail]** (**[HV-14-practice-detail-part]** là đề khác). Trang có: tên đề, "IELTS Reading", phiên bản, hộp "Luyện từng phần (Part Practice)", danh sách cấu trúc "Passage 1 · 20p", một lựa chọn radio duy nhất, và hai nút: **"Đọc & Học từ vựng (Không tính giờ)"** và **"Bắt đầu luyện Part đã chọn"**.
 5. "Bắt đầu luyện Part đã chọn" → vào Phòng thi (chưa chụp, xem phần "Chưa quét được").
 6. "Đọc & Học từ vựng" → chế độ đọc không tính giờ, lồng trong trang chi tiết đề; có thể lưu từ vào Sổ từ vựng (L8). Chưa chụp lại lần này.
+
+## L4b. Phòng thi (`/student/exam/:id`), chụp ngày 15/12/2026 16:41
+Vào từ "Bắt đầu luyện Part đã chọn" ở L4. **Mỗi lần vào là tạo một lượt làm bài mới** và đồng hồ chạy ngay (đề 20 phút hiện 19:58). Phòng thi là màn riêng, không có menu trái.
+1. **Màn đầu** **[HV-40-exam-room-initial]**. Thanh trên: nút "Thoát phòng thi"; nhãn "Reading" và "Part Practice"; tên đề; chữ "Tự động lưu mỗi khi nhập"; thanh tiến độ và chữ "0/1 câu (0%)" (bị xuống 3 dòng); đồng hồ đếm ngược; nút chế độ tối; nút "Nộp bài". Thanh công cụ: tab "PASSAGE 1 0/1", nút Highlight, "Chữ lớn hơn", bộ chia khung 45/55 · 50/50 · 60/40. Thân trang chia hai khung: bài đọc bên trái, câu hỏi bên phải ("Nhóm câu 1", "TRUE / FALSE / NOT GIVEN", câu 1, nút "Gắn cờ", 3 lựa chọn). Dưới cùng: thanh số câu "P1 [1]".
+2. **Highlight:** phải bấm nút Highlight để bật (nút đổi màu vàng, xuất hiện thêm nút "Xóa highlight") **[HV-41-highlight-on]**, rồi bôi đen chữ trong bài đọc thì chữ được tô vàng **[HV-42-select-text-highlight]**. Công cụ **hoạt động**, chỉ là phải bật trước.
+3. **Chữ lớn hơn:** bấm thì cỡ chữ tăng và nút đổi thành "Cỡ chữ chuẩn" **[HV-43-font-larger]**.
+4. **Chia khung:** 45/55 **[HV-44-split-45-55]**, 60/40 **[HV-45-split-60-40]**, 50/50 là mặc định.
+5. **Trả lời:** bấm một lựa chọn (đây là câu T/F/NG, có nhãn lặp "NOT_GIVEN NOT GIVEN") **[HV-46-answer-selected]**. Hệ thống tự lưu, chữ đổi thành "Đã lưu lúc 16:41:37", tiến độ thành "1/1 câu (100%)", ô số câu ở dưới đổi màu.
+6. **Gắn cờ:** bấm "Gắn cờ" → đổi thành "Đã gắn cờ" (viền cam), ô số câu ở dưới có chấm cam **[HV-47-flag-question]**.
+7. **Chế độ tối trong phòng thi** **[HV-48-exam-dark]**.
+8. **Nộp bài:** bấm "Nộp bài" → hộp "Xác nhận nộp bài thi" với 3 số (Đã trả lời / Bỏ trống / Đang gắn cờ) và nút "Tiếp tục làm bài" / "Xác nhận nộp bài" **[HV-49-submit-dialog]**. Xác nhận → máy chủ chấm điểm và khóa chỉnh sửa, chuyển sang trang kết quả (L5). Lần chụp này **chưa bấm xác nhận**.
+9. **Thoát phòng thi:** bấm là thoát ngay về thư viện đề, **không hỏi xác nhận**, lượt làm vẫn ở trạng thái đang làm, chưa nộp **[HV-50-exit-no-confirm]**.
+10. Đồng hồ: vào từ luyện tự do hiện đủ 19:58 (đề 20 phút). Lần đánh giá trước, vào từ bài tập chỉ còn 04:56; chưa rõ nguyên nhân (có thể đồng hồ tính theo hạn nộp hoặc theo lượt đang làm dở).
+
+### Chế độ "Đọc & Học từ vựng" (không tính giờ)
+Bấm nút này ở trang chi tiết đề (L4) → bên dưới trang chi tiết mở khung "Chế độ Luyện tập Reading & Sổ tay từ vựng (Không tính giờ)" **[HV-51-reading-mode]**: nút "Đóng chế độ Đọc & Học từ vựng", dòng hướng dẫn "Bôi đen từ bất kỳ…", cùng thanh công cụ như phòng thi (có thêm nút "Sổ từ vựng" kèm số từ). Bôi đen một từ thì hiện nút nổi "Lưu vào sổ từ" **[HV-52-reading-select-word]** (lần chụp **không** bấm lưu). Trang có hai thanh cuộn vì khung này lồng trong trang chi tiết.
 
 ## L5. Xem kết quả
 1. Từ "Lượt thi gần đây" bấm "Xem kết quả" → `/student/exam/:id/result` **[HV-15-result-1]**, **[HV-16-result-2]**.

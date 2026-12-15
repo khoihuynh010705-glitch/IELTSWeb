@@ -24,3 +24,6 @@
 - **Giáo viên:** đề "Huhu (v3) (v5) (v6)" (mã `6b20b716…`) **đã bị xuất bản**. Nút "Xuất bản" không hỏi xác nhận, xem `GV-KD-3`. Thử gỡ bằng "Lưu bản nháp" thì đề vẫn ở trạng thái xuất bản, chỉ tăng lên v7 (xem `GV-SD-5`). Hiện học viên thấy đề này trong Thư viện luyện thi. Giao diện không có cách gỡ xuất bản (xem `GV-KD-5`), chỉ còn cách xóa đề.
 
 ---
+
+### Dữ liệu thay đổi thêm ngày 15/12/2026 (lượt chụp phòng thi)
+- Học viên Demo 1: thêm **1 lượt làm bài đang dở, chưa nộp** (mã lượt `6b210b2feec531b98e80f001`, đề "Huhu (v3) (v5) (v6)" v7, luyện Part): đã chọn đáp án "NOT GIVEN", gắn cờ, tô highlight một đoạn. Chưa nộp nên chưa tính điểm. Không có thay đổi dữ liệu nào khác (chưa lưu từ vựng, chưa gửi form).

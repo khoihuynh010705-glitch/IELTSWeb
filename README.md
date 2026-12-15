@@ -75,6 +75,6 @@ Mỗi người hoặc agent nhận **một dòng** để không đè file của 
 - **B9, B10:** phòng thi và kết quả dùng chung cách định dạng giờ và bảng quy đổi band.
 
 ## Ảnh chụp và mô tả luồng
-- [`docs/LUONG_HOAT_DONG.md`](docs/LUONG_HOAT_DONG.md): mô tả từng bước của 11 luồng học viên và 9 luồng giáo viên trên website hiện tại, kèm tên ảnh. Có phần ghi rõ những gì chưa quét được.
+- [`docs/LUONG_HOAT_DONG.md`](docs/LUONG_HOAT_DONG.md): mô tả từng bước của các luồng học viên (gồm phòng thi) và giáo viên trên website hiện tại, kèm tên ảnh. Có phần ghi rõ những gì chưa quét được.
 - `screenshots/hoc-vien/`, `screenshots/giao-vien/`: ảnh chụp 1440×900 (toàn trang) của từng trang và trạng thái (hộp thoại, báo lỗi, Ctrl K, chế độ tối, menu thu gọn). Email đã được che.
 - `snapshots/`: văn bản và danh sách link của từng trang (JSON), để agent đọc không cần mở ảnh.
