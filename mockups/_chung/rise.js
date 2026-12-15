@@ -68,16 +68,15 @@ const go=(code,hash='')=>`../${F[code]}/index.html${hash?'#'+hash:''}`;
 
 const ROLE={
 hv:{name:'Lê Minh Anh',portal:'Cổng học viên',
-  nav:[[null,[['B02','Tổng quan','grid'],['B05','Bài tập','clip',1],['B07','Luyện thi','target'],['B03','Lịch học','cal'],['B11','Sổ từ vựng','book']]]],
+  nav:[[null,[['B02','Tổng quan','grid'],['B05','Bài tập','clip',1],['B07','Luyện thi','target'],['B03','Lịch học','cal']]]],
   menu:[['B16','Hồ sơ','user'],['B15','Góp ý ẩn danh','msg']],
   bell:[['B06','Bài tập sắp hết hạn: Reading 01 · Rooftop farming','Hạn 10:23 16/12. Bạn đang có 4/8 câu, cần 6/8 để đạt.','Hôm nay, 10:00','clock',1],
         ['B06','Đã gia hạn Reading 01 · Rooftop farming','Hạn mới 10:23 16/12/2026. Điểm phạt trễ hạn đã được gỡ.','Hôm nay, 10:22','check',1],
         ['B03','Lịch học khóa IR221226','Buổi đầu tiên: Thứ 3, 22/12 lúc 21:00.','Hôm qua, 09:15','cal',0]],
   bellAll:'B14',
-  cmd:[['Trang',[['B02','Tổng quan','grid'],['B05','Bài tập','clip'],['B07','Luyện thi','target'],['B03','Lịch học','cal'],['B11','Sổ từ vựng','book'],['B14','Thông báo','bell'],['B13','Điểm phạt','shield'],['B12','Xin gia hạn','clock'],['B16','Hồ sơ','user'],['B15','Góp ý ẩn danh','msg']]],
+  cmd:[['Trang',[['B02','Tổng quan','grid'],['B05','Bài tập','clip'],['B07','Luyện thi','target'],['B03','Lịch học','cal'],['B14','Thông báo','bell'],['B13','Điểm phạt','shield'],['B12','Xin gia hạn','clock'],['B16','Hồ sơ','user'],['B15','Góp ý ẩn danh','msg']]],
        ['Bài tập',[['B06','Reading 01 · Rooftop farming','clip','Cần làm lại · hạn 16/12'],['B06','Reading 02 · Coral reefs','clip','Chưa làm · hạn 18/12'],['B17','Nghe chép · Campus tour','clip','Chưa làm · hạn 17/12'],['B05','Listening 01 · Campus tour','clip','Sắp mở 19/12']]],
-       ['Đề luyện thi',[['B08','Reading 03 · Urban heat islands','target','Độ khó: band 6.5'],['B08','Reading 04 · Sleep and memory','target','Độ khó: band 7.0'],['B08','Reading Full Test 01','target','3 passage · 40 câu']]],
-       ['Từ vựng',[['B11','hydroponic','book','thủy canh'],['B11','modest','book','khiêm tốn, không đáng kể'],['B11','novelty','book','điều mới lạ']]]]},
+       ['Đề luyện thi',[['B08','Reading 03 · Urban heat islands','target','Độ khó: band 6.5'],['B08','Reading 04 · Sleep and memory','target','Độ khó: band 7.0'],['B08','Reading Full Test 01','target','3 passage · 40 câu']]]]},
 gv:{name:'Trần Thu Hà',portal:'Cổng giảng viên',
   nav:[['Lớp học',[['C01','Tổng quan','grid'],['C02','Lịch dạy','cal'],['C03','Học viên','users'],['C05','Khóa học','layers'],['C14','Gia hạn','clock',1]]],
        ['Đề thi và bài tập',[['C07','Kho đề','library'],['C12','Bài tập đã giao','send'],['C13','Chấm bài dịch','lang',2]]]],
@@ -260,14 +259,14 @@ function darkInit(){
 /* ---------- Tìm nhanh Ctrl K (A-14): trang và nội dung, chia nhóm ---------- */
 function cmdk(C){
   const d=document.createElement('dialog');d.className='cmdk';d.setAttribute('aria-label','Tìm nhanh');
-  d.innerHTML=`<div class="q">${ic('search')}<input type="text" placeholder="Tìm trang, bài tập, đề, từ vựng${C===ROLE.gv?', học viên':''}" aria-label="Từ khóa" role="combobox" aria-expanded="true" aria-controls="cmdk-res"><kbd class="small muted">Esc</kbd></div><div class="res" id="cmdk-res" role="listbox"></div>`;
+  d.innerHTML=`<div class="q">${ic('search')}<input type="text" placeholder="Tìm trang, bài tập, đề${C===ROLE.gv?', học viên':''}" aria-label="Từ khóa" role="combobox" aria-expanded="true" aria-controls="cmdk-res"><kbd class="small muted">Esc</kbd></div><div class="res" id="cmdk-res" role="listbox"></div>`;
   document.body.append(d);
   const inp=$('input',d),res=$('.res',d),norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
   let idx=0;
   const draw=()=>{const q=norm(inp.value.trim());let n=0;
     const html=C.cmd.map(([g,items])=>{const f=items.filter(x=>!q||norm(x[1]+' '+(x[3]||'')).includes(q));if(!f.length)return '';
       return `<div class="g">${g}</div>`+f.map(x=>`<a role="option" id="ck-${n}" data-i="${n++}" href="${go(x[0])}">${ic(x[2])}<span>${esc(x[1])}</span>${x[3]?`<span class="muted">${esc(x[3])}</span>`:''}</a>`).join('')}).join('');
-    res.innerHTML=html||`<p class="none">Không tìm thấy "${esc(inp.value)}". Thử tên bài, tên đề hoặc một từ vựng.</p>`;idx=0;mark()};
+    res.innerHTML=html||`<p class="none">Không tìm thấy "${esc(inp.value)}". Thử tên bài hoặc tên đề.</p>`;idx=0;mark()};
   const mark=()=>{$$('a',res).forEach(a=>a.setAttribute('aria-selected',a.dataset.i==idx));const a=$(`[data-i="${idx}"]`,res);if(a){a.scrollIntoView({block:'nearest'});inp.setAttribute('aria-activedescendant',a.id)}};
   inp.oninput=draw;
   inp.onkeydown=e=>{const n=$$('a',res).length;if(e.key==='ArrowDown'){idx=(idx+1)%n;mark();e.preventDefault()}if(e.key==='ArrowUp'){idx=(idx-1+n)%n;mark();e.preventDefault()}if(e.key==='Enter'){const a=$(`[data-i="${idx}"]`,res);if(a)location.href=a.href}};

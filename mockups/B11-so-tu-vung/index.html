@@ -5,82 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>B11 Sổ từ vựng · Mockup RISE IELTS</title>
 <link rel="stylesheet" href="../_chung/rise.css">
-<script src="../_chung/logo.js"></script>
-<style>
-.vt td{vertical-align:top}
-.vt .w{font-weight:600;font-size:16px}
-.vt .ctx{color:var(--t2);font-size:14px;max-width:46ch}
-.vt .ctx mark{background:var(--mist);color:var(--t1)}
-.tog{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);padding:6px 10px;cursor:pointer;font-size:13px;white-space:nowrap}
-.tog[aria-pressed=true]{background:var(--pass-bg);color:var(--pass);border-color:var(--pass)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left;margin:8px 0}
-.steps div{background:var(--paper);padding:16px}
-.steps b{display:block;color:var(--iris);font-size:22px}
-.flash{display:grid;place-items:center;min-height:220px;background:var(--mist);font-size:32px;font-weight:600;text-align:center;padding:24px}
-</style>
 </head>
-<body data-role="hv" data-nav="B11">
-<main class="main" id="main" tabindex="-1">
-<div class="wrap">
-  <div class="head">
-    <div><h1>Sổ từ vựng</h1><p class="sub" data-hide="trong">5 từ · 2 đã thuộc</p></div>
-    <button class="btn" type="button" data-hide="trong" onclick="RISE.state('on-tap')">Ôn tập 3 từ đang học</button>
-  </div>
-
-  <section class="card" data-show="trong" hidden>
-    <div class="empty">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
-      <h3>Sổ từ vựng đang trống</h3>
-      <div class="steps"><div><b>1</b>Mở một bài đọc trong Luyện thi hoặc Bài tập.</div><div><b>2</b>Bôi đen một từ bạn chưa biết.</div><div><b>3</b>Bấm "Lưu vào sổ từ". Từ và câu chứa nó sẽ hiện ở đây.</div></div>
-      <a class="btn sec" href="../B09-phong-thi/index.html#doc">Mở một bài đọc</a>
-    </div>
-  </section>
-
-  <section class="card stack" data-hide="trong">
-    <div class="row">
-      <div class="seg" role="group" aria-label="Lọc trạng thái" id="flt"><button type="button" aria-pressed="true" data-f="">Tất cả</button><button type="button" aria-pressed="false" data-f="0">Đang học</button><button type="button" aria-pressed="false" data-f="1">Đã thuộc</button></div>
-      <span class="grow"></span>
-      <div style="width:300px"><label class="sr" for="q">Tìm từ</label><input class="inp" id="q" placeholder="Tìm từ hoặc nghĩa"></div>
-    </div>
-    <table class="vt"><thead><tr><th>Từ</th><th>Nghĩa</th><th>Ngữ cảnh</th><th>Trạng thái</th><th><span class="sr">Thao tác</span></th></tr></thead><tbody id="rows"></tbody></table>
-    <div class="empty" id="none" hidden><h3 id="none-t"></h3><button class="btn sec" type="button" id="clear">Xóa tìm kiếm</button></div>
-  </section>
-</div>
+<body style="display:grid;place-items:center;min-height:100vh;padding:24px">
+<main class="card stack" style="max-width:600px">
+<h1 style="font-size:24px">B11 Sổ từ vựng: đã bỏ</h1>
+<p>Chủ dự án chốt ngày 15/12/2026: bỏ trang Sổ từ vựng và mục "Sổ từ vựng" trên menu học viên (menu còn 4 mục). Thay bằng tính năng gọn hơn:</p>
+<ol style="padding-left:20px;line-height:1.7">
+<li>Học viên tích chọn từ: bôi đen từ trong chế độ đọc (B09) rồi bấm "Chọn từ này", hoặc tích ở bảng "Từ bạn hay chép sai" trong kết quả nghe chép (B17).</li>
+<li>Từ đã chọn được lưu lại trong danh sách "Từ đã chọn", bỏ được từng từ.</li>
+<li>Bấm "Xuất qua email": hệ thống gửi email tới địa chỉ tài khoản học viên, <strong>chỉ gồm danh sách các từ</strong>. Gửi xong danh sách được làm trống.</li>
+</ol>
+<p><a class="btn" href="../B09-phong-thi/index.html#doc">Xem chế độ đọc</a> <a class="link" href="../index.html" style="margin-left:12px">Về mục lục</a></p>
 </main>
-
-<dialog id="dlg-on" data-state="on-tap" aria-labelledby="on-h" class="wide">
-  <div class="dlg">
-    <div class="spread"><h2 id="on-h">Ôn tập · từ 1/3</h2><button type="button" class="btn icon" data-close aria-label="Đóng"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-    <button class="flash" type="button" id="card" aria-live="polite" style="border:0;cursor:pointer;width:100%">modest</button>
-    <p class="small muted" style="text-align:center">Bấm vào thẻ hoặc nhấn phím cách để lật</p>
-    <div class="acts"><button class="btn ghost" type="button" data-close>Dừng ôn tập</button><button class="btn sec" type="button" id="again">Chưa nhớ</button><button class="btn" type="button" id="know">Đã nhớ</button></div>
-  </div>
-</dialog>
-
-<script type="application/json" id="mock">{"code":"B11","name":"Sổ từ vựng","states":[["ready","Có từ"],["trong","Sổ trống"],["khong-khop","Tìm không ra"],["on-tap","Ôn tập (đề xuất)"]],
-"applied":[["HV-TV-1 / H21","Sổ trống chỉ hiện hướng dẫn 3 bước và nút \"Mở một bài đọc\"; không còn thẻ số 0, nhãn, ô tìm. Câu \"không có từ phù hợp\" chỉ dùng khi tìm không ra."],
-["HV-TV-2 / A-7","Lưu từ ở phòng thi có toast \"Đã lưu ... · Xem sổ\" (xem B09)."],
-["HV-TV-3","Nhãn \"Cần ôn tập\" có chức năng đi kèm: nút \"Ôn tập\" mở thẻ lật (đề xuất tính năng, không bắt buộc)."],
-["HV-TV-4 / H22","Bảng còn 4 cột chính: Từ · Nghĩa · Ngữ cảnh (tô từ) · Trạng thái. \"Đã thuộc\" bấm một lần là đổi. Nút xóa có nhãn, xóa xong có \"Hoàn tác\" (A-8, A-11)."],
-["A-15","Chữ gợi ý \"Tìm từ hoặc nghĩa\" không bị cắt."]]}</script>
-<script>
-window.pageInit=R=>{
-  let W=[['modest','khiêm tốn, không đáng kể','However, the same study noted that savings on air conditioning were modest.','Reading 01',0],['hydroponic','thủy canh (trồng cây trong nước)','A number of operators have switched to hydroponic systems.','Reading 01',0],['novelty','điều mới lạ','The idea was treated as a novelty.','Reading 01',1],['enriched','được làm giàu, bổ sung thêm','Plants grow in water enriched with nutrients.','Reading 01',1],['fraction','một phần nhỏ','Sites grow only a fraction of what a city consumes.','Reading 01',0]];
-  let f='';const q=document.getElementById('q');
-  const draw=()=>{const t=q.value.toLowerCase().trim();const L=W.filter(w=>(f===''||String(w[4])===f)&&(!t||(w[0]+' '+w[1]).toLowerCase().includes(t)));
-    document.getElementById('rows').innerHTML=L.map(w=>`<tr><td class="w">${w[0]}</td><td>${w[1]}</td><td class="ctx">${R.esc(w[2]).replace(new RegExp('\\b'+w[0]+'\\b','i'),m=>'<mark>'+m+'</mark>')}<div class="small muted">${w[3]}</div></td><td><button type="button" class="tog" data-k="${w[0]}" aria-pressed="${!!w[4]}">${w[4]?'Đã thuộc':'Đang học'}</button></td><td><button type="button" class="btn icon" data-del="${w[0]}" aria-label="Xóa từ ${w[0]}" title="Xóa từ"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></td></tr>`).join('');
-    document.getElementById('none').hidden=!!L.length;document.querySelector('table.vt').hidden=!L.length;document.getElementById('none-t').textContent=`Không có từ nào khớp với "${q.value}"`};
-  document.getElementById('rows').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const w=W.find(x=>x[0]===b.dataset.k);w[4]=w[4]?0:1;draw();R.toast(`"${w[0]}": ${w[4]?'đã thuộc':'chuyển về đang học'}`)}
-    const d=e.target.closest('[data-del]');if(d){const i=W.findIndex(x=>x[0]===d.dataset.del),w=W[i];W.splice(i,1);draw();R.toast(`Đã xóa "${w[0]}"`,{undo:()=>{W.splice(i,0,w);draw()},undoMsg:`Đã khôi phục "${w[0]}"`})}};
-  document.getElementById('flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;document.querySelectorAll('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
-  q.oninput=draw;document.getElementById('clear').onclick=()=>{q.value='';draw();q.focus()};
-  const card=document.getElementById('card');let flip=0,i=0;const learn=()=>W.filter(w=>!w[4]);
-  const show=()=>{const L=learn();if(i>=L.length){document.getElementById('dlg-on').close();R.toast('Xong lượt ôn tập');return}document.getElementById('on-h').textContent=`Ôn tập · từ ${i+1}/${L.length}`;card.textContent=flip?L[i][1]:L[i][0]};
-  card.onclick=()=>{flip=1-flip;show()};
-  document.getElementById('know').onclick=document.getElementById('again').onclick=()=>{i++;flip=0;show()};
-  window.onMockState=id=>{q.value=id==='khong-khop'?'photosynthesis':'';if(id==='on-tap'){i=0;flip=0;show()}draw()};
-};
-</script>
-<script src="../_chung/rise.js"></script>
 </body>
 </html>

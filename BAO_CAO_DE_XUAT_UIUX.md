@@ -71,7 +71,7 @@ Các lỗi này làm người dùng mất niềm tin vào số liệu, hoặc kh
 
 | # | Chỗ | Vấn đề | Mô tả | Hướng giải quyết | Độ phức tạp |
 |---|---|---|---|---|---|
-| H1 | Menu trái | Quá nhiều mục | 11 mục, 3 nhóm. Việc phụ đứng ngang việc học | Giảm còn **5 mục**: Tổng quan · Bài tập · Luyện thi · Lịch học · Sổ từ vựng (xem bảng 5.4) | 🔴 Cao |
+| H1 | Menu trái | Quá nhiều mục | 11 mục, 3 nhóm. Việc phụ đứng ngang việc học | Giảm còn **4 mục**: Tổng quan · Bài tập · Luyện thi · Lịch học (xem bảng 5.4; Sổ từ vựng đã bỏ, cập nhật 15/12/2026) | 🔴 Cao |
 | H2 | Menu trái | Trang "Khóa học" quá mỏng | Cả trang chỉ có một thẻ khóa học | Bỏ khỏi menu. Thông tin khóa đưa lên đầu Tổng quan và Lịch học | 🟡 Trung bình |
 | H3 | Menu trái | Gia hạn, Điểm phạt tách riêng | Đây là việc gắn với từng bài tập, nhưng lại là trang riêng | "Xin gia hạn" thành nút trên từng bài tập. "Điểm phạt" thành một tab trong trang Bài tập | 🔴 Cao |
 | H4 | Menu trái | Thông báo trùng chỗ | Đã có chuông trên thanh đầu trang mà menu vẫn có mục Thông báo | Bỏ khỏi menu, chỉ giữ chuông | 🟢 Thấp |
@@ -96,8 +96,8 @@ Các lỗi này làm người dùng mất niềm tin vào số liệu, hoặc kh
 | H18 | Chi tiết đề | Lựa chọn không có gì để chọn | Nút radio cho một chế độ duy nhất | Bỏ radio. Hai nút: "Làm bài tính giờ" / "Đọc & học từ vựng" | 🟢 Thấp |
 | H19 | Chi tiết đề | Chế độ đọc lồng trong trang | Cả giao diện phòng thi lồng ở cuối trang, có 2 thanh cuộn | Mở thành màn hình riêng giống phòng thi | 🟡 Trung bình |
 | H20 | Kết quả thi | Thẻ số liệu thừa | 4 thẻ chữ in hoa giãn cách. Bảng "Phân tích theo phần" khi chỉ có 1 passage | Một dòng kết luận và 2 nút (Làm lại / Về bài tập). Chỉ hiện bảng theo phần khi có từ 2 phần | 🟢 Thấp |
-| H21 | Sổ từ vựng | Sổ trống mà vẫn đầy thứ | 3 thẻ số 0, nhãn "Cần ôn tập", "0%", ô tìm, bộ lọc | Sổ trống thì chỉ hiện hướng dẫn và nút "Mở một bài đọc" | 🟢 Thấp |
-| H22 | Sổ từ vựng | Bảng 7 cột chật | Ghi chú, Bài đọc nguồn ít dùng | Còn 4 cột: Từ · Nghĩa · Ngữ cảnh · Trạng thái. Chi tiết mở khi bấm vào | 🟢 Thấp |
+| H21 | Sổ từ vựng (đã bỏ trang) | Sổ trống mà vẫn đầy thứ | 3 thẻ số 0, nhãn "Cần ôn tập", "0%", ô tìm, bộ lọc | Sổ trống thì chỉ hiện hướng dẫn và nút "Mở một bài đọc" | 🟢 Thấp |
+| H22 | Sổ từ vựng (đã bỏ trang) | Bảng 7 cột chật | Ghi chú, Bài đọc nguồn ít dùng | Còn 4 cột: Từ · Nghĩa · Ngữ cảnh · Trạng thái. Chi tiết mở khi bấm vào | 🟢 Thấp |
 | H23 | Gia hạn | Khoảng 440 chữ cho một form | 3 thẻ số liệu nói cùng một điều; tiêu đề và mô tả lặp | Một dòng "Còn 2/3 lượt tháng này" và form 3 ô. Gộp vào bài tập theo H3 | 🟢 Thấp |
 | H24 | Điểm phạt | Khoảng 380 chữ cho 2 dòng | Bản ghi gỡ điểm thành dòng riêng, cùng ghi "+1" | Mỗi lần phạt một dòng. Đã gỡ thì gạch ngang và ghi lý do ngắn | 🟡 Trung bình |
 | H25 | Thông báo | Nút trên từng thẻ | Mỗi thẻ có nút "Đánh dấu đã đọc" | Bấm thẻ là mở bài liên quan và tự đánh dấu đã đọc; bỏ nút | 🟡 Trung bình |
@@ -115,14 +115,14 @@ Các lỗi này làm người dùng mất niềm tin vào số liệu, hoặc kh
 
 ### 5.4 Menu học viên: trước và sau
 
-| Hiện tại (11 mục) | Đề xuất (5 mục, cộng menu tên người dùng) |
+| Hiện tại (11 mục) | Đề xuất (4 mục, cộng menu tên người dùng) |
 |---|---|
 | Tổng quan | **Tổng quan** (thêm thông tin khóa học) |
 | Lịch học | **Lịch học** |
 | Khóa học | → gộp vào Tổng quan / Lịch học |
 | Bài tập | **Bài tập** (thêm tab Điểm phạt, nút Xin gia hạn trên từng bài) |
 | Luyện thi IELTS | **Luyện thi** |
-| Sổ từ vựng | **Sổ từ vựng** |
+| Sổ từ vựng | → **bỏ** (15/12/2026). Thay bằng chọn từ ở chế độ đọc và kết quả nghe chép, rồi xuất danh sách từ qua email |
 | Xin gia hạn | → nút trong Bài tập |
 | Điểm phạt | → tab trong Bài tập |
 | Thông báo | → chuông trên thanh đầu trang |
@@ -184,9 +184,9 @@ Thứ tự: sửa lỗi trước, rồi làm các việc dễ mà thấy ngay hi
 | **2. Việc dễ, thấy ngay** | Bỏ bớt chữ, khối, nút thừa | H4–H8, H10–H12, H15, H17, H18, H20–H23, H26, H27, H31, G2–G5, G9, G11–G13, G15, G17, C3, C5–C7, C9–C11 | Toàn mục 🟢. Làm xong trang gọn hơn rõ rệt |
 | **3. Thành phần dùng chung** | Bộ chọn ngày, form, toast, tìm nhanh | C1, C2, C4, C8 | Làm một lần, các trang khác dùng lại |
 | **4. Sắp xếp lại trang** | Tổng quan 2 vai, bài tập, phòng thi, kho đề | H9, H13, H14, H16, H19, H24, H25, H28–H30, G1, G7, G10, G16 | Nên vẽ phác bố cục trước khi làm |
-| **5. Đổi cấu trúc** | Menu 5 mục, gộp gia hạn và điểm phạt, phiên bản đề, xem bài làm | H1–H3, G6, G8, G14 | Ảnh hưởng nhiều trang; nên làm sau khi giai đoạn 1–4 ổn |
+| **5. Đổi cấu trúc** | Menu 4 mục, gộp gia hạn và điểm phạt, phiên bản đề, xem bài làm | H1–H3, G6, G8, G14 | Ảnh hưởng nhiều trang; nên làm sau khi giai đoạn 1–4 ổn |
 
-**Kết quả mong đợi sau giai đoạn 2:** menu học viên còn 5 mục và thanh đầu trang gọn hơn. Tổng quan học viên giảm từ 9 khối xuống 3. Kho đề giảm từ 14 nút xuống 7 nút "Sửa" và 7 menu "⋯". Trang Gia hạn và trang Điểm phạt giảm khoảng một nửa số chữ.
+**Kết quả mong đợi sau giai đoạn 2:** menu học viên còn 4 mục và thanh đầu trang gọn hơn. Tổng quan học viên giảm từ 9 khối xuống 3. Kho đề giảm từ 14 nút xuống 7 nút "Sửa" và 7 menu "⋯". Trang Gia hạn và trang Điểm phạt giảm khoảng một nửa số chữ.
 
 ---
 

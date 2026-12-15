@@ -1,6 +1,6 @@
 # HANDOFF — Đánh giá UI/UX website RISE IELTS
 
-Cập nhật: 15/12/2026 (lần 5, đã làm xong yêu cầu Nghe chép mục 10) · Nhánh: `claude/blissful-wright-3yni6u` (nối tiếp `claude/exciting-bell-7du7m6`; repo `khoihuynh010705-glitch/IELTSWeb`)
+Cập nhật: 15/12/2026 (lần 5: xong Nghe chép mục 10, bỏ Sổ từ vựng mục 11) · Nhánh: `claude/blissful-wright-3yni6u` (nối tiếp `claude/exciting-bell-7du7m6`; repo `khoihuynh010705-glitch/IELTSWeb`)
 
 > Phiên mới: mục 10 (Nghe chép) **đã làm xong**, chờ chủ dự án xem. Đọc file này, rồi `README.md` (mục lục và bảng phân công), rồi `docs/BOI_CANH.md`. Không cần đánh giá lại từ đầu.
 
@@ -54,7 +54,9 @@ Cập nhật: 15/12/2026 (lần 5, đã làm xong yêu cầu Nghe chép mục 10
    - Chờ phê duyệt (quản trị viên duyệt tay) → Sắp khai giảng → Đang hoạt động (từ 00:00 ngày khai giảng) → Đã kết thúc.
    - Trang Giao bài cho chọn cả khóa "Sắp khai giảng" và "Đang hoạt động".
 3. **Đề "Huhu (v3) (v5) (v6)" (mã `6b20b716eec531b98e80d4b9`) để nguyên.** Đề này bị xuất bản ngoài ý muốn trong lúc kiểm tra và hiện đang ở phiên bản v7, học viên thấy được. Không xóa. Gỡ xuất bản khi website có nút "Gỡ xuất bản" (`GV-KD-5`).
-4. **Kế hoạch đã duyệt hướng rút gọn.** Menu học viên từ 11 mục còn 5. Tổng quan học viên từ 9 khối còn 3. Chi tiết ở báo cáo, mục 5–6.
+4. **Kế hoạch đã duyệt hướng rút gọn.** Menu học viên từ 11 mục còn 5, sau đó còn 4 khi bỏ Sổ từ vựng (quyết định 5). Tổng quan học viên từ 9 khối còn 3. Chi tiết ở báo cáo, mục 5–6.
+
+5. **Bỏ Sổ từ vựng (15/12/2026).** Bỏ trang B11 và mục menu. Học viên tích chọn từ, bấm xuất thì hệ thống gửi email chỉ gồm các từ đó. Chi tiết mục 11.
 
 ## 5. Dữ liệu thật đã thay đổi trong lúc kiểm tra
 - **Học viên Demo 1:**
@@ -93,7 +95,7 @@ Cập nhật: 15/12/2026 (lần 5, đã làm xong yêu cầu Nghe chép mục 10
 - Làm đủ 33 trang (A, B01–B16, C01–C16).
 - Giữ giao diện hiện tại: màu tím, menu đen, góc cắt, phông Be Vietnam Pro. Đổi nhận diện để vòng 3.
 - Khi file nhiệm vụ và báo cáo lệch nhau thì **theo báo cáo**:
-  - menu học viên còn 5 mục;
+  - menu học viên còn 5 mục (nay còn 4, xem mục 11);
   - Gia hạn và Điểm phạt gộp vào Bài tập;
   - bỏ trang Khóa học học viên;
   - bỏ 4 thẻ số liệu ở Tổng quan học viên.
@@ -106,7 +108,7 @@ Cập nhật: 15/12/2026 (lần 5, đã làm xong yêu cầu Nghe chép mục 10
 
 **Mặc định ban đầu cho nghe chép** (phần chấm và lượt nghe đã được thay bằng quyết định ở mục 10):
 - Học viên làm từng câu.
-- Bài mở từ trang Bài tập, menu vẫn 5 mục.
+- Bài mở từ trang Bài tập, không thêm mục menu.
 - Giáo viên tải audio, dán lời thoại, hệ thống tách câu; giáo viên chỉnh mốc giờ.
 - Bài lưu vào Kho đề (tab Nghe chép) và giao ở Giao bài tập (loại Nghe chép).
 - Mockup dùng giọng đọc của trình duyệt thay cho file nghe.
@@ -181,3 +183,20 @@ Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng 
 - **Bài đạt khi hoàn thành ≥ 80% số câu** (giáo viên đổi ở C17). Dưới mức này bài ghi **Chưa hoàn thành** (thay cho "Chưa đạt").
 - **Hết 50 lần nghe:** chỉ tính theo số lần nghe. Nghe tới lần thứ 50 mà câu chưa đúng thì câu chuyển Chưa hoàn thành ngay, không cho kiểm tra thêm lần cuối.
 - Đã duyệt nốt 2 mặc định: bỏ qua câu không hỏi xác nhận (có Hoàn tác); làm lại câu thì lượt nghe tính lại từ 0. **Nghe chép không còn điểm nào chờ duyệt.**
+
+## 11. Bỏ Sổ từ vựng, thay bằng chọn từ rồi xuất email (15/12/2026)
+**Chủ dự án yêu cầu:** loại bỏ Sổ từ vựng. Tính năng thật chỉ cần: học viên tích vào từ, hệ thống lưu các từ đó; học viên nhấn Xuất thì gửi qua email của học viên, email chỉ hiển thị các từ đó.
+
+**Đã làm:**
+- Menu học viên còn 4 mục (bỏ Sổ từ vựng trong `mockups/_chung/rise.js`); bỏ nhóm "Từ vựng" trong ô tìm nhanh Ctrl K.
+- `mockups/B11-so-tu-vung/` thành trang giải thích "đã bỏ"; mục lục ghi "Đã bỏ".
+- B09 chế độ đọc: menu bôi đen có "Chọn từ này" (chỉ ở chế độ đọc); khung phải "Từ đã chọn" (chỉ hiện từ, bỏ từng từ, bỏ chọn hết) và nút "Xuất n từ qua email". C09 đổi chữ theo.
+- B17 kết quả: bảng "Từ bạn hay chép sai" có ô tích, nút "Xuất các từ đã chọn qua email".
+- Sửa chữ liên quan ở B02, B08, A, C04, mục lục; file nhiệm vụ B11 (HV-TV-5 đến 7), B17; ghi chú trong kế hoạch, báo cáo, README.
+
+**Mặc định agent tự đặt, chủ dự án chưa duyệt:**
+- Chọn từ chỉ có ở chế độ đọc và kết quả nghe chép, không có trong phòng thi tính giờ.
+- Danh sách từ đã chọn giữ lại giữa các bài cho tới khi xuất; xuất xong thì làm trống.
+- Email gửi tới địa chỉ tài khoản, không cho nhập địa chỉ khác.
+
+`docs/LUONG_HOAT_DONG.md` và `docs/PHAM_VI_DA_QUET.md` mô tả website hiện tại nên giữ nguyên phần Sổ từ vựng.

@@ -39,7 +39,7 @@
   <div class="ex-tools">
     <div role="tablist" aria-label="Passage"><button class="ptab" role="tab" aria-selected="true">Passage 1 <span class="small" style="font-weight:500">· câu 1–8</span></button></div>
     <span class="sp"></span>
-    <span class="small muted" data-ic="hl" data-icc="s"> Bôi đen chữ để tô màu hoặc lưu từ</span>
+    <span class="small muted" data-ic="hl" data-icc="s"> Bôi đen chữ để tô màu hoặc chọn từ</span>
     <div class="seg" role="group" aria-label="Cỡ chữ"><button type="button" data-fs="16px" aria-pressed="true">Chữ chuẩn</button><button type="button" data-fs="19px" aria-pressed="false">Chữ lớn</button></div>
     <div class="seg" role="group" aria-label="Chia khung" data-hide="doc"><button type="button" data-split="2fr 3fr" aria-pressed="false">40/60</button><button type="button" data-split="1fr 1fr" aria-pressed="true">50/50</button><button type="button" data-split="3fr 2fr" aria-pressed="false">60/40</button></div>
   </div>
@@ -69,10 +69,12 @@
       </div>
     </section>
 
-    <aside class="pane stack" aria-label="Từ đã lưu" data-show="doc" hidden>
-      <h2 style="font-size:17px">Từ đã lưu trong bài này</h2>
-      <ul class="vocab-list"><li><strong>modest</strong> · khiêm tốn, không đáng kể<div class="small muted">Đoạn B · đã lưu vào sổ từ vựng</div></li></ul>
-      <div class="note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p class="small">Chế độ này không tính giờ và không có câu hỏi. Bôi đen một từ trong bài để tô màu hoặc lưu vào sổ từ vựng.</p></div>
+    <aside class="pane stack" aria-label="Từ đã chọn" data-show="doc" hidden>
+      <div class="spread"><h2 style="font-size:17px">Từ đã chọn <span class="badge soft" id="vc-n">2</span></h2><button class="link small" type="button" id="vc-clear">Bỏ chọn hết</button></div>
+      <ul class="vocab-list" id="vc"></ul>
+      <button class="btn" type="button" id="vc-send"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span id="vc-send-t">Xuất 2 từ qua email</span></button>
+      <p class="small muted">Email gửi tới địa chỉ tài khoản của bạn, chỉ gồm danh sách các từ đã chọn. Sau khi gửi, danh sách được làm trống.</p>
+      <div class="note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p class="small">Chế độ này không tính giờ và không có câu hỏi. Bôi đen một từ trong bài rồi bấm "Chọn từ này" để thêm vào danh sách, hoặc "Tô màu" để đánh dấu.</p></div>
       <a class="btn sec" href="../B09-phong-thi/index.html#tudo">Làm bài tính giờ</a>
     </aside>
   </div>
@@ -86,7 +88,7 @@
 
 <div class="selmenu" id="sel" hidden role="toolbar" aria-label="Thao tác với chữ đã chọn">
   <button type="button" data-a="hl"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>Tô màu</button>
-  <button type="button" data-a="save"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Lưu vào sổ từ</button>
+  <button type="button" data-a="save"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Chọn từ này</button>
   <button type="button" data-a="clear">Bỏ tô</button>
 </div>
 
@@ -108,12 +110,13 @@
 ["HV-PT-2 / A-1","Giờ lưu theo giờ Việt Nam."],
 ["HV-PT-3","Rê chuột hoặc Tab vào đồng hồ thì có lời giải thích. Trạng thái \"Làm tiếp lượt dở\" nói rõ vì sao chỉ còn 04:56."],
 ["HV-PT-4","Nhãn \"Bài tập · hạn 10:23 16/12\" hoặc \"Luyện tự do\" cạnh tên đề."],
-["HV-PT-5 / H30","Bỏ công tắc Highlight. Bôi đen chữ là hiện menu Tô màu · Lưu vào sổ từ · Bỏ tô. Cỡ chữ đổi rõ ràng (Chữ chuẩn / Chữ lớn)."],
+["HV-PT-5 / H30","Bỏ công tắc Highlight. Bôi đen chữ là hiện menu Tô màu · Chọn từ này · Bỏ tô. Cỡ chữ đổi rõ ràng (Chữ chuẩn / Chữ lớn)."],
 ["HV-PT-6 / H31","Tiến độ một dòng \"4/8 câu\"."],
 ["HV-PT-7","Hướng dẫn thật của từng nhóm câu (Questions 1–5, 6–8)."],
 ["HV-PT-8","Ô câu đã trả lời tô đầy, câu gắn cờ có biểu tượng cờ, có chú thích; rê chuột hiện \"Câu 2 · đã trả lời · đã gắn cờ\"."],
 ["Thoát / Nộp (A-8)","Thoát có hộp xác nhận vì đồng hồ vẫn chạy. Nộp bài liệt kê câu chưa trả lời và câu gắn cờ."],
-["HV-CD-2 / H19","Chế độ đọc là màn hình riêng, không lồng vào trang chi tiết đề."]],
+["HV-CD-2 / H19","Chế độ đọc là màn hình riêng, không lồng vào trang chi tiết đề."],
+["Từ đã chọn","Bỏ Sổ từ vựng (chủ dự án chốt). Ở chế độ đọc, học viên bôi đen từ, bấm \"Chọn từ này\"; danh sách bên phải có nút bỏ từng từ và nút \"Xuất n từ qua email\". Email chỉ gồm các từ."]],
 "skipped":[["Đồng hồ 04:56","Chưa rõ nguyên nhân thật (HANDOFF mục 7). Mockup giả định là thời gian còn lại của lượt dở; IT cần xác nhận."]]}</script>
 <script>
 window.pageInit=R=>{
@@ -140,14 +143,24 @@ window.pageInit=R=>{
   document.querySelectorAll('[data-split]').forEach(b=>b.onclick=()=>{$('body').style.setProperty('--split',b.dataset.split);document.querySelectorAll('[data-split]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   let left=18*60+42;const tick=()=>{if(R.cur&&R.cur()==='tieptuc'&&left>296)left=296;left=Math.max(0,left-1);const t=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;$('clock').textContent=t;$('ex-t').textContent=t;document.querySelector('.timer').classList.toggle('low',left<300)};setInterval(tick,1000);
   window.onMockState=id=>{if(id!=='tieptuc'&&id!=='nop'&&id!=='thoat'&&left<=296)left=18*60+42;if(id==='tieptuc')left=297;$('body').style.setProperty('--split',id==='doc'?'2fr 1fr':'1fr 1fr');tick()};
+  // Chọn từ rồi xuất qua email (thay cho Sổ từ vựng đã bỏ)
+  let V=['modest','hydroponic'];
+  const drawV=()=>{const n=V.length;$('vc-n').textContent=n;$('vc').innerHTML=n?V.map((w,i)=>`<li class="spread"><strong>${R.esc(w)}</strong><button class="btn icon s" type="button" data-rm="${i}" aria-label="Bỏ chọn ${R.esc(w)}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></li>`).join(''):'<li class="muted small">Chưa chọn từ nào. Bôi đen một từ trong bài rồi bấm "Chọn từ này".</li>';
+    $('vc-send-t').textContent=n?`Xuất ${n} từ qua email`:'Xuất qua email';$('vc-send').disabled=!n;$('vc-clear').hidden=!n};
+  window.addWord=(txt,m)=>{const w=txt.replace(/[^\p{L}\p{N}' -]/gu,'').trim();if(!w)return;if(V.some(x=>x.toLowerCase()===w.toLowerCase())){R.toast(`"${w}" đã có trong danh sách`,{icon:'info'});return}
+    V.push(w);drawV();R.toast(`Đã chọn "${w}" (${V.length} từ)`,{undo:()=>{V=V.filter(x=>x!==w);m&&m.replaceWith(...m.childNodes);drawV()},undoMsg:`Đã bỏ chọn "${w}"`})};
+  $('vc').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const w=V[+b.dataset.rm];V.splice(+b.dataset.rm,1);drawV();R.toast(`Đã bỏ chọn "${w}"`,{undo:()=>{V.push(w);drawV()},undoMsg:`Đã chọn lại "${w}"`})};
+  $('vc-clear').onclick=()=>{const keep=[...V];V=[];drawV();R.toast('Đã bỏ chọn hết',{undo:()=>{V=keep;drawV()},undoMsg:'Đã khôi phục danh sách từ'})};
+  $('vc-send').onclick=()=>{const n=V.length,list=V.join(', '),keep=[...V];R.toast(`Đã gửi ${n} từ tới email tài khoản của bạn.`,{undo:()=>{V=keep;drawV()},undoMsg:'Đã khôi phục danh sách từ'});V=[];drawV()};
+  drawV();
   // Menu khi bôi đen chữ (H30)
   const sel=$('sel');let range=null;
-  $('passage').addEventListener('mouseup',()=>{const s=getSelection();if(!s.rangeCount||s.isCollapsed){sel.hidden=true;return}range=s.getRangeAt(0);const r=range.getBoundingClientRect();sel.hidden=false;sel.style.left=(r.left+scrollX)+'px';sel.style.top=(r.top+scrollY-44)+'px'});
+  $('passage').addEventListener('mouseup',()=>{const s=getSelection();if(!s.rangeCount||s.isCollapsed){sel.hidden=true;return}range=s.getRangeAt(0);const r=range.getBoundingClientRect();sel.querySelector('[data-a=save]').hidden=!(R.cur&&R.cur()==='doc');sel.hidden=false;sel.style.left=(r.left+scrollX)+'px';sel.style.top=(r.top+scrollY-44)+'px'});
   sel.addEventListener('mousedown',e=>e.preventDefault());
   sel.onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!range)return;const txt=range.toString().trim();
     if(b.dataset.a==='clear'){const m=range.commonAncestorContainer.parentElement.closest('mark');if(m)m.replaceWith(...m.childNodes)}
     else{const m=document.createElement('mark');if(b.dataset.a==='save')m.className='vocab';try{range.surroundContents(m)}catch(x){}
-      if(b.dataset.a==='save')R.toast(`Đã lưu "${txt}" vào sổ từ vựng`,{href:'../B11-so-tu-vung/index.html',linkText:'Xem sổ',undo:()=>m.replaceWith(...m.childNodes)})}
+      if(b.dataset.a==='save')addWord(txt,m)}
     getSelection().removeAllRanges();sel.hidden=true};
   draw();
 };

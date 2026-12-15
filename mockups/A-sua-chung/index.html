@@ -50,10 +50,10 @@ section.card{margin-top:16px}
 
   <section class="card" aria-labelledby="a7"><div class="sec-h"><h2 id="a7">Phản hồi sau thao tác</h2><code>A-7 · A-8</code></div>
     <p class="small muted">Một kiểu toast cho mọi thao tác thành công, tự ẩn, có Hoàn tác khi phù hợp. Hộp xác nhận chỉ dành cho việc lớn không hoàn tác được.</p>
-    <div class="row" style="margin-top:12px"><button class="btn sec" type="button" id="t1">Lưu từ vào sổ</button><button class="btn sec" type="button" id="t2">Xóa từ vựng</button><button class="btn sec" type="button" data-open="dlg-x">Rút học viên khỏi lớp</button></div>
+    <div class="row" style="margin-top:12px"><button class="btn sec" type="button" id="t1">Chọn từ</button><button class="btn sec" type="button" id="t2">Bỏ chọn từ</button><button class="btn sec" type="button" data-open="dlg-x">Rút học viên khỏi lớp</button></div>
     <table style="margin-top:16px"><thead><tr><th>Thao tác</th><th>Cách xử lý</th></tr></thead><tbody>
       <tr><td>Đăng xuất</td><td>Đăng xuất ngay, không hỏi</td></tr>
-      <tr><td>Xóa từ vựng, bỏ passage, đánh dấu đã đọc</td><td>Làm ngay, toast có Hoàn tác</td></tr>
+      <tr><td>Bỏ chọn từ, bỏ passage, đánh dấu đã đọc</td><td>Làm ngay, toast có Hoàn tác</td></tr>
       <tr><td>Xuất bản đề, gỡ xuất bản</td><td>Hộp xác nhận nói rõ ai thấy đề; sau đó vẫn có Hoàn tác</td></tr>
       <tr><td>Xóa đề, rút học viên, thu hồi gia hạn</td><td>Hộp xác nhận nêu hậu quả, nút ghi đúng việc ("Rút khỏi lớp", không ghi "OK")</td></tr>
     </tbody></table></section>
@@ -66,7 +66,6 @@ section.card{margin-top:16px}
       <tr><td>Đổi Mật khẩu Tài khoản</td><td>Đổi mật khẩu</td><td>Viết hoa chữ đầu</td></tr>
       <tr><td>PUBLISHED · v6</td><td>Đã xuất bản · phiên bản 6</td><td>Chữ hệ thống</td></tr>
       <tr><td>&gt;=70%</td><td>≥ 70%</td><td></td></tr>
-      <tr><td>Tìm từ vựng, nghĩa tiếng V</td><td>Tìm từ hoặc nghĩa</td><td>Chữ gợi ý ngắn, không bị cắt</td></tr>
       <tr><td>▸ Đang học</td><td>Đang học</td><td>Nhãn, không phải nút</td></tr>
     </tbody></table></section>
 
@@ -85,8 +84,8 @@ section.card{margin-top:16px}
 "skipped":[["A-17","Lỗi CSP chỉ có trong console, không có giao diện."],["A-18","Dọn dữ liệu thử là việc trên dữ liệu thật, không làm trong mockup."]]}</script>
 <script>
 window.pageInit=R=>{
-  document.getElementById('t1').onclick=()=>R.toast('Đã lưu "hydroponic" vào sổ từ vựng',{href:'../B11-so-tu-vung/index.html',linkText:'Xem sổ'});
-  document.getElementById('t2').onclick=()=>R.toast('Đã xóa "modest" khỏi sổ từ vựng',{undo:()=>{},undoMsg:'Đã khôi phục "modest"'});
+  document.getElementById('t1').onclick=()=>R.toast('Đã chọn "hydroponic" (3 từ)');
+  document.getElementById('t2').onclick=()=>R.toast('Đã bỏ chọn "modest"',{undo:()=>{},undoMsg:'Đã chọn lại "modest"'});
   window.onMockState=id=>{const f=document.getElementById('f');f.reset();f.querySelectorAll('[aria-invalid]').forEach(x=>R.showErr(x,''));f.querySelector('.form-sum')?.remove();
     if(id==='loi'){document.getElementById('nd').value='Hay';document.getElementById('em').value='abc@';R.validate(f)}};
 };
