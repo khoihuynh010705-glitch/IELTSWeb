@@ -31,7 +31,7 @@ Ngày đánh giá: 15/12/2026 · Khung hình 1440×900 · Tài khoản: học vi
   - Thêm 3 lượt luyện thi đề "Huhu (v3) (v5)", đều 0%.
   - Thêm lượt nộp #6 cho bài tập "Huhu (v3) (v5) (12/12/2026)".
   - Thêm 1 từ "tiếng" vào sổ từ vựng.
-- **Giáo viên:** bản nháp đầu tiên "Huhu (v3) (v5) (v6)" trong Kho đề **đã bị xuất bản**. Nút "Xuất bản" không hỏi xác nhận, xem mục `GV-KD-3`. Nếu không muốn học viên thấy đề này, cần gỡ xuất bản hoặc xóa bản đó.
+- **Giáo viên:** đề "Huhu (v3) (v5) (v6)" (mã `6b20b716…`) **đã bị xuất bản**. Nút "Xuất bản" không hỏi xác nhận, xem `GV-KD-3`. Thử gỡ bằng "Lưu bản nháp" thì đề vẫn ở trạng thái xuất bản, chỉ tăng lên v7 (xem `GV-SD-5`). Hiện học viên thấy đề này trong Thư viện luyện thi. Giao diện không có cách gỡ xuất bản (xem `GV-KD-5`), chỉ còn cách xóa đề.
 
 ---
 
@@ -291,6 +291,7 @@ Mọi số đếm dùng chung quy tắc trạng thái khóa đã chốt (tự ch
 - `GV-KD-2` (P1) Nút "Bản v6", "Bản v7" không cho biết bấm vào sẽ làm gì (tạo phiên bản nháp mới).
 - `GV-KD-3` (P0) "Xuất bản" có hiệu lực ngay, không xác nhận, không hoàn tác.
 - `GV-KD-4` (P2) Mỗi dòng có tới 4 nút. Nút xóa màu đỏ chỉ có biểu tượng.
+- `GV-KD-5` (P0) Không có cách gỡ xuất bản. Đề đã xuất bản chỉ có thể bị xóa hẳn. Cần thêm "Gỡ xuất bản" (ẩn với học viên, giữ nguyên lượt làm cũ).
 
 **Đề xuất UI/UX:**
 - **Mỗi đề một dòng:** tên gốc, kỹ năng, trạng thái của phiên bản mới nhất, "v6 · sửa 15/12".
@@ -304,6 +305,7 @@ Mọi số đếm dùng chung quy tắc trạng thái khóa đã chốt (tự ch
 - `GV-SD-1` (P0) Bấm xuất bản khi chưa nhập tiêu đề: trang báo "Không thể kết nối đến máy chủ", sai nguyên nhân.
 - `GV-SD-2` (P0) Câu True/False/Not Given mà ô "Đáp án đúng" là chữ gõ tự do. Đề vẫn xuất bản được với đáp án "sdfsfd", nên không lựa chọn nào được chấm đúng. Ô "Biến thể chấp nhận" cũng hiện ra dù không cần cho dạng câu này.
 - `GV-SD-3` (P1) Form mới mở, chưa nhập gì đã hiện "Chưa lưu thay đổi", và rời trang thì trình duyệt hỏi "rời trang?".
+- `GV-SD-5` (P0) Trên đề đã xuất bản, nút "Lưu bản nháp" không chuyển đề về nháp. Nó lưu thẳng thành phiên bản mới (v6 → v7), đề vẫn hiển thị với học viên. Nên đổi nhãn đúng với việc nút làm. Nếu muốn có bản nháp riêng thì phải tạo bản nháp mới, không đụng tới bản đang xuất bản.
 - `GV-SD-4` (P2) Chữ máy và tiếng Anh: "TARGET_65 · Part", "PUBLISHED · v6", "Hỗ trợ định dạng TinyMCE & Paragraph", "Press Alt+0 for help". Câu "Mọi chỉnh sửa được lưu sẽ tăng phiên bản trực tiếp" khó hiểu.
 
 **Đề xuất UI/UX:**
@@ -365,7 +367,7 @@ Mọi số đếm dùng chung quy tắc trạng thái khóa đã chốt (tự ch
 ## D. Thứ tự làm
 
 ### Đợt 1 — P0: sai dữ liệu, chặn việc
-A-1, A-2, `HV-TQ-1`, `HV-TQ-2`/`HV-HS-1`, `HV-PT-1`, `HV-KQ-1`, `HV-DP-1`/`GV-CH-1`, `GV-TQ-1`, `GV-TQ-2`, `GV-KH-1`/`GV-GB-1`, `GV-KD-3`, `GV-SD-1`, `GV-SD-2`, `GV-BG-1`, A-16 (/teacher 404).
+A-1, A-2, `HV-TQ-1`, `HV-TQ-2`/`HV-HS-1`, `HV-PT-1`, `HV-KQ-1`, `HV-DP-1`/`GV-CH-1`, `GV-TQ-1`, `GV-TQ-2`, `GV-KH-1`/`GV-GB-1`, `GV-KD-3`, `GV-KD-5`, `GV-SD-1`, `GV-SD-2`, `GV-SD-5`, `GV-BG-1`, A-16 (/teacher 404).
 
 **Đã chốt**
 - **Band mục tiêu lấy theo khóa học.** Band đầu vào và band mục tiêu lấy từ khóa đang học. Nếu học viên học nhiều khóa thì lấy khóa đang học có ngày khai giảng gần nhất, ghi tên khóa cạnh con số. Ô band trong hồ sơ học viên chỉ để xem. Thẻ đề đổi thành "Độ khó: band x".
