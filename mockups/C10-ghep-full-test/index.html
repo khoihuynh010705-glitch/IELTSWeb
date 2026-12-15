@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C10 Ghép Full Test · Mockup RISE IELTS</title>
+<link rel="stylesheet" href="../_chung/rise.css">
+<script src="../_chung/logo.js"></script>
+<style>
+.ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.src,.ord{list-style:none;margin:0;padding:0}
+.src li,.ord li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.src li b,.ord li b{display:block}
+.ord li{grid-template-columns:24px 28px minmax(0,1fr) auto;background:var(--card)}
+.ord li.drag{opacity:.4}
+.ord li.over{box-shadow:0 -3px 0 var(--iris)}
+.ord .pos{font-weight:700;color:var(--iris)}
+.ord .grip{cursor:grab;color:var(--t3)}
+.slot{border:1px dashed var(--input);padding:14px;color:var(--t3);text-align:center;margin-top:8px}
+@media(max-width:900px){.ft{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-role="gv" data-nav="C07">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <nav class="crumb" aria-label="Đường dẫn"><a href="../C07-kho-de/index.html">Kho đề</a> / <span aria-current="page">Ghép Full Test</span></nav>
+  <div class="head"><div><h1>Ghép Full Test</h1><p class="sub">Chọn 3 passage Reading từ các đề đã có, sắp thứ tự, rồi xuất bản thành một đề 60 phút</p></div></div>
+  <div class="field" style="max-width:480px"><label for="ten">Tên Full Test<span class="req" aria-hidden="true">*</span></label><input class="inp" id="ten" value="Reading Full Test 02"></div>
+  <div class="ft">
+    <section class="card" aria-labelledby="s-h"><h2 id="s-h">Passage có sẵn</h2>
+      <div class="row" style="margin-top:12px"><label class="sr" for="fl">Lọc theo đề</label><select class="inp" id="fl"><option value="">Tất cả đề</option><option>Reading 01 · Rooftop farming</option><option>Reading 02 · Coral reefs</option><option>Reading 03 · Urban heat islands</option><option>Reading 04 · Sleep and memory</option></select></div>
+      <ul class="src" id="src" style="margin-top:8px"></ul></section>
+    <section class="card" aria-labelledby="o-h"><div class="spread"><h2 id="o-h">Thứ tự trong Full Test</h2><span class="small muted" id="cnt"></span></div>
+      <p class="small muted" style="margin-top:4px">Kéo để đổi thứ tự, hoặc dùng nút lên xuống.</p>
+      <ol class="ord" id="ord" style="margin-top:8px"></ol><div id="slots"></div>
+      <p class="err-msg" id="err" hidden></p></section>
+  </div>
+  <div class="bottom"><span class="small muted" id="tot"></span><span style="flex:1"></span><a class="btn ghost" href="../C09-xem-truoc-de/index.html">Xem trước</a><button class="btn sec" type="button" onclick="RISE.toast('Đã lưu nháp Full Test')">Lưu nháp</button><button class="btn" type="button" id="pub">Xuất bản Full Test</button></div>
+</div>
+</main>
+<script type="application/json" id="mock">{"code":"C10","name":"Ghép Full Test","states":[["ready","Đã chọn 2 passage"],["du","Đã chọn đủ 3"],["loi","Xuất bản khi thiếu passage"]],
+"applied":[["GV-FT-1","Mỗi passage hiện tiêu đề bài đọc, tên đề gốc, số câu và độ khó; không còn mọi nguồn đều tên \"Passage 1\". Danh sách hiện hết, không cắt trong khung cuộn nhỏ."],
+["Lọc","Ô lọc theo đề gốc."],
+["Sắp thứ tự","Kéo thả ở cột phải, có nút lên xuống cho người dùng bàn phím. Ô trống nhắc còn thiếu mấy passage."],
+["Xuất bản","Nút cố định ở cuối trang. Xuất bản khi chưa đủ 3 passage thì báo ngay dưới danh sách thứ tự."]]}</script>
+<script>
+window.pageInit=R=>{
+  const P=[['a','Rooftop farming in dense cities','Reading 01 · Rooftop farming',8,'6.0'],['b','The decline of coral reefs','Reading 02 · Coral reefs',13,'6.0'],['c','Cooling the concrete jungle','Reading 03 · Urban heat islands',13,'6.5'],['d','Why we dream','Reading 04 · Sleep and memory',14,'7.0'],['e','Memory consolidation in adolescents','Reading 04 · Sleep and memory',13,'7.0']];
+  let ord=['b','c'];const $=id=>document.getElementById(id);
+  const draw=()=>{const f=$('fl').value;
+    $('src').innerHTML=P.filter(p=>!f||p[2]===f).map(p=>{const used=ord.includes(p[0]);return `<li><div><b>${p[1]}</b><span class="small muted">${p[2]} · ${p[3]} câu · band ${p[4]}</span></div>${used?'<span class="chip pass">Đã chọn</span>':`<button class="btn sec s" type="button" data-add="${p[0]}" ${ord.length>=3?'disabled title="Đã đủ 3 passage"':''}>Thêm</button>`}</li>`}).join('');
+    $('ord').innerHTML=ord.map((id,i)=>{const p=P.find(x=>x[0]===id);return `<li draggable="true" data-id="${id}"><span class="grip" aria-hidden="true">${R.ic('grip')}</span><span class="pos">${i+1}</span><div><b>${p[1]}</b><span class="small muted">${p[2]} · ${p[3]} câu</span></div><span class="row tight"><button class="btn ghost s icon" type="button" data-mv="-1" data-id="${id}" aria-label="Chuyển ${p[1]} lên" ${i===0?'disabled':''}>${R.ic('up')}</button><button class="btn ghost s icon" type="button" data-mv="1" data-id="${id}" aria-label="Chuyển ${p[1]} xuống" ${i===ord.length-1?'disabled':''}>${R.ic('chd')}</button><button class="btn ghost s icon" type="button" data-rm="${id}" aria-label="Bỏ ${p[1]}">${R.ic('x')}</button></span></li>`}).join('');
+    $('slots').innerHTML=[...Array(Math.max(0,3-ord.length))].map((_,i)=>`<div class="slot">Passage ${ord.length+i+1}: chọn từ cột bên trái</div>`).join('');
+    const q=ord.reduce((s,id)=>s+P.find(x=>x[0]===id)[3],0);$('cnt').textContent=`${ord.length}/3 passage`;$('tot').textContent=`${ord.length}/3 passage · ${q} câu · 60 phút`;
+    if(ord.length===3)$('err').hidden=true};
+  $('fl').onchange=draw;
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),m=e.target.closest('[data-mv]'),r=e.target.closest('[data-rm]');
+    if(a&&ord.length<3){ord.push(a.dataset.add);draw()}
+    if(m){const i=ord.indexOf(m.dataset.id),j=i+ +m.dataset.mv;[ord[i],ord[j]]=[ord[j],ord[i]];draw();$('ord').querySelector(`[data-id="${m.dataset.id}"] [data-mv="${m.dataset.mv}"]:not(:disabled)`)?.focus()}
+    if(r){const i=ord.indexOf(r.dataset.rm),id=r.dataset.rm;ord.splice(i,1);draw();R.toast('Đã bỏ passage khỏi Full Test',{undo:()=>{ord.splice(i,0,id);draw()}})}});
+  let dragId=null;const O=$('ord');
+  O.addEventListener('dragstart',e=>{const li=e.target.closest('li');dragId=li.dataset.id;li.classList.add('drag')});
+  O.addEventListener('dragend',()=>{dragId=null;draw()});
+  O.addEventListener('dragover',e=>{e.preventDefault();O.querySelectorAll('li').forEach(x=>x.classList.remove('over'));e.target.closest('li')?.classList.add('over')});
+  O.addEventListener('drop',e=>{e.preventDefault();const li=e.target.closest('li');if(!li||!dragId)return;const from=ord.indexOf(dragId),to=ord.indexOf(li.dataset.id);ord.splice(from,1);ord.splice(to,0,dragId);draw()});
+  $('pub').onclick=()=>{if(ord.length<3){$('err').innerHTML=R.ic('err','s')+`<span>Full Test cần đủ 3 passage, bạn mới chọn ${ord.length}. Thêm ${3-ord.length} passage từ cột bên trái.</span>`;$('err').hidden=false;$('err').scrollIntoView({block:'center'});return}
+    R.toast('Đã xuất bản Reading Full Test 02. Học viên thấy đề trong Thư viện luyện thi.',{href:'../C07-kho-de/index.html',linkText:'Về kho đề'})};
+  window.onMockState=id=>{ord=id==='du'?['b','c','e']:['b','c'];draw();if(id==='loi')$('pub').click()};
+};
+</script>
+<script src="../_chung/rise.js"></script>
+</body>
+</html>

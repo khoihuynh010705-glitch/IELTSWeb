@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B05 Bài tập (gồm gia hạn, điểm phạt) · Mockup RISE IELTS</title>
+<link rel="stylesheet" href="../_chung/rise.css">
+<script src="../_chung/logo.js"></script>
+<style>
+.item .title a{color:var(--t1);text-decoration:none}
+.item .title a:hover{color:var(--iris);text-decoration:underline}
+.due{color:var(--warn);font-weight:500}
+.acts{display:flex;align-items:center;gap:16px}
+.quota{display:flex;align-items:center;gap:10px;color:var(--t2)}
+.pen td .sub{display:block;font-size:13px;color:var(--t3);margin-top:2px}
+</style>
+</head>
+<body data-role="hv" data-nav="B05">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+
+  <div class="head">
+    <div><h1>Bài tập</h1></div>
+    <p class="quota" data-hide="hetluot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Còn <strong id="quota">2/3</strong> lượt gia hạn trong tháng 12</span></p>
+    <p class="quota" data-show="hetluot" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Đã dùng hết 3/3 lượt gia hạn tháng 12. Lượt mới có từ 01/01/2027.</span></p>
+  </div>
+
+  <section class="card">
+    <div class="tabs" role="tablist" aria-label="Nhóm bài tập" id="tabs">
+      <button role="tab" id="t-can" aria-controls="p-can" aria-selected="true">Cần làm <span class="cnt" data-hide="empty">3</span><span class="cnt" data-show="empty" hidden>0</span></button>
+      <button role="tab" id="t-sap" aria-controls="p-sap" aria-selected="false" tabindex="-1">Sắp mở <span class="cnt">1</span></button>
+      <button role="tab" id="t-xong" aria-controls="p-xong" aria-selected="false" tabindex="-1">Đã xong <span class="cnt">4</span></button>
+      <button role="tab" id="t-phat" aria-controls="p-phat" aria-selected="false" tabindex="-1">Điểm phạt <span class="cnt">0</span></button>
+    </div>
+
+    <div role="tabpanel" id="p-can" aria-labelledby="t-can">
+      <div class="list" data-hide="empty">
+        <div class="item">
+          <div>
+            <div class="row tight"><span class="chip err"><span class="dot"></span>Cần làm lại</span><span class="title"><a href="../B06-chi-tiet-bai-tap/index.html">Reading 01 · Rooftop farming</a></span></div>
+            <div class="meta"><span>Luyện đề Reading</span><span class="due">Hạn 10:23 16/12 · còn 17 giờ</span><span>Đã gia hạn 1 lần</span><span>Tốt nhất 4/8 câu · cần 6/8 (≥ 70%)</span><span>6 lượt</span></div>
+          </div>
+          <div class="acts"><button class="link" type="button" data-ext="r1" data-hide="hetluot">Xin gia hạn</button><a class="btn" href="../B09-phong-thi/index.html">Làm lại</a></div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="row tight"><span class="chip info"><span class="dot"></span>Chưa làm</span><span class="title"><a href="../B17-nghe-chep/index.html">Nghe chép · Campus tour (đoạn 1)</a></span></div>
+            <div class="meta"><span>Nghe chép chính tả</span><span>Hạn 23:59 17/12 · còn 2 ngày</span><span>8 câu · khoảng 10 phút</span><span>Cần ≥ 80% từ đúng</span></div>
+          </div>
+          <div class="acts"><button class="link" type="button" data-ext="d1" data-hide="hetluot">Xin gia hạn</button><a class="btn sec" href="../B17-nghe-chep/index.html">Làm bài</a></div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="row tight"><span class="chip info"><span class="dot"></span>Chưa làm</span><span class="title"><a href="../B06-chi-tiet-bai-tap/index.html">Reading 02 · Coral reefs</a></span></div>
+            <div class="meta"><span>Luyện đề Reading</span><span>Hạn <span id="due2">23:59 18/12 · còn 3 ngày</span></span><span>1 passage · 8 câu · 20 phút</span><span>Cần ≥ 70%</span></div>
+          </div>
+          <div class="acts"><button class="link" type="button" data-ext="r2" data-hide="hetluot">Xin gia hạn</button><a class="btn sec" href="../B09-phong-thi/index.html">Làm bài</a></div>
+        </div>
+      </div>
+      <div class="empty" data-show="empty" hidden>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+        <h3>Không còn bài nào cần làm</h3>
+        <p>Bài tiếp theo mở lúc 08:00 19/12. Bạn có thể luyện thêm trong thư viện đề.</p>
+        <a class="btn sec" href="../B07-luyen-thi/index.html">Mở thư viện đề</a>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="p-sap" aria-labelledby="t-sap" hidden>
+      <div class="list">
+        <div class="item">
+          <div>
+            <div class="row tight"><span class="chip">Sắp mở</span><span class="title">Listening 01 · Campus tour</span></div>
+            <div class="meta"><span>Luyện đề Listening</span><span>Mở lúc 08:00 19/12 · hạn 23:59 21/12</span><span>1 section · 10 câu · 15 phút</span></div>
+          </div>
+          <span class="small muted">Mở sau 3 ngày</span>
+        </div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="p-xong" aria-labelledby="t-xong" hidden>
+      <div class="list">
+        <div class="item">
+          <div>
+            <div class="row tight"><span class="chip pass"><span class="dot"></span>Đã chấm</span><span class="title">Dịch bài · Rooftop farming, đoạn B</span></div>
+            <div class="meta"><span>Dịch bài</span><span>Nộp 21:30 13/12</span><span>Giáo viên chấm 8/10 lúc 09:15 14/12</span></div>
+          </div>
+          <a class="link" href="../B10-ket-qua-thi/index.html#dat">Xem nhận xét</a>
+        </div>
+        <div class="item">
+          <div>
+            <div class="row tight"><span class="chip pass"><span class="dot"></span>Đạt</span><span class="title">Vocabulary 01 · Academic verbs</span></div>
+            <div class="meta"><span>Luyện đề</span><span>Nộp 20:14 11/12</span><span>9/10 câu</span><span>1 lượt</span></div>
+          </div>
+          <a class="link" href="../B10-ket-qua-thi/index.html#dat">Xem bài làm</a>
+        </div>
+        <div class="item">
+          <div>
+            <div class="row tight"><span class="chip pass"><span class="dot"></span>Đạt</span><span class="title">Reading 00 · Placement</span></div>
+            <div class="meta"><span>Luyện đề Reading</span><span>Nộp 19:02 08/12</span><span>7/8 câu</span><span>2 lượt</span></div>
+          </div>
+          <a class="link" href="../B10-ket-qua-thi/index.html#dat">Xem bài làm</a>
+        </div>
+        <div class="item">
+          <div>
+            <div class="row tight"><span class="chip warn"><span class="dot"></span>Hết hạn, chưa đạt</span><span class="title">Grammar 01 · Tenses</span></div>
+            <div class="meta"><span>Luyện đề</span><span>Hết hạn 23:59 10/12</span><span>Tốt nhất 5/10 câu · cần 7/10</span><span>3 lượt</span></div>
+          </div>
+          <a class="link" href="../B10-ket-qua-thi/index.html">Xem bài làm</a>
+        </div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="p-phat" aria-labelledby="t-phat" hidden>
+      <div class="stack" style="padding-top:16px">
+        <div class="spread"><p><span class="big num">0</span> <span class="t2">điểm phạt đang tính</span></p><p class="small muted">Nộp trễ hạn bị 1 điểm. Điểm được gỡ tự động khi bài được gia hạn.</p></div>
+        <table class="pen">
+          <thead><tr><th>Bài tập</th><th>Lý do</th><th style="text-align:right">Điểm</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../B06-chi-tiet-bai-tap/index.html">Reading 01 · Rooftop farming</a></td>
+                <td>Trễ hạn 06:00 13/12/2026<span class="sub">Đã gỡ lúc 10:22 15/12/2026 vì bài được gia hạn</span></td>
+                <td style="text-align:right"><span class="strike num" aria-label="1 điểm, đã gỡ">+1</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<dialog id="dlg-ext" data-state="giahan giahan-loi" aria-labelledby="ext-h">
+  <form class="dlg" data-check data-ok="extOk" id="f-ext">
+    <div class="spread"><h2 id="ext-h">Xin gia hạn</h2><button type="button" class="btn icon" data-close aria-label="Đóng"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <p class="t2">Còn 2/3 lượt trong tháng 12. Yêu cầu được duyệt tự động nếu còn lượt, giáo viên nhận được thông báo.</p>
+    <div data-sum></div>
+    <div class="field">
+      <label for="ext-bai">Bài tập<span class="req" aria-hidden="true">*</span></label>
+      <select class="inp" id="ext-bai" required data-msg="Chọn bài cần gia hạn">
+        <option value="">Chọn bài</option>
+        <option value="r1" data-due="2026-12-16T10:23">Reading 01 · Rooftop farming (hạn 10:23 16/12)</option>
+        <option value="d1" data-due="2026-12-17T23:59">Nghe chép · Campus tour (hạn 23:59 17/12)</option>
+        <option value="r2" data-due="2026-12-18T23:59">Reading 02 · Coral reefs (hạn 23:59 18/12)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="ext-han">Hạn mới<span class="req" aria-hidden="true">*</span></label>
+      <div class="dp" id="dp-han" data-id="ext-han" data-req="1" data-base="2026-12-16T10:23" data-min="2026-12-16T10:24" data-max="2026-12-23T10:23" data-quick="1,2,3"></div>
+      <p class="hint" id="ext-han-h">Tối đa 7 ngày sau hạn hiện tại. Giờ 24h, theo giờ Việt Nam.</p>
+    </div>
+    <div class="field">
+      <label for="ext-ly">Lý do<span class="req" aria-hidden="true">*</span></label>
+      <textarea class="inp" id="ext-ly" required data-min="10" data-msg="Nhập lý do để giáo viên nắm tình hình" aria-describedby="ext-ly-h"></textarea>
+      <p class="hint" id="ext-ly-h">Ít nhất 10 ký tự. Giáo viên đọc được lý do này.</p>
+    </div>
+    <div class="acts"><button type="button" class="btn ghost" data-close>Hủy</button><button class="btn" type="submit">Gửi yêu cầu</button></div>
+  </form>
+</dialog>
+
+<script type="application/json" id="mock">{"code":"B05","name":"Bài tập (gộp B12 Gia hạn, B13 Điểm phạt)","states":[["ready","Có bài"],["empty","Không còn bài"],["giahan","Hộp xin gia hạn"],["giahan-loi","Gia hạn: báo lỗi"],["hetluot","Hết lượt gia hạn"],["diemphat","Tab điểm phạt"]],
+"applied":[["HV-BT-1","Còn 3 nhóm theo việc cần làm: Cần làm · Sắp mở · Đã xong. Bài sắp hết hạn lên đầu."],
+["HV-BT-2","Điểm ghi bằng số câu: \"4/8 câu · cần 6/8 (≥ 70%)\", không còn \"Điểm cao nhất: 0%\"."],
+["Loại bài","Mỗi bài ghi loại: Luyện đề Reading/Listening, Dịch bài, Nghe chép chính tả (yêu cầu mới của chủ dự án). Nghe chép mở trang B17."],
+["HV-BT-3","Mỗi bài một hàng, dòng nhãn còn 3–4 thông tin; bỏ nhãn kỹ năng và tên khóa lặp lại."],
+["H3","Xin gia hạn là link phụ trên từng bài, chỉ hiện khi bài còn hạn và còn lượt. Điểm phạt thành tab."],
+["HV-GH-1 / A-3","Hạn mới chọn bằng bộ chọn ngày dd/mm/yyyy, giờ 24h, tuần bắt đầu thứ 2, có nút nhanh +1/+2/+3 ngày, giới hạn +7 ngày."],
+["HV-GH-2 / A-4 / A-5","Ô bắt buộc có dấu *, lỗi hiện ngay dưới ô (bấm \"Gia hạn: báo lỗi\" để xem). Điều kiện 10 ký tự ghi dưới ô."],
+["HV-GH-3","Một dòng \"Còn 2/3 lượt gia hạn trong tháng 12\" thay cho 2 thẻ số liệu; bỏ dòng mô tả trùng tiêu đề."],
+["HV-GH-4","Đổi \"Xin gia hạn tự động\" thành \"Xin gia hạn\", ghi rõ \"duyệt tự động nếu còn lượt\"."],
+["HV-DP-1","Lý do viết tiếng Việt, không còn câu tiếng Anh kèm mã ID."],
+["HV-DP-2","Lần phạt đã gỡ: gạch ngang điểm, dòng phụ ghi giờ gỡ và lý do. Bản ghi gỡ điểm không thành hàng riêng, không ghi \"Hoàn tác bởi: Demo 1\"."],
+["HV-DP-3","Tên tab \"Điểm phạt\"; cột \"Lý do\" thay cho \"Lý do & Dấu vết kiểm toán\"."],
+["A-7","Gửi gia hạn xong có toast xác nhận kèm hạn mới và số lượt còn lại."]],
+"skipped":[["B12, B13 dạng trang riêng","Theo báo cáo mục 5.4: hai trang này gộp vào Bài tập. Thư mục B12 và B13 chuyển thẳng tới trạng thái tương ứng ở đây."]]}</script>
+<script>
+window.pageInit=R=>{
+  const d=document.getElementById('dlg-ext'),sel=document.getElementById('ext-bai'),box=document.getElementById('dp-han');
+  const rebase=()=>{const o=sel.selectedOptions[0];if(!o||!o.dataset.due)return;const b=o.dataset.due;const dt=new Date(b);const mn=new Date(dt.getTime()+60000),mx=new Date(dt.getTime()+7*864e5);
+    const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}T${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`;
+    Object.assign(box.dataset,{base:b,min:iso(mn),max:iso(mx),value:''});R.dp(box)};
+  sel.addEventListener('change',rebase);
+  document.querySelectorAll('[data-ext]').forEach(b=>b.addEventListener('click',()=>{R.state('giahan');sel.value=b.dataset.ext;rebase();document.getElementById('ext-han').focus()}));
+  window.extOk=f=>{const o=sel.selectedOptions[0];const v=document.getElementById('ext-han').value;d.close();
+    R.toast(`Đã gia hạn ${o.textContent.split(' (')[0]} đến ${v.split(' ')[1]} ${v.split(' ')[0].slice(0,5)}. Còn 1/3 lượt tháng 12.`);
+    document.getElementById('quota').textContent='1/3';if(o.value==='r2')document.getElementById('due2').textContent=`${v.split(' ')[1]} ${v.split(' ')[0].slice(0,5)}`};
+  const tabs=document.getElementById('tabs');
+  window.onMockState=id=>{
+    tabs.select(id==='diemphat'?'t-phat':'t-can');
+    if(id==='giahan'||id==='giahan-loi'){const f=document.getElementById('f-ext');f.reset();document.querySelectorAll('#f-ext [aria-invalid]').forEach(x=>R.showErr(x,''));document.querySelector('#f-ext .form-sum')?.remove();
+      if(id==='giahan'){sel.value='r1';rebase()}else{sel.value='';R.validate(f)}}
+  };
+};
+</script>
+<script src="../_chung/rise.js"></script>
+</body>
+</html>

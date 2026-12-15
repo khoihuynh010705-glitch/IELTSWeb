@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C14 Gia hạn · Mockup RISE IELTS</title>
+<link rel="stylesheet" href="../_chung/rise.css">
+<script src="../_chung/logo.js"></script>
+</head>
+<body data-role="gv" data-nav="C14">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <div class="head"><div><h1>Gia hạn</h1><p class="sub">Học viên tự gia hạn, tối đa 3 lượt mỗi tháng. Gia hạn được duyệt ngay và gỡ điểm phạt trễ hạn của bài đó.</p></div></div>
+  <div class="tabs" role="tablist" aria-label="Yêu cầu gia hạn" id="tl">
+    <button role="tab" id="t-m" aria-controls="p-m" aria-selected="true">Mới <span class="badge">1</span></button>
+    <button role="tab" id="t-a" aria-controls="p-a" aria-selected="false" tabindex="-1">Tất cả</button>
+  </div>
+  <section class="card" id="p-m" role="tabpanel" aria-labelledby="t-m">
+    <table data-hide="trong"><thead><tr><th>Học viên</th><th>Bài</th><th>Hạn cũ → hạn mới</th><th>Lý do</th><th>Lượt tháng 12</th><th><span class="sr">Thao tác</span></th></tr></thead><tbody id="tb">
+      <tr><td><a class="link" href="../C04-chi-tiet-hoc-vien/index.html">Lê Minh Anh</a><div class="small muted">Xin lúc 10:22 15/12/2026</div></td><td><a class="link" href="../C12-bai-tap-da-giao/index.html#ketqua">Reading 01 · Rooftop farming</a></td><td class="num">06:00 13/12 → <b>10:23 16/12</b></td><td>Em bị ốm hai hôm, xin làm lại cho đạt.</td><td>1/3</td>
+        <td style="text-align:right;white-space:nowrap"><button class="btn sec s" type="button" id="seen">Đã xem</button> <button class="btn ghost s" type="button" data-open="dlg-th">Thu hồi</button></td></tr>
+    </tbody></table>
+    <div class="empty" data-show="trong" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Không có yêu cầu gia hạn mới</h3><p>Khi học viên tự gia hạn một bài, yêu cầu hiện ở đây và trong chuông thông báo.</p></div>
+  </section>
+  <section class="card" id="p-a" role="tabpanel" aria-labelledby="t-a" hidden>
+    <table><thead><tr><th>Học viên</th><th>Bài</th><th>Hạn cũ → hạn mới</th><th>Lượt</th><th>Trạng thái</th></tr></thead><tbody>
+      <tr><td>Lê Minh Anh</td><td>Reading 01 · Rooftop farming</td><td class="num">06:00 13/12 → 10:23 16/12</td><td>1/3 tháng 12</td><td><span class="chip pass">Đã gia hạn</span></td></tr>
+      <tr><td>Đỗ Gia Huy</td><td>Listening 00 · Library orientation</td><td class="num">23:59 08/12 → 23:59 10/12</td><td>3/3 tháng 12</td><td><span class="chip">Bị từ chối · hết lượt</span></td></tr>
+      <tr><td>Nguyễn Thảo Vy</td><td>Listening 00 · Library orientation</td><td class="num">23:59 08/12 → 23:59 09/12</td><td>1/3 tháng 12</td><td><span class="chip err">Giáo viên thu hồi</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+</main>
+<dialog id="dlg-th" data-state="thuhoi" aria-labelledby="th-h"><div class="dlg">
+  <h2 id="th-h">Thu hồi gia hạn của Lê Minh Anh?</h2>
+  <p>Hạn của Reading 01 trở về <b>06:00 13/12/2026</b>, tức là đã quá hạn. Học viên không làm thêm lượt được và bị tính lại 1 điểm phạt. Lượt gia hạn tháng 12 được trả lại (còn 3/3).</p>
+  <div class="field"><label for="ld">Lý do gửi học viên</label><textarea class="inp" id="ld" rows="2" placeholder="Ví dụ: cô sẽ cho làm bù trên lớp"></textarea></div>
+  <div class="acts"><button class="btn ghost" type="button" data-close>Giữ gia hạn</button><button class="btn danger" type="button" id="th-ok">Thu hồi gia hạn</button></div></div></dialog>
+<script type="application/json" id="mock">{"code":"C14","name":"Gia hạn","states":[["ready","Có yêu cầu mới"],["trong","Không có yêu cầu mới"],["thuhoi","Xác nhận thu hồi"],["tatca","Tab Tất cả"]],
+"applied":[["GV-GH-1","\"Gia hạn\" có trong menu trái, nhóm Lớp học, kèm số yêu cầu mới."],
+["Hạn mức","Quy định 3 lượt mỗi tháng ghi ở đầu trang, số lượt đã dùng nằm trên từng dòng."],
+["Thu hồi (đề xuất thêm, cần chốt)","Việc gây hại cho học viên nên có hộp xác nhận nói rõ hậu quả (hạn trở về, điểm phạt tính lại) và ô lý do gửi học viên."],
+["A-1","Giờ dạng HH:mm dd/MM."]],
+"skipped":[["Duyệt tay","Báo cáo chốt gia hạn tự duyệt; mockup không thêm nút Duyệt / Từ chối, chỉ có Đã xem và Thu hồi."]]}</script>
+<script>
+window.pageInit=R=>{const $=id=>document.getElementById(id);
+  $('seen').onclick=()=>{R.state('trong');R.toast('Đã đánh dấu đã xem',{undo:()=>R.state('ready')})};
+  $('th-ok').onclick=()=>{$('dlg-th').close();R.state('trong');R.toast('Đã thu hồi gia hạn. Lê Minh Anh nhận được thông báo.',{undo:()=>R.state('ready')})};
+  window.onMockState=id=>{const t=$('tl');t.select&&t.select(id==='tatca'?'t-a':'t-m')}};
+</script>
+<script src="../_chung/rise.js"></script>
+</body>
+</html>

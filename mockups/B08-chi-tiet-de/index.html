@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B08 Chi tiết đề · Mockup RISE IELTS</title>
+<link rel="stylesheet" href="../_chung/rise.css">
+<script src="../_chung/logo.js"></script>
+<style>
+.pass{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);cursor:pointer;background:var(--card)}
+.pass:has(input:checked){border-color:var(--iris);background:var(--mist)}
+.pass input{width:20px;height:20px;accent-color:var(--iris)}
+.pass strong{display:block}
+.sticky{position:sticky;top:80px}
+</style>
+</head>
+<body data-role="hv" data-nav="B07">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <div>
+    <nav class="crumb" aria-label="Vị trí"><a href="../B07-luyen-thi/index.html">Luyện thi</a><span aria-hidden="true">/</span><span>Reading Full Test 01</span></nav>
+    <div class="head"><div><div class="row tight"><span class="chip info">Reading</span><span class="chip">Độ khó: band 6.5</span></div><h1 style="margin-top:8px">Reading Full Test 01</h1><p class="sub">3 passage · 40 câu · 60 phút · lần gần nhất 21:40 14/12: 27/40 câu, band 6.0</p></div></div>
+  </div>
+  <div class="grid2">
+    <section class="card stack" aria-labelledby="ps-h">
+      <div class="spread"><h2 id="ps-h">Chọn passage muốn làm</h2><button class="link small" type="button" id="all">Chọn cả 3 (Full Test)</button></div>
+      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:10px" aria-describedby="ps-err">
+        <legend class="sr">Passage</legend>
+        <label class="pass"><input type="checkbox" name="p" value="13" data-m="20" checked><span><strong>Passage 1 · Rooftop farming in dense cities</strong><span class="small muted">True/False/Not Given, điền từ</span></span><span class="small t2">13 câu · 20 phút</span></label>
+        <label class="pass"><input type="checkbox" name="p" value="13" data-m="20"><span><strong>Passage 2 · The history of the bicycle</strong><span class="small muted">Nối tiêu đề đoạn, trắc nghiệm</span></span><span class="small t2">13 câu · 20 phút</span></label>
+        <label class="pass"><input type="checkbox" name="p" value="14" data-m="20"><span><strong>Passage 3 · Why we forget</strong><span class="small muted">Yes/No/Not Given, tóm tắt</span></span><span class="small t2">14 câu · 20 phút</span></label>
+      </fieldset>
+      <p class="err-msg" id="ps-err" hidden><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Chọn ít nhất một passage để bắt đầu</span></p>
+    </section>
+    <aside class="card stack sticky" aria-labelledby="go-h">
+      <h2 id="go-h">Bắt đầu</h2>
+      <p class="t2"><strong id="sum">1 passage · 13 câu · 20 phút</strong></p>
+      <button class="btn full" type="button" id="start">Làm bài tính giờ</button>
+      <a class="btn sec full" href="../B09-phong-thi/index.html#doc" id="read">Đọc và học từ vựng (không tính giờ)</a>
+      <p class="small muted">Chế độ đọc mở bài đọc toàn màn hình, không có câu hỏi. Bôi đen một từ để lưu vào sổ từ vựng.</p>
+    </aside>
+  </div>
+</div>
+</main>
+<script type="application/json" id="mock">{"code":"B08","name":"Chi tiết đề","states":[["ready","Mặc định"],["chua-chon","Chưa chọn passage"]],
+"applied":[["HV-CD-1 / H18","Bỏ nút radio khi chỉ có một chế độ. Bố cục hai cột hết chiều ngang."],
+["HV-CD-2 / H19","\"Đọc và học từ vựng\" mở màn hình riêng (B09, chế độ đọc), không lồng vào cuối trang."],
+["HV-CD-3","Hai nút đặt trong thẻ \"Bắt đầu\" ngay cạnh danh sách passage; thẻ dính khi cuộn."],
+["Chọn passage","Danh sách passage có ô chọn, số câu, thời gian, dạng câu hỏi; tổng số câu và thời gian cập nhật theo lựa chọn."],
+["A-6","Nút \"Làm bài tính giờ\" luôn bấm được; chưa chọn passage thì báo lỗi ngay dưới danh sách (trạng thái \"Chưa chọn passage\")."]]}</script>
+<script>
+window.pageInit=R=>{
+  const bs=[...document.querySelectorAll('[name=p]')],err=document.getElementById('ps-err');
+  const sum=()=>{const c=bs.filter(b=>b.checked);document.getElementById('sum').textContent=c.length?`${c.length} passage · ${c.reduce((a,b)=>a+ +b.value,0)} câu · ${c.reduce((a,b)=>a+ +b.dataset.m,0)} phút`:'Chưa chọn passage';if(c.length)err.hidden=true};
+  bs.forEach(b=>b.onchange=sum);
+  document.getElementById('all').onclick=()=>{bs.forEach(b=>b.checked=true);sum()};
+  document.getElementById('start').onclick=()=>{if(!bs.some(b=>b.checked)){err.hidden=false;bs[0].focus();return}location.href='../B09-phong-thi/index.html#tudo'};
+  window.onMockState=id=>{bs.forEach((b,i)=>b.checked=id==='ready'&&i===0);sum();if(id==='chua-chon')document.getElementById('start').click();else err.hidden=true};
+};
+</script>
+<script src="../_chung/rise.js"></script>
+</body>
+</html>

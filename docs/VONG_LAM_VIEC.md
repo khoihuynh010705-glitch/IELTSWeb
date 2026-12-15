@@ -8,7 +8,8 @@
 
 ## Quy ước cho vòng 1
 - Mỗi agent nhận **một file** trong `tasks/` và chỉ ghi vào thư mục con riêng `mockups/<mã trang>/` (ví dụ `mockups/B02-tong-quan/`), để không đè lên nhau.
-- Mỗi mockup là HTML tĩnh, một file, không cần máy chủ, khung 1440×900, dữ liệu mẫu tiếng Việt. Không dùng mật khẩu hay dữ liệu thật của học viên.
+- Mỗi mockup là HTML tĩnh, không cần máy chủ, khung 1440×900, dữ liệu mẫu tiếng Việt. Không dùng mật khẩu hay dữ liệu thật của học viên.
+- Thành phần dùng chung nằm ở `mockups/_chung/` (CSS, JS, logo). Trang nào cũng nạp hai file này thay vì tự viết lại. Cấu hình thanh mockup (trạng thái, mã đã áp dụng) đặt trong `<script type="application/json" id="mock">` của từng trang.
 - Làm theo "Đề xuất UI/UX" trong file nhiệm vụ và các quyết định đã chốt (`docs/BOI_CANH.md`). Dùng thuật ngữ trong `docs/THUAT_NGU.md`.
 - Cuối mỗi mockup ghi danh sách mã mục (ví dụ `HV-PT-2`) đã áp dụng, mục nào bỏ qua thì nêu lý do.
 - Mục "sửa chung" (`tasks/00-sua-chung.md`) làm **trước hoặc song song** cho một bộ thành phần dùng chung (khung trang, ngày giờ, form, nút, thông báo) để các trang dùng lại.

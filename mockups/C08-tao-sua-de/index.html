@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C08 Tạo và sửa đề · Mockup RISE IELTS</title>
+<link rel="stylesheet" href="../_chung/rise.css">
+<script src="../_chung/logo.js"></script>
+<style>
+.ed{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+.toc{position:sticky;top:88px;display:grid;gap:2px;font-size:14px}
+.toc a{padding:6px 10px;color:var(--t2);text-decoration:none;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--t1);border-left-color:var(--t3)}
+.toc a.on{color:var(--iris);border-left-color:var(--iris);font-weight:600}
+.toc a.bad::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--err);margin-left:6px;vertical-align:middle}
+.qe{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.qe .n{font-weight:700;padding-top:10px}
+.blkc{scroll-margin-top:96px}
+.issues a{display:flex;gap:8px;align-items:flex-start;padding:8px 0;color:var(--t1);text-decoration:none;border-top:1px solid var(--line)}
+.issues a:hover span{text-decoration:underline}
+.seg input:checked+.segb{background:var(--t1);color:var(--paper)}
+.seg input:focus-visible+.segb{outline:2px solid var(--iris);outline-offset:-2px}
+.segb{color:var(--t2);font-weight:500}
+.ed .bottom{margin:24px 0 0;padding:12px 0}
+@media(max-width:900px){.ed{grid-template-columns:1fr}.toc{display:none}}
+</style>
+</head>
+<body data-role="gv" data-nav="C07">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <nav class="crumb" aria-label="Đường dẫn"><a href="../C07-kho-de/index.html">Kho đề</a> / <span aria-current="page" id="crumb">Reading 01 · Rooftop farming</span></nav>
+  <div class="head"><div><div class="row tight"><h1 id="h1">Sửa đề Reading 01 · Rooftop farming</h1><span id="stchip"></span></div><p class="sub" id="sub"></p></div></div>
+
+  <p class="note warn" data-show="ready" hidden style="margin-bottom:16px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/></svg><span><b>Đề này đang được học viên dùng.</b> Bấm "Cập nhật cho học viên" sẽ tạo phiên bản 7 và học viên thấy ngay; lượt đã nộp vẫn chấm theo phiên bản 6. Muốn sửa dần mà không ảnh hưởng học viên, <button class="link" type="button" onclick="location.hash='nhap';RISE.toast('Đã tạo bản nháp v7. Học viên vẫn thấy v6.')">tạo bản nháp mới</button>.</span></p>
+
+  <div class="ed">
+    <nav class="toc" aria-label="Mục lục đề" id="toc"></nav>
+    <form id="f" data-check data-ok="pubOk" novalidate>
+      <section class="card blkc" id="k-loi" data-show="kiemtra" hidden role="alert" aria-labelledby="kl-h" style="border-color:var(--err);margin-bottom:16px">
+        <h2 id="kl-h">Kiểm tra đề: còn 3 chỗ cần sửa trước khi xuất bản</h2>
+        <div class="issues" style="margin-top:8px">
+          <a href="#q-info"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--err)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Thông tin: chưa có tên đề</span></a>
+          <a href="#q4"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--err)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Nhóm câu 1, câu 4: chưa chọn đáp án đúng</span></a>
+          <a href="#q7"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--err)"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Nhóm câu 2, câu 7: chưa nhập đáp án</span></a>
+        </div>
+      </section>
+
+      <section class="card blkc" id="q-info" aria-labelledby="i-h"><h2 id="i-h">Thông tin</h2>
+        <div class="field" style="margin-top:12px"><label for="ten">Tên đề<span class="req" aria-hidden="true">*</span></label><input class="inp" id="ten" required data-msg="Nhập tên đề, ví dụ Reading 03 · Urban heat islands"><p class="hint">Học viên thấy tên này trong Thư viện luyện thi. Hệ thống không tự thêm số phiên bản vào tên.</p></div>
+        <div class="grid3">
+          <div class="field"><label for="kn">Kỹ năng</label><select class="inp" id="kn"><option>Reading</option><option>Listening</option></select></div>
+          <div class="field"><label for="dk">Độ khó</label><select class="inp" id="dk"><option>Band 5.5</option><option selected>Band 6.0</option><option>Band 6.5</option></select></div>
+          <div class="field"><label for="tg">Thời gian làm</label><select class="inp" id="tg"><option selected>20 phút</option><option>30 phút</option><option>60 phút</option></select></div>
+        </div>
+      </section>
+
+      <section class="card blkc" id="q-p1" aria-labelledby="p-h" style="margin-top:16px"><h2 id="p-h">Passage 1</h2>
+        <div class="field" style="margin-top:12px"><label for="pt">Tiêu đề bài đọc</label><input class="inp" id="pt"></div>
+        <div class="field"><label for="pc">Nội dung</label><textarea class="inp" id="pc" rows="8"></textarea><p class="hint">Mỗi đoạn một dòng. Bắt đầu dòng bằng A, B, C… nếu đề có câu hỏi theo đoạn. Tô đậm bằng Ctrl B.</p></div>
+      </section>
+
+      <section class="card blkc" id="q-g1" aria-labelledby="g1-h" style="margin-top:16px"><div class="spread"><h2 id="g1-h">Nhóm câu 1 · câu 1–5</h2><select class="inp" aria-label="Dạng câu của nhóm 1" style="width:auto"><option selected>True / False / Not Given</option><option>Multiple choice</option><option>Điền từ</option></select></div>
+        <div class="field" style="margin-top:12px"><label for="g1i">Hướng dẫn cho học viên</label><textarea class="inp" id="g1i" rows="2"></textarea></div>
+        <div id="g1"></div><button class="btn ghost s" type="button" data-ic="plus" onclick="RISE.toast('Mockup: thêm câu 6 vào nhóm 1',{icon:'info'})">Thêm câu</button>
+      </section>
+
+      <section class="card blkc" id="q-g2" aria-labelledby="g2-h" style="margin-top:16px"><div class="spread"><h2 id="g2-h">Nhóm câu 2 · câu 6–8</h2><select class="inp" aria-label="Dạng câu của nhóm 2" style="width:auto"><option>True / False / Not Given</option><option>Multiple choice</option><option selected>Điền từ</option></select></div>
+        <div class="field" style="margin-top:12px"><label for="g2i">Hướng dẫn cho học viên</label><textarea class="inp" id="g2i" rows="2"></textarea></div>
+        <div id="g2"></div><button class="btn ghost s" type="button" data-ic="plus" onclick="RISE.toast('Mockup: thêm câu 9 vào nhóm 2',{icon:'info'})">Thêm câu</button>
+      </section>
+      <button class="btn sec" type="button" data-ic="plus" style="margin-top:16px" onclick="RISE.toast('Mockup: thêm nhóm câu 3',{icon:'info'})">Thêm nhóm câu</button>
+
+      <div class="bottom">
+        <span class="small muted" id="dirty" role="status"></span><span class="sp" style="flex:1"></span>
+        <a class="btn ghost" href="../C09-xem-truoc-de/index.html">Xem trước</a>
+        <button class="btn sec" type="button" id="draft">Lưu nháp</button>
+        <button class="btn" type="submit" id="pub">Xuất bản</button>
+      </div>
+    </form>
+  </div>
+</div>
+</main>
+<script type="application/json" id="mock">{"code":"C08","name":"Tạo và sửa đề","states":[["ready","Sửa đề đã xuất bản (v6)"],["nhap","Bản nháp"],["kiemtra","Xuất bản: Kiểm tra đề báo lỗi"],["moi","Tạo đề mới"]],
+"applied":[["GV-SD-1","Xuất bản khi thiếu tên đề: báo đúng lý do ngay dưới ô và trong khung Kiểm tra đề, không còn \"Không thể kết nối đến máy chủ\"."],
+["GV-SD-2","Ô đáp án theo dạng câu: True/False/Not Given chọn 1 trong 3; điền từ là chữ tự do kèm biến thể chấp nhận. Không còn gõ được \"sdfsfd\"."],
+["GV-SD-3","\"Chưa lưu thay đổi\" và hộp hỏi rời trang chỉ xuất hiện sau khi đã sửa gì đó. Thử gõ vào một ô."],
+["GV-SD-5","Trên đề đã xuất bản, nút chính ghi \"Cập nhật cho học viên\" (tạo v7, học viên thấy ngay). Muốn sửa dần thì tạo bản nháp mới; bản đang xuất bản không đổi."],
+["GV-SD-4","Bỏ chữ máy và tiếng Anh: \"TARGET_65 · Part\", \"PUBLISHED · v6\", \"TinyMCE\", \"Press Alt+0 for help\". Trạng thái và phiên bản viết tiếng Việt."],
+["Kiểm tra đề","Bấm Xuất bản thì chạy kiểm tra, liệt kê từng vấn đề, bấm vào là nhảy tới chỗ cần sửa. Mục lục bên trái đánh dấu chấm đỏ phần có lỗi."],
+["Thanh dưới","Xem trước · Lưu nháp · Xuất bản, cố định ở cuối trang."]]}</script>
+<script>
+window.pageInit=R=>{
+  const TF=[['Rooftop farming was considered unusual ten years ago.','TRUE'],['Most rooftop farms are larger than 2,000 square metres.','FALSE'],['The Singapore study was paid for by a government agency.','NOT GIVEN'],['Planted roofs greatly reduce the cost of air conditioning.','FALSE'],['Hydroponic systems need electricity to operate.','TRUE']];
+  const GP=[['Many older buildings cannot support the ______ of wet soil.','weight','weights'],['Most heat enters a building through its ______.','windows','window'],['For many residents, rooftop farms create interest in where ______ comes from.','food','']];
+  const $=id=>document.getElementById(id);
+  const build=(mode)=>{const blank=mode==='moi',chk=mode==='kiemtra';
+    $('g1').innerHTML=TF.map(([q,a],i)=>{const n=i+1,ans=blank?'':(chk&&n===4?'':a);return `<div class="qe" id="q${n}"><span class="n">${n}</span><div><div class="field" style="margin:0 0 8px"><label class="sr" for="s${n}">Câu ${n}</label><input class="inp" id="s${n}" value="${blank?'':q}" placeholder="Nhập câu nhận định"></div>
+      <fieldset style="border:0;padding:0;margin:0"><legend class="small muted" style="margin-bottom:4px">Đáp án đúng câu ${n}</legend><div class="seg" role="radiogroup">${['TRUE','FALSE','NOT GIVEN'].map(o=>`<label style="display:inline-flex"><input type="radio" class="sr" name="a${n}" value="${o}" ${o===ans?'checked':''}><span class="segb" style="padding:6px 12px;cursor:pointer">${o}</span></label>`).join('')}</div>
+      ${chk&&n===4?'<p class="err-msg"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Chọn đáp án đúng cho câu 4</span></p>':''}</fieldset></div></div>`}).join('');
+    $('g2').innerHTML=GP.map(([q,a,v],i)=>{const n=i+6,ans=blank?'':(chk&&n===7?'':a);return `<div class="qe" id="q${n}"><span class="n">${n}</span><div><div class="field" style="margin:0 0 8px"><label class="sr" for="s${n}">Câu ${n}</label><input class="inp" id="s${n}" value="${blank?'':q}" placeholder="Câu có chỗ trống ______"></div>
+      <div class="grid-h"><div class="field" style="margin:0"><label for="a${n}">Đáp án đúng</label><input class="inp" id="a${n}" value="${ans}" ${chk&&n===7?'aria-invalid="true" aria-describedby="a7-err"':''}>${chk&&n===7?'<p class="err-msg" id="a7-err"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Nhập đáp án cho câu 7</span></p>':''}</div>
+      <div class="field" style="margin:0"><label for="v${n}">Biến thể chấp nhận</label><input class="inp" id="v${n}" value="${blank?'':(v||'')}" placeholder="Cách nhau bằng dấu phẩy"></div></div></div></div>`}).join('');
+    const set=(id,v)=>$(id).value=v;
+    set('ten',blank||chk?'':(mode==='nhap'?'Reading 03 · Urban heat islands':'Reading 01 · Rooftop farming'));
+    set('pt',blank?'':'Rooftop farming in dense cities');
+    set('pc',blank?'':'A Ten years ago, the idea of growing vegetables on the roof of an office tower was treated as a novelty…\nB Supporters argue that rooftop farms cut transport costs…\nC The greatest obstacle is weight…\nD Whether rooftop farming can feed a city remains doubtful…');
+    set('g1i',blank?'':'Do the following statements agree with the information given in Reading Passage 1? Write TRUE, FALSE or NOT GIVEN.');
+    set('g2i',blank?'':'Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.');
+    const pub=mode==='ready';
+    $('h1').textContent=blank?'Tạo đề mới':pub?'Sửa đề Reading 01 · Rooftop farming':'Sửa bản nháp';
+    $('crumb').textContent=blank?'Tạo đề mới':pub?'Reading 01 · Rooftop farming':(chk?'Bản nháp chưa đặt tên':'Reading 03 · Urban heat islands');
+    $('stchip').innerHTML=blank?'<span class="chip">Chưa lưu lần nào</span>':pub?'<span class="chip pass">Đã xuất bản · phiên bản 6</span>':'<span class="chip warn">Nháp · phiên bản 2</span>';
+    $('sub').textContent=blank?'':pub?'Sửa lần cuối 10:05 15/12/2026 · đang giao cho IR221226':'Lưu lần cuối 16:20 15/12/2026 · học viên chưa thấy bản này';
+    $('pub').textContent=pub?'Cập nhật cho học viên':'Xuất bản';$('draft').hidden=pub;
+    $('dirty').textContent='';dirty=false;
+    document.querySelectorAll('#f [aria-invalid]').forEach(x=>{if(!x.closest('.qe'))R.showErr(x,'')});
+    if(chk)R.showErr($('ten'),'Nhập tên đề, ví dụ Reading 03 · Urban heat islands');
+    toc(chk)};
+  const toc=chk=>{$('toc').innerHTML=[['q-info','Thông tin',chk],['q-p1','Passage 1'],['q-g1','Nhóm câu 1 · câu 1–5',chk],['q-g2','Nhóm câu 2 · câu 6–8',chk]].map(([id,l,b])=>`<a href="#${id}" data-to="${id}" class="${b?'bad':''}">${l}</a>`).join('')};
+  $('toc').onclick=e=>{const a=e.target.closest('[data-to]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.to).scrollIntoView({behavior:'smooth'});$('toc').querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a))};
+  document.addEventListener('click',e=>{const a=e.target.closest('.issues a');if(!a)return;e.preventDefault();const t=document.querySelector(a.getAttribute('href'));t.scrollIntoView({behavior:'smooth',block:'center'});(t.matches('input')?t:t.querySelector('input:not([type=radio]),input'))?.focus({preventScroll:true})});
+  let dirty=false;
+  $('f').addEventListener('input',()=>{if(!dirty){dirty=true;$('dirty').textContent='Có thay đổi chưa lưu'}});
+  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+  $('draft').onclick=()=>{dirty=false;$('dirty').textContent='Đã lưu nháp '+new Date().toTimeString().slice(0,5);R.toast('Đã lưu nháp. Học viên chưa thấy bản này.')};
+  window.pubOk=()=>{const missing=[...Array(5)].some((_,i)=>!document.querySelector(`[name=a${i+1}]:checked`))||[6,7,8].some(n=>!$('a'+n).value.trim());
+    if(missing){location.hash='kiemtra';return}
+    dirty=false;$('dirty').textContent='';R.toast(R.cur()==='ready'?'Đã cập nhật phiên bản 7. Học viên thấy bản mới từ lượt làm tiếp theo.':'Đã xuất bản đề. Học viên thấy đề trong Thư viện luyện thi.',{href:'../C07-kho-de/index.html',linkText:'Về kho đề'})};
+  $('f').addEventListener('submit',()=>{if(!$('ten').value.trim()&&R.cur()!=='kiemtra')setTimeout(()=>{location.hash='kiemtra'},0)},true);
+  window.onMockState=id=>{build(id);if(id==='kiemtra')setTimeout(()=>{$('k-loi').scrollIntoView({block:'start'});$('k-loi').querySelector('a').focus({preventScroll:true})},50)};
+};
+</script>
+<script src="../_chung/rise.js"></script>
+</body>
+</html>

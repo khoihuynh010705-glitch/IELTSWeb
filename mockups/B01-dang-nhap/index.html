@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B01 Đăng nhập · Mockup RISE IELTS</title>
+<link rel="stylesheet" href="../_chung/rise.css">
+<script src="../_chung/logo.js"></script>
+<style>
+body{display:grid;place-items:center;min-height:100vh;padding:24px}
+.login{width:min(440px,100%);display:grid;gap:24px}
+.login .logo svg{height:56px}
+.lab-row{display:flex;justify-content:space-between;align-items:baseline}
+</style>
+</head>
+<body>
+<main class="login" id="main">
+  <span class="logo" id="logo" aria-label="RISE IELTS"></span>
+  <section class="card stack l" data-hide="quen">
+    <div><h1 style="font-size:26px">Đăng nhập</h1><p class="t2" style="margin-top:6px">Dùng email trung tâm đã đăng ký cho bạn.</p></div>
+    <div class="note err" role="alert" data-show="sai" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><p>Email hoặc mật khẩu chưa đúng. Kiểm tra lại, hoặc bấm "Quên mật khẩu?".</p></div>
+    <form data-check data-ok="loginOk" id="f">
+      <div class="field"><label for="em">Email<span class="req" aria-hidden="true">*</span></label><input class="inp" id="em" type="email" required autocomplete="username" value="email@example.com"></div>
+      <div class="field">
+        <div class="lab-row"><label for="pw">Mật khẩu<span class="req" aria-hidden="true">*</span></label><button class="link small" type="button" onclick="RISE.state('quen')">Quên mật khẩu?</button></div>
+        <div class="inline-inp"><input class="inp" id="pw" type="password" required autocomplete="current-password" value="matkhau-mau"><button type="button" class="btn icon" id="eye" aria-label="Hiện mật khẩu" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      </div>
+      <label class="check"><input type="checkbox" checked> Ghi nhớ đăng nhập trên máy này</label>
+      <button class="btn full" type="submit">Đăng nhập</button>
+    </form>
+  </section>
+  <section class="card stack" data-show="quen" hidden aria-labelledby="q-h">
+    <h1 id="q-h" style="font-size:26px">Quên mật khẩu</h1>
+    <p>Website chưa có chức năng tự đặt lại mật khẩu. Hãy liên hệ quản trị viên trung tâm để được cấp mật khẩu mới:</p>
+    <ol style="margin:0;padding-left:20px;line-height:1.8"><li>Nhắn quản trị viên qua nhóm lớp hoặc gọi số hotline của trung tâm.</li><li>Gửi email bạn dùng để đăng nhập.</li><li>Đăng nhập bằng mật khẩu mới, rồi đổi mật khẩu trong Hồ sơ.</li></ol>
+    <button class="btn sec" type="button" onclick="RISE.state('ready')">Quay lại đăng nhập</button>
+  </section>
+</main>
+<script type="application/json" id="mock">{"code":"B01","name":"Đăng nhập","states":[["ready","Mặc định"],["loi","Bấm gửi khi để trống"],["sai","Sai mật khẩu"],["quen","Quên mật khẩu"]],
+"applied":[["HV-DN-1","Link \"Quên mật khẩu?\" cạnh nhãn Mật khẩu; chưa có luồng tự đặt lại thì mở hướng dẫn liên hệ quản trị viên."],
+["HV-DN-2","Bỏ dòng \"Lưu ý: bật hiển thị sẽ hiện rõ mật khẩu\". Nút con mắt có nhãn cho trình đọc màn hình."],
+["HV-DN-3","Trang đăng nhập không ghi quy định độ dài mật khẩu. Quy định chỉ hiện ở nơi đặt mật khẩu mới (Hồ sơ): 8 ký tự, chữ hoa, chữ số, ký tự đặc biệt."],
+["A-4","Lỗi ngay dưới ô, tiếng Việt; sai thông tin đăng nhập hiện ở đầu form vì không biết ô nào sai."]],
+"skipped":[["Hotline","Mockup không ghi số điện thoại thật; IT điền số của trung tâm."]]}</script>
+<script>
+window.pageInit=R=>{
+  document.getElementById('logo').innerHTML=window.RISE_LOGO;
+  const pw=document.getElementById('pw'),eye=document.getElementById('eye');
+  eye.onclick=()=>{const on=pw.type==='password';pw.type=on?'text':'password';eye.setAttribute('aria-pressed',on);eye.setAttribute('aria-label',on?'Ẩn mật khẩu':'Hiện mật khẩu')};
+  window.loginOk=()=>{location.href='../B02-tong-quan/index.html'};
+  window.onMockState=id=>{const em=document.getElementById('em');em.value=id==='loi'?'':'email@example.com';pw.value=id==='loi'?'':'matkhau-mau';
+    document.querySelectorAll('#f [aria-invalid]').forEach(x=>R.showErr(x,''));if(id==='loi')R.validate(document.getElementById('f'))};
+};
+</script>
+<script src="../_chung/rise.js"></script>
+</body>
+</html>

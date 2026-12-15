@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B10 Kết quả thi · Mockup RISE IELTS</title>
+<link rel="stylesheet" href="../_chung/rise.css">
+<script src="../_chung/logo.js"></script>
+<style>
+.verdict{font-size:30px;font-weight:600;line-height:1.2}
+.ok{color:var(--pass)}.no{color:var(--err)}
+.res td .ico{vertical-align:-4px}
+.lockbox{display:flex;gap:14px;align-items:center;padding:16px;border:1px dashed var(--input);background:var(--paper)}
+</style>
+</head>
+<body data-role="hv" data-nav="B05">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <div>
+    <nav class="crumb" aria-label="Vị trí"><a href="../B05-bai-tap/index.html" data-hide="tudo fulltest">Bài tập</a><a href="../B07-luyen-thi/index.html#lichsu" data-show="tudo fulltest" hidden>Luyện thi</a><span aria-hidden="true">/</span><span id="crumb-t">Reading 01 · Rooftop farming</span><span aria-hidden="true">/</span><span id="crumb-l">Lượt 6</span></nav>
+    <section class="card stack">
+      <div class="spread">
+        <div>
+          <p class="verdict" id="verdict"></p>
+          <p class="t2" style="margin-top:6px" id="meta"></p>
+        </div>
+        <div class="row" id="acts"></div>
+      </div>
+      <div class="note" id="bandbox"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="rv-h">
+    <div class="spread"><h2 id="rv-h">Bài làm của bạn</h2><span class="small muted" id="rv-sub"></span></div>
+    <div class="lockbox" id="lock" style="margin-top:16px"><svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><p><strong>Đáp án đúng đang khóa.</strong> <span id="lock-t">Còn thiếu 2 câu đúng để mở đáp án và phần dịch (cần 6/8).</span></p></div>
+    <table class="res" style="margin-top:12px"><thead><tr><th>Câu</th><th>Bạn trả lời</th><th>Kết quả</th><th>Đáp án đúng</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+
+  <section class="card stack" aria-labelledby="tr-h" data-show="dat" hidden>
+    <div class="spread"><h2 id="tr-h">Phần dịch · đoạn B</h2><span class="chip pass">Giáo viên đã chấm 8/10</span></div>
+    <div class="grid-h">
+      <div class="stack s"><p class="small muted">Bản dịch của bạn · nộp 21:30 13/12/2026</p><p>Những người ủng hộ cho rằng trang trại trên mái nhà giúp giảm chi phí vận chuyển và giảm lượng nhiệt mà tòa nhà hấp thụ vào mùa hè…</p></div>
+      <div class="stack s"><p class="small muted">Nhận xét của Trần Thu Hà · 09:15 14/12/2026</p><p>Dịch đúng ý. "Modest" ở đây nên là "không đáng kể", không phải "khiêm tốn".</p></div>
+    </div>
+  </section>
+</div>
+</main>
+<script type="application/json" id="mock">{"code":"B10","name":"Kết quả thi","states":[["ready","Chưa đạt (bài tập)"],["dat","Đạt"],["khong","Đúng 0 câu"],["tudo","Luyện tự do"],["fulltest","Full Test có band"]],
+"applied":[["HV-KQ-1","Band chỉ hiện khi đề đủ dài để quy đổi (Full Test hoặc từ 13 câu). Đúng 0 câu hay đề ngắn thì ghi \"Chưa đủ câu để quy đổi band\", không còn \"Band 5.0\" khi 0%."],
+["HV-KQ-2 / A-1","Giờ nộp theo giờ Việt Nam, ghi kèm thời gian làm: \"Làm trong 12 phút 07 giây · nộp lúc 15:46 15/12/2026\"."],
+["HV-KQ-3 / H20","Một dòng kết luận lớn thay cho 4 thẻ chữ in hoa giãn cách; bỏ vòng tròn rỗng; bảng theo phần chỉ hiện khi có từ 2 phần."],
+["HV-KQ-4","Ngay dưới kết luận có 2 nút: \"Làm lại\" (chính) và \"Về bài tập\"."],
+["Đáp án khóa","Vẫn cho biết câu nào đúng, câu nào sai; chỉ khóa đáp án đúng, ghi cụ thể còn thiếu mấy câu."],
+["HV-CB-4","Trang này mở được cho từng lượt nộp từ trang Chi tiết bài tập."]]}</script>
+<script>
+window.pageInit=R=>{
+  const Q=[['TRUE','TRUE'],['FALSE','FALSE'],['FALSE','NOT GIVEN'],['TRUE','FALSE'],['TRUE','TRUE'],['weight','weight'],['roof','windows'],['','food']];
+  const ok='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',no='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  const lockI='<svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+  const S={
+   ready:{v:'<span class="no">Chưa đạt</span> · 4/8 câu đúng · cần ≥ 70% (6/8)',m:'Bài tập · lượt 6 · làm trong 12 phút 07 giây · nộp lúc 15:46 15/12/2026',
+     acts:'<a class="btn sec" href="../B06-chi-tiet-bai-tap/index.html">Về bài tập</a><a class="btn" href="../B09-phong-thi/index.html">Làm lại (lượt 7)</a>',band:'Đề có 8 câu, chưa đủ để quy đổi band. Band được tính từ đề có ít nhất 13 câu.',ans:Q,lock:'Còn thiếu 2 câu đúng để mở đáp án và phần dịch (cần 6/8).'},
+   dat:{v:'<span class="ok">Đạt</span> · 7/8 câu đúng',m:'Bài tập · lượt 7 · làm trong 11 phút 30 giây · nộp lúc 20:40 15/12/2026',
+     acts:'<a class="btn sec" href="../B05-bai-tap/index.html">Về bài tập</a>',band:'Đề có 8 câu, chưa đủ để quy đổi band. Đáp án và phần dịch đã mở.',ans:Q.map((x,i)=>i===6?['window',x[1]]:[x[1],x[1]]),open:1,lc:'Lượt 7'},
+   khong:{v:'<span class="no">Chưa đạt</span> · 0/8 câu đúng · cần ≥ 70% (6/8)',m:'Bài tập · lượt 1 · làm trong 4 phút 48 giây · nộp lúc 19:40 12/12/2026',
+     acts:'<a class="btn sec" href="../B06-chi-tiet-bai-tap/index.html">Về bài tập</a><a class="btn" href="../B09-phong-thi/index.html">Làm lại</a>',band:'Chưa đủ câu để quy đổi band.',ans:Q.map(x=>['',x[1]]),lock:'Còn thiếu 6 câu đúng để mở đáp án và phần dịch (cần 6/8).',lc:'Lượt 1'},
+   tudo:{v:'9/13 câu đúng',m:'Luyện tự do · Reading 03 · Urban heat islands · làm trong 18 phút 40 giây · nộp lúc 16:12 15/12/2026',
+     acts:'<a class="btn sec" href="../B07-luyen-thi/index.html">Về thư viện đề</a><a class="btn" href="../B08-chi-tiet-de/index.html">Làm lại</a>',band:'Band ước tính 6.0 (theo bảng quy đổi IELTS Academic Reading, chỉ để tham khảo).',ans:Q,open:1,t:'Reading 03 · Urban heat islands',lc:'16:12 15/12'},
+   fulltest:{v:'27/40 câu đúng · band ước tính 6.0',m:'Luyện tự do · Full Test · làm trong 58 phút 12 giây · nộp lúc 21:40 14/12/2026',
+     acts:'<a class="btn sec" href="../B07-luyen-thi/index.html#lichsu">Về lịch sử làm bài</a><a class="btn" href="../B08-chi-tiet-de/index.html">Làm lại</a>',band:'Theo bảng quy đổi IELTS Academic Reading: 27/40 tương đương band 6.0. Passage 1: 10/13 · Passage 2: 9/13 · Passage 3: 8/14.',ans:Q,open:1,t:'Reading Full Test 01',lc:'21:40 14/12'}};
+  window.onMockState=id=>{const s=S[id];const $=x=>document.getElementById(x);
+    $('verdict').innerHTML=s.v;$('meta').textContent=s.m;$('acts').innerHTML=s.acts;
+    $('bandbox').innerHTML='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p>'+s.band+'</p>';
+    $('crumb-t').textContent=s.t||'Reading 01 · Rooftop farming';$('crumb-l').textContent=s.lc||'Lượt 6';
+    $('lock').hidden=!!s.open;if(s.lock)$('lock-t').textContent=s.lock;
+    const n=s.ans.filter(([a,c])=>a.toLowerCase()===c.toLowerCase()).length;$('rv-sub').textContent=`${n} đúng · ${8-n} sai hoặc bỏ trống`+(id==='tudo'||id==='fulltest'?' · hiện 8 câu đầu':'');
+    $('rows').innerHTML=s.ans.map(([a,c],i)=>{const r=a&&a.toLowerCase()===c.toLowerCase();return `<tr><td>${i+1}</td><td>${a?R.esc(a):'<span class="muted">Bỏ trống</span>'}</td><td class="${r?'ok':'no'}">${r?ok+' Đúng':no+' Sai'}</td><td>${s.open?'<strong>'+R.esc(c)+'</strong>':'<span class="muted">'+lockI+' Đang khóa</span>'}</td></tr>`}).join('')};
+};
+</script>
+<script src="../_chung/rise.js"></script>
+</body>
+</html>

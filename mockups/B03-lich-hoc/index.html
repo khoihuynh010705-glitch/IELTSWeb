@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B03 Lịch học (gồm khóa học) · Mockup RISE IELTS</title>
+<link rel="stylesheet" href="../_chung/rise.css">
+<script src="../_chung/logo.js"></script>
+<style>
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);margin-top:16px}
+.day{min-height:150px;border-right:1px solid var(--line);padding:10px;display:grid;align-content:start;gap:8px}
+.day:last-child{border-right:0}
+.day h3{font-size:13px;font-weight:500;color:var(--t3)}
+.day h3 b{display:block;font-size:20px;color:var(--t1);font-weight:600}
+.day.today h3 b{color:var(--iris)}
+.ses{background:var(--mist);color:var(--t1);padding:8px;font-size:13px;display:grid;gap:2px;border-left:3px solid var(--iris);text-decoration:none}
+.ses:hover{color:var(--t1);outline:1px solid var(--iris)}
+.dl{background:var(--warn-bg);border-left-color:var(--warn)}
+.empty-week{padding:20px;text-align:center;color:var(--t2);border:1px solid var(--line);border-top:0}
+</style>
+</head>
+<body data-role="hv" data-nav="B03">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <div class="head"><h1>Lịch học</h1></div>
+
+  <section class="card" aria-labelledby="kh-h">
+    <h2 id="kh-h" style="font-size:16px">Khóa đang học</h2>
+    <div class="item" style="padding-bottom:0">
+      <div>
+        <div class="row tight"><span class="chip info"><span class="dot"></span>Sắp khai giảng</span><span class="title">IR221226 · Advanced IELTS Listening &amp; Reading</span></div>
+        <div class="meta"><span>Giáo viên Trần Thu Hà</span><span>Thứ 3, Thứ 6 · 21:00–23:00</span><span>Khai giảng 22/12/2026 · học cuốn chiếu</span><span>Bài tập: 2/5 đạt</span><span>Band 5.0 → 6.0</span></div>
+      </div>
+      <a class="btn sec s" href="../B05-bai-tap/index.html">Bài tập của khóa</a>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="w-h">
+    <div class="spread">
+      <div class="row"><h2 id="w-h"><span data-hide="tuan-sau">Tuần 14/12 – 20/12/2026</span><span data-show="tuan-sau" hidden>Tuần 21/12 – 27/12/2026</span></h2></div>
+      <div class="row tight">
+        <button class="btn ghost s" type="button" onclick="RISE.state('ready')" aria-label="Tuần trước"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="btn ghost s" type="button" onclick="RISE.state('ready')">Tuần này</button>
+        <button class="btn ghost s" type="button" onclick="RISE.state('tuan-sau')" aria-label="Tuần sau"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="week" data-hide="tuan-sau">
+      <div class="day"><h3>Thứ 2<b>14</b></h3></div>
+      <div class="day today"><h3>Thứ 3 · hôm nay<b>15</b></h3></div>
+      <div class="day"><h3>Thứ 4<b>16</b></h3><a class="ses dl" href="../B06-chi-tiet-bai-tap/index.html"><strong>Hạn 10:23</strong>Reading 01</a></div>
+      <div class="day"><h3>Thứ 5<b>17</b></h3><a class="ses dl" href="../B17-nghe-chep/index.html"><strong>Hạn 23:59</strong>Nghe chép · Campus tour</a></div>
+      <div class="day"><h3>Thứ 6<b>18</b></h3><a class="ses dl" href="../B06-chi-tiet-bai-tap/index.html"><strong>Hạn 23:59</strong>Reading 02</a></div>
+      <div class="day"><h3>Thứ 7<b>19</b></h3></div>
+      <div class="day"><h3>Chủ nhật<b>20</b></h3></div>
+    </div>
+    <p class="empty-week" data-hide="tuan-sau">Tuần này không có buổi học · Buổi gần nhất: Thứ 3, 22/12 lúc 21:00 <button class="link" type="button" onclick="RISE.state('tuan-sau')">Xem tuần sau</button></p>
+    <div class="week" data-show="tuan-sau" hidden>
+      <div class="day"><h3>Thứ 2<b>21</b></h3></div>
+      <div class="day"><h3>Thứ 3<b>22</b></h3><div class="ses"><strong>21:00 – 23:00</strong>Buổi 1 · Workshop Reading<span class="muted">Meet mở lúc 20:45</span></div></div>
+      <div class="day"><h3>Thứ 4<b>23</b></h3></div>
+      <div class="day"><h3>Thứ 5<b>24</b></h3></div>
+      <div class="day"><h3>Thứ 6<b>25</b></h3><div class="ses"><strong>21:00 – 23:00</strong>Buổi 2 · Listening<span class="muted">Meet mở lúc 20:45</span></div></div>
+      <div class="day"><h3>Thứ 7<b>26</b></h3></div>
+      <div class="day"><h3>Chủ nhật<b>27</b></h3></div>
+    </div>
+    <p class="small muted" style="margin-top:12px">Ô màu tím là buổi học, ô màu vàng là hạn nộp bài tập. Giờ Việt Nam.</p>
+  </section>
+</div>
+</main>
+<script type="application/json" id="mock">{"code":"B03","name":"Lịch học (gộp B04 Khóa học)","states":[["ready","Tuần này (trống buổi học)"],["tuan-sau","Tuần sau (có buổi học)"]],
+"applied":[["HV-LH-1","Tuần không có buổi học: ô ngày để trống, chỉ một dòng \"Tuần này không có buổi học\"."],
+["HV-LH-2","Dòng đó ghi buổi gần nhất (Thứ 3, 22/12 lúc 21:00) và nút nhảy tới tuần đó."],
+["H2 / B04","Thông tin khóa (mã, tên, giáo viên, lịch cố định, ngày khai giảng, tiến độ bài tập, band theo khóa) đưa lên đầu trang này; trang Khóa học bỏ khỏi menu."],
+["HV-KH-1","Thiếu ngày kết thúc thì ghi \"học cuốn chiếu\" thay cho \"– —\"."],
+["HV-KH-2","Bỏ chữ \"Múi giờ lớp: Asia/Ho_Chi_Minh\"; chỉ ghi chú \"Giờ Việt Nam\" một lần."],
+["HV-KH-3","Một tên trạng thái \"Sắp khai giảng\"."],
+["Thêm","Hạn nộp bài tập hiện trên lịch tuần, bấm vào mở bài."]]}</script>
+<script src="../_chung/rise.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B16 Hồ sơ học viên · Mockup RISE IELTS</title>
+<link rel="stylesheet" href="../_chung/rise.css">
+<script src="../_chung/logo.js"></script>
+</head>
+<body data-role="hv" data-nav="">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap" style="max-width:820px">
+  <div class="head"><h1>Hồ sơ</h1></div>
+
+  <section class="card stack" aria-labelledby="s1">
+    <h2 id="s1">Thông tin cá nhân</h2>
+    <form data-check data-ok-msg="Đã lưu thông tin cá nhân" id="f1">
+      <div class="grid-h">
+        <div class="field"><label for="ten">Họ và tên<span class="req" aria-hidden="true">*</span></label><input class="inp" id="ten" required value="Lê Minh Anh"></div>
+        <div class="field"><label for="goi">Tên gọi</label><input class="inp" id="goi" value="Minh Anh" aria-describedby="goi-h"><p class="hint" id="goi-h">Dùng trong lời chào. Để trống thì dùng họ và tên.</p></div>
+        <div class="field"><label for="em">Email đăng nhập</label><input class="inp" id="em" value="email@example.com" readonly aria-describedby="em-h"><p class="hint" id="em-h">Muốn đổi email thì liên hệ quản trị viên.</p></div>
+        <div class="field"><label for="sdt">Số điện thoại</label><input class="inp" id="sdt" inputmode="tel" placeholder="Ví dụ 0912 345 678"></div>
+      </div>
+      <div class="row end"><button class="btn" type="submit">Lưu thông tin</button></div>
+    </form>
+  </section>
+
+  <section class="card stack" aria-labelledby="s2">
+    <div class="spread"><h2 id="s2">Học tập</h2><span class="small muted">Theo khóa IR221226 · giáo viên cập nhật</span></div>
+    <dl class="kv" style="font-size:15px"><dt>Khóa đang học</dt><dd>IR221226 · Advanced IELTS Listening &amp; Reading</dd><dt>Band đầu vào</dt><dd>5.0</dd><dt>Band mục tiêu</dt><dd>6.0</dd></dl>
+    <p class="small muted">Band lấy theo khóa có ngày khai giảng gần nhất. Bạn không sửa được ở đây; nếu thấy chưa đúng, báo giáo viên.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="s3">
+    <h2 id="s3">Bảo mật</h2>
+    <form data-check data-ok="pwOk" id="f3">
+      <div class="field" style="max-width:420px"><label for="cu">Mật khẩu hiện tại<span class="req" aria-hidden="true">*</span></label><input class="inp" id="cu" type="password" required autocomplete="current-password"></div>
+      <div class="grid-h">
+        <div class="field"><label for="moi">Mật khẩu mới<span class="req" aria-hidden="true">*</span></label><input class="inp" id="moi" type="password" required data-rule="pw" autocomplete="new-password" aria-describedby="rules">
+          <ul class="pw-rules" id="rules" aria-live="polite"></ul></div>
+        <div class="field"><label for="lai">Nhập lại mật khẩu mới<span class="req" aria-hidden="true">*</span></label><input class="inp" id="lai" type="password" required data-match="#moi" data-match-msg="Mật khẩu nhập lại chưa khớp với mật khẩu mới" autocomplete="new-password"></div>
+      </div>
+      <div class="row end"><button class="btn" type="submit">Đổi mật khẩu</button></div>
+    </form>
+  </section>
+</div>
+</main>
+<script type="application/json" id="mock">{"code":"B16","name":"Hồ sơ học viên","states":[["ready","Mặc định"],["loi-mk","Lỗi đổi mật khẩu"]],
+"applied":[["HV-HS-1","Band đầu vào và mục tiêu lấy theo khóa, chỉ để xem, ghi \"Theo khóa IR221226\" (đã chốt). Hết lệch 6.0 / 7.0."],
+["HV-HS-2 / H26","Bỏ khối bên trái lặp thông tin; một cột ba khối Thông tin cá nhân · Học tập · Bảo mật. Tiêu đề chỉ viết hoa chữ đầu. Nút đổi mật khẩu dùng màu chính (A-11)."],
+["HV-HS-3","Mỗi lỗi mật khẩu nằm dưới đúng ô: mật khẩu hiện tại sai, mật khẩu mới thiếu điều kiện, nhập lại không khớp."],
+["Quy định mật khẩu","Danh sách tự đánh dấu khi gõ: 8 ký tự, chữ hoa, chữ số, ký tự đặc biệt (thống nhất với HV-DN-3)."],
+["Tên gọi","Thêm ô Tên gọi dùng cho lời chào ở Tổng quan (sửa gốc lỗi \"Chào 1,\")."],
+["A-6","Nút lưu luôn bấm được, không bị làm mờ."]]}</script>
+<script>
+window.pageInit=R=>{
+  const moi=document.getElementById('moi'),ul=document.getElementById('rules');
+  const draw=()=>ul.innerHTML=R.PW.map(([t,f])=>{const ok=f(moi.value);return `<li class="${ok?'ok':''}"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true">${ok?'<path d="M20 6 9 17l-5-5"/>':'<circle cx="12" cy="12" r="4"/>'}</svg>${t}${ok?'<span class="sr"> (đạt)</span>':''}</li>`}).join('');
+  moi.addEventListener('input',draw);draw();
+  window.pwOk=f=>{if(document.getElementById('cu').value==='saimatkhau'){R.showErr(document.getElementById('cu'),'Mật khẩu hiện tại chưa đúng');document.getElementById('cu').focus();return}f.reset();draw();R.toast('Đã đổi mật khẩu. Lần đăng nhập sau dùng mật khẩu mới.')};
+  window.onMockState=id=>{const f=document.getElementById('f3');f.reset();f.querySelectorAll('[aria-invalid]').forEach(x=>R.showErr(x,''));
+    if(id==='loi-mk'){document.getElementById('cu').value='saimatkhau';moi.value='Rise2026';document.getElementById('lai').value='Rise2025';draw();R.validate(f);R.showErr(document.getElementById('cu'),'Mật khẩu hiện tại chưa đúng')}else draw()};
+};
+</script>
+<script src="../_chung/rise.js"></script>
+</body>
+</html>

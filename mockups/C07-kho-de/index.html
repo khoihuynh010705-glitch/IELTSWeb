@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C07 Kho đề · Mockup RISE IELTS</title>
+<link rel="stylesheet" href="../_chung/rise.css">
+<script src="../_chung/logo.js"></script>
+<style>
+.hist td{background:var(--paper);font-size:13px}
+.newmenu a{display:grid;gap:2px}
+.newmenu a span{font-size:13px;color:var(--t3);font-weight:400}
+</style>
+</head>
+<body data-role="gv" data-nav="C07">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <div class="head"><div><h1>Kho đề</h1><p class="sub">Đề đã xuất bản hiện trong Thư viện luyện thi của học viên và chọn được khi giao bài</p></div>
+    <span class="anchor"><button class="btn" type="button" data-pop="pop-new" aria-expanded="false">Tạo mới<svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="pop newmenu" id="pop-new" hidden style="right:0;left:auto;width:280px">
+        <a href="../C08-tao-sua-de/index.html#moi"><b>Đề Reading hoặc Listening</b><span>Passage, nhóm câu, đáp án</span></a>
+        <a href="../C17-soan-nghe-chep/index.html#moi"><b>Bài nghe chép chính tả</b><span>File nghe và lời thoại, tự tách câu</span></a>
+        <a href="../C10-ghep-full-test/index.html"><b>Ghép Full Test</b><span>Ghép 3 passage đã có thành một đề</span></a>
+      </div></span></div>
+
+  <div class="tabs" role="tablist" aria-label="Loại đề" id="tl">
+    <button role="tab" id="t-de" aria-controls="p-de" aria-selected="true">Đề luyện thi <span class="badge" style="background:var(--line);color:var(--t1)">5</span></button>
+    <button role="tab" id="t-nc" aria-controls="p-nc" aria-selected="false" tabindex="-1">Nghe chép <span class="badge" style="background:var(--line);color:var(--t1)">2</span></button>
+  </div>
+
+  <section class="card" id="p-de" role="tabpanel" aria-labelledby="t-de">
+    <div class="row">
+      <div class="field" style="margin:0"><label class="sr" for="q">Tìm đề</label><input class="inp" id="q" placeholder="Tìm theo tên đề"></div>
+      <div class="seg" role="group" aria-label="Lọc trạng thái"><button type="button" aria-pressed="true">Tất cả</button><button type="button" aria-pressed="false">Đã xuất bản</button><button type="button" aria-pressed="false">Nháp</button></div>
+    </div>
+    <table style="margin-top:12px" id="tb"><thead><tr><th data-sort>Tên đề</th><th>Kỹ năng</th><th>Trạng thái</th><th data-sort>Phiên bản</th><th><span class="sr">Thao tác</span></th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section class="card" id="p-nc" role="tabpanel" aria-labelledby="t-nc" hidden>
+    <table><thead><tr><th>Bài nghe chép</th><th>Số câu</th><th>Độ dài</th><th>Ngưỡng đạt</th><th>Trạng thái</th><th><span class="sr">Thao tác</span></th></tr></thead><tbody>
+      <tr><td><a class="link" href="../C17-soan-nghe-chep/index.html"><b>Campus tour</b></a><div class="small muted">Đang giao cho IR221226, hạn 17/12</div></td><td>8</td><td>1 phút 12 giây</td><td>≥ 80% số từ</td><td><span class="chip pass">Đã lưu vào kho</span></td><td style="text-align:right"><a class="btn sec s" href="../C17-soan-nghe-chep/index.html">Sửa</a> <a class="btn ghost s" href="../C11-giao-bai/index.html#nghechep">Giao bài</a></td></tr>
+      <tr><td><a class="link" href="../C17-soan-nghe-chep/index.html"><b>Library orientation</b></a></td><td>10</td><td>1 phút 40 giây</td><td>≥ 80% số từ</td><td><span class="chip">Nháp</span></td><td style="text-align:right"><a class="btn sec s" href="../C17-soan-nghe-chep/index.html">Sửa</a></td></tr>
+    </tbody></table>
+  </section>
+</div>
+</main>
+
+<dialog id="dlg-xb" data-state="xuatban" aria-labelledby="xb-h"><div class="dlg">
+  <h2 id="xb-h">Xuất bản Reading 03 · Urban heat islands?</h2>
+  <p>Học viên sẽ thấy đề này trong <b>Thư viện luyện thi</b>, và bạn chọn được đề khi giao bài.</p>
+  <p class="note pass"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Kiểm tra đề: 13 câu đều có đáp án, 1 passage có nội dung.</span></p>
+  <div class="acts"><button class="btn ghost" type="button" data-close>Để sau</button><button class="btn" type="button" id="xb-ok">Xuất bản đề</button></div></div></dialog>
+
+<dialog id="dlg-go" data-state="goxuatban" aria-labelledby="go-h"><div class="dlg">
+  <h2 id="go-h">Gỡ xuất bản Reading 01 · Rooftop farming?</h2>
+  <p>Đề biến khỏi Thư viện luyện thi và không chọn được khi giao bài mới.</p>
+  <ul style="margin:0;padding-left:18px"><li>Bài giao đang mở dùng đề này (<b>Reading 01, hạn 16/12</b>) vẫn làm được tới hết hạn.</li><li>Lượt làm cũ của học viên được giữ nguyên.</li><li>Xuất bản lại bất cứ lúc nào.</li></ul>
+  <div class="acts"><button class="btn ghost" type="button" data-close>Giữ xuất bản</button><button class="btn" type="button" id="go-ok">Gỡ xuất bản</button></div></div></dialog>
+
+<dialog id="dlg-xoa" data-state="xoa" aria-labelledby="xoa-h"><div class="dlg">
+  <h2 id="xoa-h">Xóa Reading 01 · Rooftop farming?</h2>
+  <p class="note err"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Đề đang dùng trong 1 bài giao còn hạn và có 38 lượt làm. Không xóa được đề đang dùng.</span></p>
+  <p>Bạn có thể <b>gỡ xuất bản</b>: đề ẩn với học viên, lượt làm cũ vẫn giữ.</p>
+  <div class="acts"><button class="btn ghost" type="button" data-close>Đóng</button><button class="btn" type="button" onclick="this.closest('dialog').close();RISE.state('goxuatban')">Gỡ xuất bản thay vì xóa</button></div></div></dialog>
+
+<script type="application/json" id="mock">{"code":"C07","name":"Kho đề","states":[["ready","Danh sách"],["lichsu","Mở lịch sử phiên bản"],["xuatban","Xác nhận xuất bản"],["goxuatban","Xác nhận gỡ xuất bản"],["xoa","Xóa đề đang dùng"],["nghechep","Tab Nghe chép"]],
+"applied":[["GV-KD-1","Mỗi đề một dòng: tên gốc, kỹ năng, trạng thái phiên bản mới nhất, \"v6 · sửa 15/12\". Tên không còn \"(v3) (v5) (v6)\". Bản nháp trùng gộp vào lịch sử."],
+["GV-KD-2","Không còn nút \"Bản v6\". Trong menu ⋯ ghi \"Tạo bản nháp mới\", có dòng giải thích."],
+["GV-KD-3 / A-8","Xuất bản hỏi xác nhận, nói rõ ai thấy đề, kèm kết quả Kiểm tra đề. Sau khi xuất bản có Hoàn tác."],
+["GV-KD-4","Mỗi dòng một nút chính \"Sửa\" và menu ⋯ (Xem trước · Tạo bản nháp mới · Xuất bản/Gỡ xuất bản · Lịch sử phiên bản · Xóa). Xóa có chữ, không chỉ biểu tượng."],
+["GV-KD-5","Có \"Gỡ xuất bản\": ẩn với học viên, giữ lượt làm cũ. Đề đang dùng thì không xóa được, gợi ý gỡ xuất bản."],
+["Nghe chép","Tab riêng cho bài nghe chép. Nút Tạo mới có 3 lựa chọn, kèm bài nghe chép."]]}</script>
+<script>
+window.pageInit=R=>{
+  const D=[['r1','Reading 01 · Rooftop farming','Reading','pub','v6 · sửa 15/12',6,'Đang giao cho IR221226'],['r2','Reading 02 · Coral reefs','Reading','pub','v2 · sửa 14/12',2,'Đang giao cho IR221226'],['r3','Reading 03 · Urban heat islands','Reading','draft','v2 · sửa 15/12',2,''],['l1','Listening 01 · Campus tour','Listening','pub','v3 · sửa 10/12',3,'Giao cho IR221226, mở 19/12'],['ft','Reading Full Test 01','Reading','pub','v1 · sửa 01/12',1,'3 passage · 40 câu']];
+  const H=[['v6','Đã xuất bản','10:05 15/12/2026','Sửa đáp án câu 2'],['v5','Thay thế','21:40 13/12/2026','Thêm câu 8'],['v4','Thay thế','20:12 12/12/2026',''],['v3','Bản nháp bỏ dở','19:30 12/12/2026','']];
+  const chip=s=>s==='pub'?'<span class="chip pass">Đã xuất bản</span>':s==='off'?'<span class="chip">Đã gỡ xuất bản</span>':'<span class="chip warn">Nháp</span>';
+  const tb=document.querySelector('#tb tbody');
+  const draw=(open)=>{tb.innerHTML=D.map(d=>`<tr><td><a class="link" href="../C08-tao-sua-de/index.html${d[3]==='pub'?'':'#nhap'}"><b>${d[1]}</b></a>${d[6]?`<div class="small muted">${d[6]}</div>`:''}</td><td>${d[2]}</td><td>${chip(d[3])}</td><td data-v="${d[5]}" class="num">${d[4]}</td>
+    <td style="text-align:right;white-space:nowrap"><a class="btn sec s" href="../C08-tao-sua-de/index.html${d[3]==='pub'?'':'#nhap'}">Sửa</a> <span class="anchor"><button class="btn ghost s icon" type="button" data-pop="m-${d[0]}" aria-expanded="false" aria-label="Thao tác khác với ${d[1]}">${R.ic('more')}</button>
+    <div class="pop" id="m-${d[0]}" hidden style="right:0;left:auto;width:260px"><a href="../C09-xem-truoc-de/index.html">${R.ic('eye')}Xem trước</a><button class="mi" type="button" data-act="nhap" data-id="${d[0]}">${R.ic('copy')}<span>Tạo bản nháp mới<br><span class="small muted">Sửa thoải mái, bản đang xuất bản không đổi</span></span></button>
+    ${d[3]==='pub'?`<button class="mi" type="button" data-act="go" data-id="${d[0]}">${R.ic('eye')}Gỡ xuất bản</button>`:`<button class="mi" type="button" data-act="xb" data-id="${d[0]}">${R.ic('send')}Xuất bản</button>`}
+    <button class="mi" type="button" data-act="ls" data-id="${d[0]}">${R.ic('history')}Lịch sử phiên bản</button><hr><button class="mi" type="button" data-act="xoa" data-id="${d[0]}" style="color:var(--err)">${R.ic('trash')}Xóa đề</button></div></span></td></tr>
+    ${open===d[0]?`<tr class="hist"><td colspan="5"><b>Lịch sử phiên bản</b><table style="margin-top:6px"><tbody>${H.map(h=>`<tr><td>${h[0]}</td><td>${h[1]}</td><td class="num">${h[2]}</td><td>${h[3]||'<span class="muted">Không ghi chú</span>'}</td><td><a class="link" href="../C09-xem-truoc-de/index.html">Xem</a></td></tr>`).join('')}</tbody></table></td></tr>`:''}`).join('')};
+  draw();
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,d=D.find(x=>x[0]===id);
+    if(a==='xb'){document.getElementById('xb-h').textContent=`Xuất bản ${d[1]}?`;R.state('xuatban')}
+    if(a==='go'){document.getElementById('go-h').textContent=`Gỡ xuất bản ${d[1]}?`;R.state('goxuatban')}
+    if(a==='xoa'){if(d[3]==='draft'){const i=D.indexOf(d);D.splice(i,1);draw();R.toast(`Đã xóa ${d[1]}`,{undo:()=>{D.splice(i,0,d);draw()}})}else{document.getElementById('xoa-h').textContent=`Xóa ${d[1]}?`;R.state('xoa')}}
+    if(a==='ls')draw(id);
+    if(a==='nhap')R.toast(`Đã tạo bản nháp v${d[5]+1} của ${d[1]}. Học viên vẫn thấy v${d[5]}.`,{href:'../C08-tao-sua-de/index.html#nhap',linkText:'Mở bản nháp'})});
+  document.getElementById('xb-ok').onclick=()=>{document.getElementById('dlg-xb').close();const d=D[2];d[3]='pub';draw();R.toast(`Đã xuất bản ${d[1]}`,{undo:()=>{d[3]='draft';draw()}})};
+  document.getElementById('go-ok').onclick=()=>{document.getElementById('dlg-go').close();const d=D[0];d[3]='off';draw();R.toast(`Đã gỡ xuất bản ${d[1]}. Học viên không còn thấy đề trong thư viện.`,{undo:()=>{d[3]='pub';draw()}})};
+  window.onMockState=id=>{draw(id==='lichsu'?'r1':null);const t=document.getElementById('tl');t.select&&t.select(id==='nghechep'?'t-nc':'t-de')};
+};
+</script>
+<script src="../_chung/rise.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # HANDOFF — Đánh giá UI/UX website RISE IELTS
 
-Cập nhật: 15/12/2026 (lần 2) · Nhánh: `claude/pensive-pascal-zt72np` (repo `khoihuynh010705-glitch/IELTSWeb`; nhánh `claude/laughing-davinci-7vi8qu` giữ bản handoff cũ)
+Cập nhật: 15/12/2026 (lần 3, vòng 1 mockup) · Nhánh: `claude/exciting-bell-7du7m6` (tách từ `claude/pensive-pascal-zt72np`; repo `khoihuynh010705-glitch/IELTSWeb`)
 
 > Phiên mới: đọc file này, rồi `README.md` (mục lục và bảng phân công), rồi `docs/BOI_CANH.md`. Không cần đánh giá lại từ đầu.
 
@@ -19,7 +19,7 @@ Cập nhật: 15/12/2026 (lần 2) · Nhánh: `claude/pensive-pascal-zt72np` (re
 ## 0. Tình trạng hiện tại và kế hoạch 3 vòng (mới)
 - **Đã xong:** đánh giá toàn bộ UI/UX; kế hoạch tách thành **33 file nhiệm vụ** (`tasks/00-sua-chung.md`, `tasks/hoc-vien/B01–B16`, `tasks/giao-vien/C01–C16`) để giao nhiều agent; **49 + 13 ảnh chụp** 1440×900 (`screenshots/`), văn bản từng trang (`snapshots/`), mô tả luồng từng bước (`docs/LUONG_HOAT_DONG.md`, gồm phòng thi).
 - **Chủ dự án không có mã nguồn website.** IT/đơn vị làm web giữ. Quy trình đã thống nhất (chi tiết `docs/VONG_LAM_VIEC.md`):
-  1. **Vòng 1, mockup:** agent dựng giao diện đề xuất cho từng trang (HTML tĩnh, `mockups/<mã trang>/`) để chủ dự án xem thử. **Chưa bắt đầu.** Chủ dự án nói "khoan hãy sửa, chỉ lưu lại"; chỉ bắt đầu khi họ yêu cầu.
+  1. **Vòng 1, mockup: đã dựng xong bản đầu (15/12/2026), chờ chủ dự án xem và góp ý.** 35 trang trong `mockups/` (mở `mockups/index.html`), xem mục 9.
   2. **Vòng 2:** chủ dự án gửi báo cáo và mockup cho IT sửa thật. Báo cáo đã đăng thành trang riêng tư (xem mục 3, xin link từ chủ dự án nếu cần).
   3. **Vòng 3, branding:** chỉnh hình ảnh sát nhận diện RISE, **làm sau cùng**, khi chức năng và UX đã xong. Cần chủ dự án cung cấp logo, màu, phông chữ (đặt vào `branding/`).
 - **Repo đang công khai.** Email trong ảnh và file văn bản đã được thay bằng `email@example.com`; mật khẩu không lưu. Khi thêm ảnh mới phải che email trước (xem cách làm: thay chữ trong trang bằng script trước khi chụp).
@@ -75,7 +75,7 @@ Cập nhật: 15/12/2026 (lần 2) · Nhánh: `claude/pensive-pascal-zt72np` (re
 ## 7. Việc còn mở / bước tiếp theo
 - [x] ~~Hỏi vị trí mã nguồn~~ → **không có**, chuyển IT sửa (mục 0).
 - [x] ~~Highlight và "Chữ lớn hơn"~~ → hoạt động; chỉ cần bật Highlight trước.
-- [ ] Vòng 1: dựng mockup theo `tasks/` khi chủ dự án yêu cầu (bắt đầu từ `tasks/00-sua-chung.md`).
+- [x] ~~Vòng 1: dựng mockup~~ → xong bản đầu, xem mục 9. Còn chờ chủ dự án duyệt từng trang.
 - [ ] Kiểm tra **đáp án mở khóa, luyện dịch, chấm bài dịch.** Cần một đề có đáp án đúng; hỏi chủ dự án trước khi sửa đề.
 - [ ] Đồng hồ phòng thi chỉ còn 04:56 khi vào từ **bài tập** (đề 20 phút), trong khi vào từ luyện tự do hiện 19:58: chưa rõ nguyên nhân, cần IT xác nhận. Chưa chụp phòng thi vào từ bài tập.
 - [ ] Chưa chụp các thao tác ghi dữ liệu thật phía giáo viên (báo lỗi form trống ở Giao bài, Tạo khóa, Tạo đề; hộp thoại xóa đề). Hỏi chủ dự án trước.
@@ -83,7 +83,54 @@ Cập nhật: 15/12/2026 (lần 2) · Nhánh: `claude/pensive-pascal-zt72np` (re
 - [ ] Cân nhắc chuyển repo sang riêng tư.
 
 ## 8. Lưu ý cho phiên mới
-- Commit lên nhánh `claude/pensive-pascal-zt72np` (hai nhánh từng trùng nhau ở commit `d8583eb`). Không tạo PR nếu chủ dự án không yêu cầu.
+- Phiên vòng 1 commit lên `claude/exciting-bell-7du7m6` (tách từ `claude/pensive-pascal-zt72np`). Phiên mới dùng nhánh được giao trong phiên đó. Không tạo PR nếu chủ dự án không yêu cầu.
 - Không ghi mật khẩu vào repo hay file nào.
 - Hỏi trước khi thao tác làm thay đổi dữ liệu thật: xuất bản, xóa, giao bài, gia hạn, đổi mật khẩu.
 - Ảnh của lần đánh giá đầu đã mất; bộ ảnh mới nằm trong `screenshots/`. Chụp lại cần mật khẩu hai tài khoản thử (hỏi chủ dự án; mật khẩu từng được gửi trong chat nên nên đổi). Script chụp dùng Playwright có sẵn, khung 1440×900, giờ `Asia/Ho_Chi_Minh`; nhớ che email trước khi chụp.
+
+## 9. Vòng 1: mockup (15/12/2026)
+**Chủ dự án chốt trước khi dựng:**
+- Làm đủ 33 trang (A, B01–B16, C01–C16).
+- Giữ giao diện hiện tại: màu tím, menu đen, góc cắt, phông Be Vietnam Pro. Đổi nhận diện để vòng 3.
+- Khi file nhiệm vụ và báo cáo lệch nhau thì **theo báo cáo**:
+  - menu học viên còn 5 mục;
+  - Gia hạn và Điểm phạt gộp vào Bài tập;
+  - bỏ trang Khóa học học viên;
+  - bỏ 4 thẻ số liệu ở Tổng quan học viên.
+- Đầu ra: HTML bấm qua lại được trong repo, cộng một link riêng tư.
+- **Thêm trang nghe chép chính tả.** Bài tập gồm 3 loại: luyện đề (Reading, Listening), dịch bài, nghe chép chính tả. Trang mới:
+  - B17 là phòng làm bài nghe chép (học viên);
+  - C17 là soạn bài nghe chép (giáo viên).
+
+  Task: `tasks/hoc-vien/B17-nghe-chep.md`, `tasks/giao-vien/C17-soan-nghe-chep.md`.
+
+**Mặc định agent tự chọn cho nghe chép (chủ dự án chưa duyệt):**
+- Học viên làm từng câu, nghe lại không giới hạn, có tốc độ chậm 0,75×.
+- Chấm theo từng từ, đạt khi đúng ≥ 80% số từ.
+- Bài mở từ trang Bài tập, menu vẫn 5 mục.
+- Giáo viên tải audio, dán lời thoại, hệ thống tách câu; giáo viên chỉnh mốc giờ.
+- Bài lưu vào Kho đề (tab Nghe chép) và giao ở Giao bài tập (loại Nghe chép).
+- Mockup dùng giọng đọc của trình duyệt thay cho file nghe.
+
+**Cấu trúc `mockups/`:**
+- `index.html` là mục lục. Mỗi trang ở `<mã>-<tên>/index.html`.
+- `_chung/rise.css`, `_chung/rise.js`, `_chung/logo.js` là thành phần chung:
+  - khung trang, menu, chuông, menu người dùng, Ctrl K;
+  - ngày giờ và bộ chọn ngày;
+  - báo lỗi form, toast có Hoàn tác, chế độ tối;
+  - thanh mockup.
+- Thanh vàng góc dưới chuyển trạng thái trang (trạng thái nằm sau dấu `#` trên địa chỉ) và liệt kê mã đã áp dụng hoặc bỏ qua.
+- B04, B12, B13 là trang chuyển hướng, giải thích chỗ mới.
+- Mục lục sinh từ JSON `#mock` của từng trang. Thêm trang thì cập nhật bảng trong `mockups/index.html` theo cùng mẫu.
+
+**Đã kiểm tra:**
+- Mở hết 35 trang và 73 trạng thái bằng Playwright: không lỗi JS, không link hỏng, nút nào cũng có tên.
+- Ở khổ 375px không trang nào phải cuộn ngang; bảng cuộn bên trong khung.
+
+**Còn mở trong mockup (ghi ở mục "Bỏ qua" của từng trang):**
+- Nguyên nhân đồng hồ 04:56.
+- Số hotline.
+- Giới hạn số lượt làm bài.
+- Tự dò mốc giờ cho nghe chép.
+- Nút "Thu hồi gia hạn" ở C14 là đề xuất thêm, cần chốt.
+- Ghi chú bôi đen trên bản dịch (C13) cần IT đánh giá.

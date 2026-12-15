@@ -13,8 +13,9 @@ Repo này chứa kết quả quét website https://riseielts.com (học viên v�
 | `docs/PHAM_VI_DA_QUET.md` | Đã quét gì, chưa quét được gì, dữ liệu thật đã bị đổi |
 | `docs/THUAT_NGU.md` | Bảng thuật ngữ tiếng Việt dùng chung |
 | `tasks/00-sua-chung.md` | Sửa chung cho cả website (nhóm A) |
-| `tasks/hoc-vien/` | 16 file, mỗi file một trang học viên |
-| `tasks/giao-vien/` | 16 file, mỗi file một trang giáo viên |
+| `tasks/hoc-vien/` | 17 file, mỗi file một trang học viên (B17 là trang mới) |
+| `tasks/giao-vien/` | 17 file, mỗi file một trang giáo viên (C17 là trang mới) |
+| `mockups/` | Vòng 1: mockup HTML bấm qua lại được, mở `mockups/index.html` |
 | `BAO_CAO_DE_XUAT_UIUX.md` | Báo cáo tổng hợp dạng bảng, có độ phức tạp, để gửi IT |
 | `KE_HOACH_CHINH_SUA_UIUX.md` | Bản gốc đầy đủ (các file trong `tasks/` được tách từ đây) |
 | `HANDOFF.md` | Ghi chú chuyển phiên |
@@ -46,6 +47,7 @@ Mỗi người hoặc agent nhận **một dòng** để không đè file của 
 | B14 | [Thông báo](tasks/hoc-vien/B14-thong-bao.md) | `/student/notifications` |
 | B15 | [Góp ý ẩn danh](tasks/hoc-vien/B15-gop-y-an-danh.md) | `/student/feedback` |
 | B16 | [Hồ sơ](tasks/hoc-vien/B16-ho-so.md) | `/student/profile` |
+| B17 | [Nghe chép chính tả](tasks/hoc-vien/B17-nghe-chep.md) (mới) | `/student/dictation/:id` (gợi ý) |
 
 ### Giáo viên
 | Mã | Trang | Địa chỉ |
@@ -66,15 +68,23 @@ Mỗi người hoặc agent nhận **một dòng** để không đè file của 
 | C14 | [Gia hạn](tasks/giao-vien/C14-gia-han.md) | `/teacher/extensions` |
 | C15 | [Thông báo](tasks/giao-vien/C15-thong-bao.md) | `/teacher/notifications` |
 | C16 | [Hồ sơ](tasks/giao-vien/C16-ho-so.md) | `/teacher/profile` |
+| C17 | [Soạn bài nghe chép](tasks/giao-vien/C17-soan-nghe-chep.md) (mới) | `/teacher/question-bank/dictation/new` (gợi ý) |
 
 ## Các việc phụ thuộc nhau (báo nhau trước khi làm)
 - **B5, B6, B12, B13:** menu rút còn 5 mục nên Gia hạn và Điểm phạt chuyển vào trang Bài tập. Giao chung một agent, hoặc thống nhất bố cục trước.
 - **B2, B3, B4:** trang Khóa học bị bỏ khỏi menu, thông tin khóa chuyển lên Tổng quan và Lịch học.
 - **C5, C11, C2:** trạng thái khóa tự tính theo ngày ảnh hưởng cả sửa khóa, giao bài và lịch dạy.
 - **C7, C8, C9:** kho đề, soạn đề, xem trước đề dùng chung phiên bản đề và quy tắc xuất bản/gỡ xuất bản.
+- **B5, B17, C7, C11, C17:** bài tập có 3 loại (luyện đề, dịch bài, nghe chép). Bài nghe chép soạn ở C17, nằm trong Kho đề, giao ở C11, học viên làm ở B17.
 - **B9, B10:** phòng thi và kết quả dùng chung cách định dạng giờ và bảng quy đổi band.
 
 ## Ảnh chụp và mô tả luồng
 - [`docs/LUONG_HOAT_DONG.md`](docs/LUONG_HOAT_DONG.md): mô tả từng bước của các luồng học viên (gồm phòng thi) và giáo viên trên website hiện tại, kèm tên ảnh. Có phần ghi rõ những gì chưa quét được.
 - `screenshots/hoc-vien/`, `screenshots/giao-vien/`: ảnh chụp 1440×900 (toàn trang) của từng trang và trạng thái (hộp thoại, báo lỗi, Ctrl K, chế độ tối, menu thu gọn). Email đã được che.
 - `snapshots/`: văn bản và danh sách link của từng trang (JSON), để agent đọc không cần mở ảnh.
+
+## Mockup vòng 1
+Mở [`mockups/index.html`](mockups/index.html) trong trình duyệt (không cần máy chủ). Mục lục liệt kê 35 trang: 33 trang theo `tasks/` cộng B17 và C17.
+- Mỗi trang một thư mục `mockups/<mã>-<tên>/index.html`. Thành phần chung (khung trang, ngày giờ, bộ chọn ngày, báo lỗi form, toast, Ctrl K, chế độ tối) nằm trong `mockups/_chung/`.
+- Thanh vàng ở góc dưới mỗi trang: chuyển trạng thái (trống, báo lỗi, hộp thoại…) và xem danh sách mã đã áp dụng hoặc bỏ qua. Trạng thái nằm trên địa chỉ, ví dụ `B05-bai-tap/index.html#giahan`.
+- B04, B12, B13 là trang đã gộp: chỉ còn lời giải thích và tự chuyển sang trang mới.
