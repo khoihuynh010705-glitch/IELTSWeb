@@ -123,6 +123,8 @@ Cập nhật: 15/12/2026 (lần 3, vòng 1 mockup) · Nhánh: `claude/exciting-b
 - B04, B12, B13 là trang chuyển hướng, giải thích chỗ mới.
 - Mục lục sinh từ JSON `#mock` của từng trang. Thêm trang thì cập nhật bảng trong `mockups/index.html` theo cùng mẫu.
 
+**Link riêng tư:** đã đăng một bản mockup lên claude.ai (riêng tư, xin link từ chủ dự án). Bản link dùng logo tạm (khung "LOGO") và thư mục `chung/` thay cho `_chung/`, vì máy chủ không nhận tên bắt đầu bằng `_`. Bản trong repo giữ logo thật.
+
 **Đã kiểm tra:**
 - Mở hết 35 trang và 73 trạng thái bằng Playwright: không lỗi JS, không link hỏng, nút nào cũng có tên.
 - Ở khổ 375px không trang nào phải cuộn ngang; bảng cuộn bên trong khung.
