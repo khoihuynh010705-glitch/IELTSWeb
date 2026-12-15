@@ -28,6 +28,6 @@
 - `HV-NC-6` (P1) Màn hình kết quả: số câu hoàn thành so với ngưỡng đạt (hoàn thành ≥ 80% số câu là Đạt, dưới mức này bài ghi **Chưa hoàn thành**), bảng từng câu (kết quả, số lần nghe, số gợi ý), danh sách từ hay chép sai, nút "Làm lại các câu chưa hoàn thành" và "Lưu vào sổ từ vựng".
 - `HV-NC-7` (P2) Thoát và nộp sớm có hộp xác nhận, nói rõ bài đã lưu và câu chưa làm tính Chưa hoàn thành (0 điểm).
 
-**Mặc định agent tự đặt, chủ dự án chưa duyệt:** bỏ qua không hỏi xác nhận; khi làm lại, lượt nghe của câu tính lại từ 0.
+**Chủ dự án đã duyệt:** bỏ qua không hỏi xác nhận; khi làm lại, lượt nghe của câu tính lại từ 0.
 
 **Cần IT xác nhận:** định dạng file nghe, cách cắt câu theo thời gian (giáo viên nhập tay hay tự nhận dạng), số lượt làm lại, cách bắt phím `Ctrl` một mình mà không lẫn với tổ hợp Ctrl khác. Mockup dùng giọng đọc của trình duyệt thay cho file nghe thật.

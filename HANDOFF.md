@@ -180,4 +180,4 @@ Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng 
 - **Bỏ nút nghe chậm 0,75×** ở B17 và tùy chọn nghe chậm ở C17: audio phát đúng tốc độ gốc của file.
 - **Bài đạt khi hoàn thành ≥ 80% số câu** (giáo viên đổi ở C17). Dưới mức này bài ghi **Chưa hoàn thành** (thay cho "Chưa đạt").
 - **Hết 50 lần nghe:** chỉ tính theo số lần nghe. Nghe tới lần thứ 50 mà câu chưa đúng thì câu chuyển Chưa hoàn thành ngay, không cho kiểm tra thêm lần cuối.
-- Hai mặc định còn chờ duyệt: bỏ qua câu không hỏi xác nhận (có Hoàn tác); làm lại câu thì lượt nghe tính lại từ 0.
+- Đã duyệt nốt 2 mặc định: bỏ qua câu không hỏi xác nhận (có Hoàn tác); làm lại câu thì lượt nghe tính lại từ 0. **Nghe chép không còn điểm nào chờ duyệt.**
