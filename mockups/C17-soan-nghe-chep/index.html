@@ -22,7 +22,7 @@
 <form class="wrap" data-check data-ok="saveOk" id="f">
   <div>
     <nav class="crumb" aria-label="Vị trí"><a href="../C07-kho-de/index.html">Kho đề</a><span aria-hidden="true">/</span><span>Bài nghe chép mới</span></nav>
-    <div class="head"><div><h1>Soạn bài nghe chép</h1><p class="sub">Học viên nghe từng câu, gõ lại, hệ thống chấm theo số từ đúng.</p></div></div>
+    <div class="head"><div><h1>Soạn bài nghe chép</h1><p class="sub">Học viên nghe từng câu, gõ lại; câu phải đúng cả câu mới qua.</p></div></div>
   </div>
   <div data-sum></div>
 
@@ -70,12 +70,12 @@
   <section class="card stack" aria-labelledby="s4">
     <h2 id="s4">Cách chấm</h2>
     <div class="grid-h">
-      <div class="field"><label for="nguong">Ngưỡng đạt (% số từ đúng cả bài)<span class="req" aria-hidden="true">*</span></label><input class="inp" id="nguong" type="number" min="1" max="100" value="80" required style="max-width:140px"></div>
-      <div class="field"><label for="lan">Số lần nghe mỗi câu</label><select class="inp" id="lan" style="max-width:220px"><option selected>Không giới hạn</option><option>3 lần</option><option>5 lần</option></select></div>
+      <div class="field"><label for="nguong">Ngưỡng đạt (% số câu hoàn thành)<span class="req" aria-hidden="true">*</span></label><input class="inp" id="nguong" type="number" min="1" max="100" value="80" required style="max-width:140px"></div>
     </div>
+    <div class="note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="stack s"><strong>Quy tắc cố định cho mọi bài nghe chép</strong><span>Câu phải đúng 100% các từ mới qua. Cứ 10 lần nghe chưa đúng thì tự mở 1 từ gợi ý. Nghe đủ 50 lần hoặc học viên bỏ qua thì câu tính Chưa hoàn thành (0 điểm), làm lại được ở cuối bài. Học viên tự chọn số lần tự phát khi sang câu (1–5).</span></div></div>
     <div class="stack s">
       <label class="check"><input type="checkbox" checked> Cho nghe chậm 0.75x</label>
-      <label class="check"><input type="checkbox" checked> Cho dùng gợi ý từng từ (có ghi vào kết quả)</label>
+      <label class="check"><input type="checkbox" checked> Cho học viên bấm gợi ý tay (vẫn ghi vào kết quả)</label>
       <label class="check"><input type="checkbox"> Chấm cả dấu câu và chữ hoa</label>
       <label class="check"><input type="checkbox" checked> Chấp nhận cả cách viết Anh và Mỹ (centre/center, theatre/theater)</label>
     </div>
@@ -93,11 +93,11 @@
 
 <script type="application/json" id="mock">{"code":"C17","name":"Soạn bài nghe chép (trang mới)","states":[["ready","Đang soạn"],["moi","Bài mới, chưa có audio"]],
 "applied":[["Mới","Giáo viên tạo bài nghe chép: tải audio, dán lời thoại, hệ thống tách câu và dò mốc giờ, giáo viên chỉnh lại và nghe thử từng câu."],
-["Cách chấm","Ngưỡng đạt theo % số từ đúng, số lần nghe, nghe chậm, gợi ý, chấm dấu câu, chấp nhận cách viết Anh/Mỹ."],
+["Cách chấm","Ngưỡng đạt theo % số câu hoàn thành. Quy tắc đúng 100%, gợi ý mỗi 10 lần nghe, Chưa hoàn thành sau 50 lần là cố định, hiện cho giáo viên biết; bỏ ô Số lần nghe. Giáo viên bật hoặc tắt nghe chậm, gợi ý tay, chấm dấu câu, cách viết Anh/Mỹ."],
 ["Giao bài","Bài lưu vào Kho đề (tab Nghe chép), giao qua trang Giao bài như đề luyện thi (C11, chọn loại Nghe chép)."],
 ["A-4, A-5, A-6","Ô bắt buộc có *, nút luôn bấm được; bấm \"Lưu vào kho đề\" ở trạng thái bài mới để xem báo lỗi dưới ô."],
 ["GV-SD-3","Bài mới chưa nhập gì thì ghi \"Chưa lưu\", không cảnh báo rời trang."]],
-"skipped":[["Tự dò mốc giờ","Đề xuất; cần IT xác nhận có làm được không (cần công cụ căn lời theo audio). Nếu không, giáo viên tự nhập mốc giờ."]],
+"skipped":[["Ngưỡng đạt","Agent tự đặt theo % số câu hoàn thành, mặc định 80%. Chủ dự án chưa duyệt."],["Tự dò mốc giờ","Đề xuất; cần IT xác nhận có làm được không (cần công cụ căn lời theo audio). Nếu không, giáo viên tự nhập mốc giờ."]],
 "note":"Đề xuất tính năng mới theo yêu cầu chủ dự án ngày 15/12/2026."}</script>
 <script>
 window.pageInit=R=>{

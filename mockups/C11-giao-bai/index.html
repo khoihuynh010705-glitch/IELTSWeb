@@ -68,7 +68,7 @@
 window.pageInit=R=>{
   const DE={de:[['Reading 02 · Coral reefs','13 câu · 20 phút · band 6.0'],['Reading 03 · Urban heat islands','13 câu · 20 phút · band 6.5'],['Listening 01 · Campus tour','10 câu · 15 phút'],['Reading Full Test 01','3 passage · 40 câu · 60 phút']],
     dich:[['Rooftop farming, đoạn C','86 từ · bạn chấm tay'],['Coral reefs, đoạn A','112 từ · bạn chấm tay']],
-    nc:[['Nghe chép · Campus tour','8 câu · 1 phút 12 giây · đạt khi đúng ≥ 80% số từ'],['Nghe chép · Library orientation','10 câu · 1 phút 40 giây · nháp, chưa giao được']]};
+    nc:[['Nghe chép · Campus tour','8 câu · 1 phút 12 giây · đạt khi hoàn thành ≥ 80% số câu'],['Nghe chép · Library orientation','10 câu · 1 phút 40 giây · nháp, chưa giao được']]};
   const $=id=>document.getElementById(id);let auto=true;
   const typ=()=>document.querySelector('[name=loai]:checked').value;
   const fill=()=>{const t=typ();$('de-list').innerHTML=DE[t].map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('');const m=DE[t].find(d=>d[0]===$('de').value);$('pv').innerHTML=m?`<span>${m[1]}</span><a class="link" href="${t==='nc'?'../B17-nghe-chep/index.html':'../C09-xem-truoc-de/index.html'}">Xem trước</a>`:'';

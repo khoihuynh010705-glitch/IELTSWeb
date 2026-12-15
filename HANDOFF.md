@@ -1,8 +1,8 @@
 # HANDOFF — Đánh giá UI/UX website RISE IELTS
 
-Cập nhật: 15/12/2026 (lần 4, chuyển phiên giữa lúc sửa Nghe chép) · Nhánh: `claude/exciting-bell-7du7m6` (tách từ `claude/pensive-pascal-zt72np`; repo `khoihuynh010705-glitch/IELTSWeb`)
+Cập nhật: 15/12/2026 (lần 5, đã làm xong yêu cầu Nghe chép mục 10) · Nhánh: `claude/blissful-wright-3yni6u` (nối tiếp `claude/exciting-bell-7du7m6`; repo `khoihuynh010705-glitch/IELTSWeb`)
 
-> Phiên mới: **làm tiếp mục 10 trước** (yêu cầu mới cho Nghe chép, chưa làm). Đọc file này, rồi `README.md` (mục lục và bảng phân công), rồi `docs/BOI_CANH.md`. Không cần đánh giá lại từ đầu.
+> Phiên mới: mục 10 (Nghe chép) **đã làm xong**, chờ chủ dự án xem. Đọc file này, rồi `README.md` (mục lục và bảng phân công), rồi `docs/BOI_CANH.md`. Không cần đánh giá lại từ đầu.
 
 ## 1. Bối cảnh
 - **Website:** https://riseielts.com, hệ thống học IELTS có 2 vai:
@@ -104,9 +104,8 @@ Cập nhật: 15/12/2026 (lần 4, chuyển phiên giữa lúc sửa Nghe chép)
 
   Task: `tasks/hoc-vien/B17-nghe-chep.md`, `tasks/giao-vien/C17-soan-nghe-chep.md`.
 
-**Mặc định agent tự chọn cho nghe chép (chủ dự án chưa duyệt):**
-- Học viên làm từng câu, nghe lại không giới hạn, có tốc độ chậm 0,75×.
-- Chấm theo từng từ, đạt khi đúng ≥ 80% số từ.
+**Mặc định ban đầu cho nghe chép** (phần chấm và lượt nghe đã được thay bằng quyết định ở mục 10):
+- Học viên làm từng câu, có tốc độ chậm 0,75×.
 - Bài mở từ trang Bài tập, menu vẫn 5 mục.
 - Giáo viên tải audio, dán lời thoại, hệ thống tách câu; giáo viên chỉnh mốc giờ.
 - Bài lưu vào Kho đề (tab Nghe chép) và giao ở Giao bài tập (loại Nghe chép).
@@ -143,7 +142,7 @@ Cập nhật: 15/12/2026 (lần 4, chuyển phiên giữa lúc sửa Nghe chép)
 - Nút "Thu hồi gia hạn" ở C14 là đề xuất thêm, cần chốt.
 - Ghi chú bôi đen trên bản dịch (C13) cần IT đánh giá.
 
-## 10. Yêu cầu mới của chủ dự án cho Nghe chép (đã chốt, đang làm)
+## 10. Yêu cầu mới của chủ dự án cho Nghe chép (đã chốt, đã làm 15/12/2026)
 Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng tính năng Nghe chép chính tả (Dictation)". Phiên trước chưa sửa gì theo yêu cầu này. Tin nhắn bắt đầu bằng mục "B.", nên có thể còn một mục "A." chưa gửi: hỏi lại chủ dự án.
 
 **Yêu cầu (chép theo lời chủ dự án):**
@@ -158,18 +157,6 @@ Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng 
    - Cứ 10 lần nghe mà chưa điền đúng thì tự mở một gợi ý. Lặp lại tới khi làm được.
    - Học viên bấm bỏ qua, hoặc nghe tới 50 lần (đã nhận 5 gợi ý) mà vẫn chưa xong: câu đó tự đánh dấu **Chưa hoàn thành**.
 
-**Cần sửa ở đâu:**
-- `mockups/B17-nghe-chep/index.html`. Đang có:
-  - Enter kiểm tra rồi Enter sang câu sau, nhưng sang câu **không tự phát**;
-  - nút "Gợi ý 1 từ" bấm tay, nghe lại không giới hạn và không có mốc 10/50;
-  - bố cục: thẻ câu hiện tại ở trên, danh sách "Các câu đã chép" ở dưới (ngược với yêu cầu, và là danh sách chứ không phải đoạn văn);
-  - câu sai vẫn sang được câu sau, chấm theo % từ.
-
-  Cập nhật luôn danh sách mã trong JSON `#mock`, trạng thái mẫu (ví dụ: đang nghe lần 10 tự mở gợi ý, câu Chưa hoàn thành), và màn kết quả (đếm câu Chưa hoàn thành).
-- `tasks/hoc-vien/B17-nghe-chep.md`: thay các mục HV-NC-1 đến HV-NC-4 bằng yêu cầu trên.
-- Có thể cả `mockups/C17-soan-nghe-chep/index.html` và `tasks/giao-vien/C17-soan-nghe-chep.md`, nếu giáo viên là người đặt số lần tự phát, mốc 10 lần và mốc 50 lần.
-- Bản link riêng tư (logo tạm, thư mục `chung/`) phải đăng lại sau khi sửa. Cách dựng bản này ở mục 9.
-
 **Đã chốt với chủ dự án (phiên 15/12/2026, lần 5):**
 - Không có mục "A." nào khác, chỉ làm phần B (Nghe chép).
 - **Đúng = đúng 100% các từ của câu** (vẫn bỏ qua hoa thường và dấu câu). Sai thì ở lại sửa, Enter lần nữa là kiểm tra lại; chỉ khi đúng thì Enter mới sang câu.
@@ -177,3 +164,17 @@ Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng 
 - **Gợi ý:** tự mở sau mỗi 10 lần nghe chưa đúng, **mỗi gợi ý mở 1 từ tiếp theo** (từ đầu tiên học viên đang sai hoặc thiếu). **Giữ nút gợi ý bấm tay** (ghi lại cho giáo viên).
 - **Câu Chưa hoàn thành** (bỏ qua, hoặc hết 50 lần nghe): **0 điểm**, cuối bài có nút làm lại các câu này.
 - **Phím tắt, mỗi thao tác một phím:** `Ctrl` (nhấn rồi thả, không kèm phím khác) nghe lại · `Tab` gợi ý · `Alt + N` bỏ qua câu · `Enter` kiểm tra, rồi sang câu khi đã đúng.
+
+**Đã làm (phiên lần 5):**
+- `mockups/B17-nghe-chep/index.html` viết lại: 2 khung (đoạn văn đã chép ở trên, câu đang làm ở dưới); Enter kiểm tra, đúng 100% mới Enter sang câu và tự phát; bộ đếm x/50 lần nghe, gợi ý tự mở 1 từ mỗi 10 lần, nút gợi ý tay; Chưa hoàn thành khi bỏ qua hoặc hết 50 lần; kết quả đếm câu hoàn thành và có nút làm lại câu chưa hoàn thành. 8 trạng thái mẫu (thêm: sai, đúng, nghe lần 10, hết 50 lần).
+- `tasks/hoc-vien/B17-nghe-chep.md`: thay HV-NC-1 đến HV-NC-7 theo yêu cầu mới (thêm HV-NC-4b).
+- `mockups/C17-soan-nghe-chep/index.html` và `tasks/giao-vien/C17-soan-nghe-chep.md`: ngưỡng đạt đổi sang % số câu hoàn thành, bỏ ô "Số lần nghe", thêm khung quy tắc cố định.
+- `mockups/B05`, `mockups/C11`, `mockups/index.html`: sửa chữ ngưỡng đạt và danh sách trạng thái B17.
+- Kiểm tra lại bằng Playwright: 36 trang, 108 trạng thái, không lỗi JS, không link hỏng; B17 và C17 không cuộn ngang ở 375px; thử luồng bàn phím (Enter, Tab, Ctrl, Ctrl + A không phát, Alt + N).
+
+**Mặc định agent tự đặt, chủ dự án chưa duyệt:**
+- Ngưỡng đạt cả bài: hoàn thành ≥ 80% số câu (giáo viên đổi ở C17).
+- Bỏ qua câu không hỏi xác nhận, thông báo có Hoàn tác.
+- Làm lại câu chưa hoàn thành: lượt nghe tính lại từ 0.
+- Câu hết 50 lần: lần kiểm tra ngay sau lần nghe thứ 50 mà vẫn sai thì mới chuyển Chưa hoàn thành.
+- Tốc độ chậm chưa có phím tắt (chủ dự án không nêu).
