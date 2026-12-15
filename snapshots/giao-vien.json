@@ -1,0 +1,388 @@
+{
+ "01-dashboard": {
+  "url": "https://riseielts.com/teacher/dashboard",
+  "title": "Tổng quan giảng dạy | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:34 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nTổng quan Giảng viên\nSoạn đề mới\nGiao bài tập\nKhóa học hoạt động\n\n0\n\nQuản lý lớp\n\nThông báo chưa đọc\n\n3\n\nXem thông báo\n\nLượt nộp quá hạn\n\n0\n\nXem bài giao\n\nBuổi học sắp diễn ra (0)\nQuản lý lịch dạy & Google Meet\nChưa có buổi học nào được lên lịch sắp tới.\nBài tập đã giao gần đây (0)\nXem toàn bộ bài giao →\nChưa có bài giao nào trong các khóa học của bạn.",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/question-bank/new",
+   "/teacher/assignments/new"
+  ]
+ },
+ "02-calendar": {
+  "url": "https://riseielts.com/teacher/calendar",
+  "title": "Lịch giảng dạy | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:34 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nLịch giảng dạy & Giao bài tập\nGiao bài tập\nLên lịch buổi học\nLịch tuần\nLịch tháng\nTất cả khóa học\nIR221226 — Advanced IELTS Listening & Reading\nTuần 14/12/2026 – 20/12/2026\nHôm nay\nTất cả\n0\nBuổi học\n(0)\nLịch giao bài\n(0)\n\nNhấn buổi học để sửa/xóa · Nhấn bài tập để xem kết quả\n\nT2 · 14/12\n\nTrống lịch\n\nT3 · 15/12\nHôm nay\n\nTrống lịch\n\nT4 · 16/12\n\nTrống lịch\n\nT5 · 17/12\n\nTrống lịch\n\nT6 · 18/12\n\nTrống lịch\n\nT7 · 19/12\n\nTrống lịch\n\nCN · 20/12\n\nTrống lịch\n\nBuổi học trong tuần (0)\nTuần này chưa có buổi học nào được lên lịch.\nLịch giao bài tập trong tuần (0)\nXem tất cả →\nTuần này chưa có bài tập nào được lên lịch giao.\nGiao bài ngay",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/assignments/new"
+  ]
+ },
+ "03-students": {
+  "url": "https://riseielts.com/teacher/students",
+  "title": "Danh sách học viên | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:35 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nDanh sách học viên phụ trách\nTìm học viên theo tên hoặc email\nTổng số 1 học viên\nHọc viên\tEmail\tKhóa học đang tham gia\tThời gian học\tTrạng thái\tChi tiết\nDemo 1\temail@example.com\t\nIR221226\n\t\n\n53 phút\n\n7 ngày: 53 phút\n\n\t\n✓\nĐang hoạt động\n\tHồ sơ & Điểm phạt →",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/students/6b1bb63b6e52cd08712c1f10",
+   "/teacher/courses/6b1bb4c56e52cd08712c1e54/students"
+  ]
+ },
+ "04-courses": {
+  "url": "https://riseielts.com/teacher/courses",
+  "title": "Quản lý khóa học | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:35 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nQuản lý khóa học\nTạo khóa học mới\nTất cả\nĐang hoạt động\nChờ phê duyệt\nSắp mở\nĐã kết thúc\nTìm kiếm khóa học\nIR221226\nLớp nhóm\nSắp mở\nAdvanced IELTS Listening & Reading\n\nBand 5 → 6 · 1 học viên\nT3 21:00, T6 21:00\n\nChỉnh sửa khóa học\nQuản lý học viên\n\nHiển thị toàn bộ 1 mục",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/courses/new",
+   "/teacher/courses/6b1bb4c56e52cd08712c1e54",
+   "/teacher/courses/6b1bb4c56e52cd08712c1e54/students"
+  ]
+ },
+ "05-courses-new": {
+  "url": "https://riseielts.com/teacher/courses/new",
+  "title": "Tạo khóa học mới | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:35 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nTạo khóa học mới\nDanh sách khóa học\nMã khóa học *\nHình thức lớp học *\nLớp nhóm (Group)\nLớp 1:1 (Tối đa 1 học viên)\n\nLớp 1:1 tự động giới hạn tối đa 1 học viên đang theo học.\n\nTên khóa học *\nBand xuất phát *\nBand mục tiêu *\nTrạng thái\nChờ quản trị phê duyệt\nGiảng viên phụ trách *\nHK\n\nHuỳnh Anh Khôi\n\nemail@example.com\n\nPhụ trách lớp\nNgày khai giảng\nNgày kết thúc dự kiến (để trống nếu học cuốn chiếu)\nLịch dạy cố định hàng tuần (Tự động nhảy lịch)\n\nTự động đổ buổi học lên Lịch dạy và cuốn chiếu qua các tuần tiếp theo. Bạn vẫn có thể sửa giờ hoặc xóa lẻ từng buổi trên Lịch dạy.\n\nThêm buổi dạy trong tuần\nChọn nhanh thứ:\nT2\nT3\nT4\nT5\nT6\nT7\nCN\nLink Google Meet mặc định cho lớp (tùy chọn)\n\nChưa thiết lập ca học cố định. Bấm các nút T2..CN hoặc Thêm buổi dạy trong tuần để hệ thống tự lên lịch dạy.\n\nMô tả lộ trình học tập\nSau khi bấm Tạo khóa học, khóa học sẽ ở trạng thái Chờ quản trị phê duyệt và lịch dạy hàng tuần sẽ được ghi nhận sẵn trên Lịch dạy của bạn.\nHủy\nTạo khóa học",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile"
+  ]
+ },
+ "06-question-bank": {
+  "url": "https://riseielts.com/teacher/question-bank",
+  "title": "Kho đề thi IELTS | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:35 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nKho đề thi IELTS\nGhép Full Test\nTạo đề mới\nTất cả\nReading\nListening\nVocabulary\nGrammar\nTìm kiếm\nTất cả trạng thái\nNháp\nĐã xuất bản\nLưu trữ\nDanh sách đề thi (7)\nNhấn tên đề để chỉnh sửa nhanh\nReading\nv7\nĐã xuất bản\nHuhu (v3) (v5) (v6)\n1 Passage\n·\n1 câu\n·\n20 phút\nBản v8\nXem\nSửa\nReading\nv6\nNháp\nHuhu (v3) (v5) (v6)\n1 Passage\n·\n1 câu\n·\n20 phút\nXuất bản\nXem\nSửa\nReading\nv6\nNháp\nHuhu (v3) (v5) (v6)\n1 Passage\n·\n1 câu\n·\n20 phút\nXuất bản\nXem\nSửa\nReading\nv5\nĐã xuất bản\nHuhu (v3) (v5)\n1 Passage\n·\n1 câu\n·\n20 phút\nBản v6\nXem\nSửa\nReading\nv4\nĐã xuất bản\nHuhu (v3)\n1 Passage\n·\n1 câu\n·\n20 phút\nBản v5\nXem\nSửa\nReading\nv3\nĐã xuất bản\nHuhu (v3)\n1 Passage\n·\n1 câu\n·\n20 phút\nBản v4\nXem\nSửa\nReading\nv2\nĐã xuất bản\nHuhu\n1 Passage\n·\n1 câu\n·\n20 phút\nBản v3\nXem\nSửa\n\nHiển thị toàn bộ 7 mục",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/question-bank/full-test-builder",
+   "/teacher/question-bank/new",
+   "/teacher/question-bank/6b20b716eec531b98e80d4b9/edit",
+   "/teacher/question-bank/6b20b716eec531b98e80d4b9/preview",
+   "/teacher/question-bank/6b20b712eec531b98e80d498/edit",
+   "/teacher/question-bank/6b20b712eec531b98e80d498/preview",
+   "/teacher/question-bank/6b20b229eec531b98e80d13f/edit",
+   "/teacher/question-bank/6b20b229eec531b98e80d13f/preview",
+   "/teacher/question-bank/6b1d3a3ebbebdd49de330a04/edit",
+   "/teacher/question-bank/6b1d3a3ebbebdd49de330a04/preview",
+   "/teacher/question-bank/6b1d39f3bbebdd49de33094f/edit",
+   "/teacher/question-bank/6b1d39f3bbebdd49de33094f/preview",
+   "/teacher/question-bank/6b1d385abbebdd49de3308af/edit",
+   "/teacher/question-bank/6b1d385abbebdd49de3308af/preview",
+   "/teacher/question-bank/6b1bb2606e52cd08712c1dda/edit",
+   "/teacher/question-bank/6b1bb2606e52cd08712c1dda/preview"
+  ]
+ },
+ "07-question-new": {
+  "url": "https://riseielts.com/teacher/question-bank/new",
+  "title": "Tạo đề Passage / Section mới | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:35 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nTạo đề thi mới\nQuay lại Kho đề thi\nChưa lưu thay đổi\n1. Thông tin chung\nTARGET_65 · Part\nTiêu đề đề thi *\nKỹ năng / Dạng bài IELTS\nIELTS Reading (Passage)\nIELTS Listening (Section + Audio)\nVocabulary (Trắc nghiệm Từ vựng)\nGrammar (Trắc nghiệm Ngữ pháp)\nThời gian (phút)\nTùy chọn bổ sung (Mô tả, Độ khó, Tags, Chế độ thi, Hướng dẫn)\n2. Danh sách Passage (1)\nThêm Passage\nPASSAGE 1\nTên phần thi\nThời lượng riêng (phút)\nNội dung bài đọc Reading (Hỗ trợ định dạng TinyMCE & Paragraph)\nChế độ soạn thảo:\nTrình soạn thảo\nXem trước\nParagraph\nInter\n14px\nPress Alt+0 for help\n13 words\nTừ vựng Passage 1 (0 từ)\nBài dịch mẫu & số từ tối thiểu (30 từ · Chưa nhập)\nNHÓM CÂU HỎI (1)\nThêm nhóm câu hỏi\nDạng câu hỏi mặc định\nTrắc nghiệm (1 đáp án)\nTrắc nghiệm (nhiều đáp án)\nTrue / False / Not Given\nYes / No / Not Given\nNối tiêu đề (Matching Headings)\nNối thông tin đoạn văn\nNối đặc điểm / Nhân vật\nHoàn thành vế câu (Sentence Endings)\nĐiền từ hoàn thành câu\nĐiền từ tóm tắt (Summary)\nHoàn thành ghi chú (Note)\nHoàn thành bảng (Table)\nHoàn thành lưu đồ (Flow-chart)\nĐiền nhãn sơ đồ (Diagram)\nTrả lời ngắn (Short Answer)\nTiêu đề nhóm / Hướng dẫn\nCâu #1 · True / False / Not Given\nThêm câu hỏi vào nhóm\nLưu bản nháp\nXuất bản đề thi",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile"
+  ]
+ },
+ "08-fulltest": {
+  "url": "https://riseielts.com/teacher/question-bank/full-test-builder",
+  "title": "Ghép Full Test IELTS | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:35 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nGhép Full Test IELTS\nQuay lại Kho đề thi\nGhép Full Test Reading\nGhép Full Test Listening\n0 phần · 0 câu\nTiêu đề Full Test *\nThời gian (phút)\n1. Nguồn Passages hiện có (7)\n\nPassage 1\n\nTừ đề: Huhu (v3) (v5) (v6) · 1 câu\n\nThêm\n\nPassage 1\n\nTừ đề: Huhu (v3) (v5) (v6) · 1 câu\n\nThêm\n\nPassage 1\n\nTừ đề: Huhu (v3) (v5) (v6) · 1 câu\n\nThêm\n\nPassage 1\n\nTừ đề: Huhu (v3) (v5) · 1 câu\n\nThêm\n\nPassage 1\n\nTừ đề: Huhu (v3) · 1 câu\n\nThêm\n\nPassage 1\n\nTừ đề: Huhu (v3) · 1 câu\n\nThêm\n\nPassage 1\n\nTừ đề: Huhu · 1 câu\n\nThêm\n2. Cấu trúc Full Test sẽ tạo\n0 phần · 0 câu\nNhấn \"Thêm\" ở cột bên trái để đưa các Passage/Section vào Full Test.\nTạo bản nháp & Sửa tiếp\nGhép, Kiểm tra & Xuất bản",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile"
+  ]
+ },
+ "09-assignments": {
+  "url": "https://riseielts.com/teacher/assignments",
+  "title": "Quản lý giao bài tập | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:35 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nQuản lý bài tập đã giao\nGiao bài tập mới\nKhóa học:\nTất cả khóa học\nIR221226 — Advanced IELTS Listening & Reading\nBài tập đã giao (1)\nTên bài giao\tLoại đề\tKhung ngày VN (GMT+7)\tTrạng thái\tKết quả học viên\n\n\nHuhu (v3) (v5) (12/12/2026)\n\nAdvanced IELTS Listening & Reading\n\n\tReading\t\n\n12/12/2026\n\nMở 06:00 12/12/2026 · Hạn 06:00 13/12/2026\n\n\t\nHết hạn\n\t\nXem kết quả",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/assignments/new",
+   "/teacher/assignments/6b1d3ad1bbebdd49de330b04/results"
+  ]
+ },
+ "10-assignments-new": {
+  "url": "https://riseielts.com/teacher/assignments/new",
+  "title": "Giao bài tập mới | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:35 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nGiao bài tập hằng ngày\nDanh sách bài giao\nChọn khóa học * (có thể chọn nhiều lớp cùng lúc — đã chọn 0/0)\n\nChưa có khóa học nào đang hoạt động.\n\nChọn đề đã xuất bản *\n-- Chọn bài tập đã xuất bản --\n[READING v7] Huhu (v3) (v5) (v6) (1 câu)\n[READING v5] Huhu (v3) (v5) (1 câu)\n[READING v4] Huhu (v3) (1 câu)\n[READING v3] Huhu (v3) (1 câu)\n[READING v2] Huhu (1 câu)\nTiêu đề bài giao cho học viên *\nNgày giao bài (GMT+7) *\n\nKhung mở/đóng bài tự động theo giờ Việt Nam (Asia/Ho_Chi_Minh)\n\nMở bài: 06:00 15/12/2026 (06:00) · Hạn nộp: 06:00 16/12/2026 (06:00 (+1d), 24 giờ)\n\nHủy\nXác nhận giao bài",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile"
+  ]
+ },
+ "11-translations": {
+  "url": "https://riseielts.com/teacher/translations",
+  "title": "Chấm bài dịch đối chiếu | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:35 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nChấm bài dịch Reading\nTheo Bài tập khóa học (0)\nTheo Passage IELTS v2 (0)\nChờ chấm\nTất cả bài dịch\nChưa có bài dịch nào chờ chấm\n\nCác bản dịch được học viên nộp sau khi đạt >=70% bài Reading sẽ xuất hiện tại đây.",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile"
+  ]
+ },
+ "12-extensions": {
+  "url": "https://riseielts.com/teacher/extensions",
+  "title": "Lịch sử gia hạn bài tập | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:36 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nLịch sử học viên gia hạn\n\nHệ thống tự động duyệt tối đa 3 lượt gia hạn/tháng cho mỗi học viên và gửi thông báo về cho giảng viên.\n\nDanh sách lượt gia hạn bài tập (1)\nHọc viên & Bài tập\tLý do & Ghi nhận hệ thống\tHạn cũ → Hạn mới đã duyệt\tTrạng thái\n\n\nDemo 1\n\nHuhu (v3) (v5) (12/12/2026)\n\nAdvanced IELTS Listening & Reading\n\n\t\n\nmệt quá huhu\n\nHệ thống tự động duyệt (1/3 lượt trong tháng)\n\n\t\n\nHạn cũ: 06:00 13/12/2026\n\n→ 10:23 16/12/2026\n\n\t\n✓\nĐã duyệt\n\n10:22 15/12/2026",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile"
+  ]
+ },
+ "13-notifications": {
+  "url": "https://riseielts.com/teacher/notifications",
+  "title": "Thông báo giảng dạy | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:36 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nThông báo giảng dạy\nLịch sử gia hạn\nĐánh dấu tất cả đã đọc\nTất cả\nChưa đọc\nĐã đọc\nHạn mức tự gia hạn: 3 lượt/tháng\nHọc viên gia hạn\nChưa đọc\n10:22 15/12/2026\nHọc viên tự gia hạn bài tập (1/3 lượt tháng)\n\nDemo 1 đã gia hạn bài \"Huhu (v3) (v5) (12/12/2026)\" đến 2026-12-16T10:23:00+07:00. Lý do: \"mệt quá huhu\"\n\nĐánh dấu đã đọc\n: Học viên tự gia hạn bài tập (1/3 lượt tháng)\nXem chi tiết\n: Học viên tự gia hạn bài tập (1/3 lượt tháng)\nNhắc lịch giao bài\nChưa đọc\n08:00 14/12/2026\nNhắc lên lịch giao bài tuần tới: Advanced IELTS Listening & Reading\n\nKhóa học IR221226 (Advanced IELTS Listening & Reading) chưa có bài tập nào được lên lịch trong 7 ngày tới (2026-12-15 – 2026-12-21). Vui lòng lên lịch giao bài trước 1 tuần.\n\nĐánh dấu đã đọc\n: Nhắc lên lịch giao bài tuần tới: Advanced IELTS Listening & Reading\nNhắc lịch giao bài\nChưa đọc\n08:00 13/12/2026\nNhắc lên lịch giao bài tuần tới: Advanced IELTS Listening & Reading\n\nKhóa học IR221226 (Advanced IELTS Listening & Reading) chưa có bài tập nào được lên lịch trong 7 ngày tới (2026-12-14 – 2026-12-20). Vui lòng lên lịch giao bài trước 1 tuần.\n\nĐánh dấu đã đọc\n: Nhắc lên lịch giao bài tuần tới: Advanced IELTS Listening & Reading\nThông báo hệ thống\nĐã đọc\n15:35 11/12/2026\nKhóa học đã được Quản trị viên phê duyệt\n\nKhóa học \"Advanced IELTS Listening & Reading\" (IR221226) đã được phê duyệt và chuyển sang trạng thái hoạt động.\n\nXem chi tiết\n: Khóa học đã được Quản trị viên phê duyệt\n\nHiển thị toàn bộ 4 mục",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/extensions",
+   "/teacher/assignments/6b1d3ad1bbebdd49de330b04/results",
+   "/teacher/courses/6b1bb4c56e52cd08712c1e54"
+  ]
+ },
+ "14-profile": {
+  "url": "https://riseielts.com/teacher/profile",
+  "title": "Hồ sơ giảng viên | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:36 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nHồ sơ Giảng viên\nTổng quan Tài khoản\nHọ và tên\n\nHuỳnh Anh Khôi\n\nEmail đăng nhập\n\nemail@example.com\n\nSố điện thoại\n\nChưa cập nhật\n\nVai trò & Trạng thái\nGiảng viên\n✓\nĐang hoạt động\nNgày tạo tài khoản\n\n15:19 11/12/2026\n\nCập nhật lần cuối\n\n15:19 11/12/2026\n\nMúi giờ giảng dạy\n\nGMT+7 (Asia/Ho_Chi_Minh)\n\nThông tin Cá nhân\n\nCập nhật họ tên hiển thị và số điện thoại liên hệ\n\nHọ và tên *\nSố điện thoại liên hệ\nLưu thay đổi\nĐổi Email Đăng nhập\n\nCập nhật danh tính đăng nhập kèm xác nhận mật khẩu\n\nEmail hiện tại (đang sử dụng)\n\nemail@example.com\n\nEmail đăng nhập mới *\nMật khẩu xác nhận thay đổi email *\nCập nhật Email\nĐổi Mật khẩu Tài khoản\nMật khẩu đăng nhập hiện tại *\nMật khẩu mới *\nXác nhận mật khẩu mới *\nTiêu chuẩn bảo mật mật khẩu:\nTối thiểu 8 ký tự, tối đa 128 ký tự.\nBao gồm ít nhất: 1 chữ hoa, 1 chữ thường, 1 chữ số, 1 ký tự đặc biệt (@$!%*?&#^_-).\nKhông được sử dụng lại mật khẩu hiện tại.\nXác nhận đổi mật khẩu",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile"
+  ]
+ },
+ "15-assignment-results": {
+  "url": "https://riseielts.com/teacher/assignments/6b1d3ad1bbebdd49de330b04/results",
+  "title": "Kết quả giao bài theo lớp | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:36 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nKết quả: Huhu (v3) (v5) (12/12/2026)\nDanh sách bài giao\nKết quả theo từng học viên (1)\nHọc viên\tTiến độ\tSố lần nộp\tĐiểm cao nhất\tHạn hiệu lực\tBài dịch\tPhạt quá hạn\nDemo 1\t\n▸\nĐã nộp\n\t6\t0%\n\t10:23 16/12/2026\t\nChưa mở\n\tKhông\n\nHiển thị toàn bộ 1 mục",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/students/6b1bb63b6e52cd08712c1f10"
+  ]
+ },
+ "16-course-edit": {
+  "url": "https://riseielts.com/teacher/courses/6b1bb4c56e52cd08712c1e54",
+  "title": "Chi tiết & Sửa khóa học | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:36 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nChỉnh sửa khóa học\nQuay lại\nQuản lý học viên\nDanh sách học viên — Advanced IELTS Listening & Reading\n\nĐang học: 1 · Tổng hồ sơ ghi danh: 1\n\nThêm / Rút học viên\nTìm học viên trong khóa\nTất cả (1)\nĐang học (1)\nĐã rút / Tạm ngưng (0)\nHọc viên trong khóa (1)\nHọc viên\tBand điểm\tThời gian học\tĐiểm phạt\tGhi danh\n\nD1\nDemo 1\nemail@example.com\n\t\nChưa cập nhật\n\t\n\n53 phút\n\nGần nhất: 15:46 15/12/2026\n\n\t0 điểm\t\n\n11/12/2026\n\n✓\nĐang hoạt động\nThông tin & lịch dạy khóa học\nMã khóa học *\nHình thức lớp học *\nLớp nhóm (Group)\nLớp 1:1 (Tối đa 1 học viên)\n\nLớp 1:1 tự động giới hạn tối đa 1 học viên đang theo học.\n\nTên khóa học *\nBand xuất phát *\nBand mục tiêu *\nTrạng thái\nĐang hoạt động\nSắp mở\nĐã kết thúc\nGiảng viên phụ trách *\nHK\n\nHuỳnh Anh Khôi\n\nemail@example.com\n\nPhụ trách lớp\nNgày khai giảng\nNgày kết thúc dự kiến (để trống nếu học cuốn chiếu)\nLịch dạy cố định hàng tuần (Tự động nhảy lịch)\n\nTự động đổ buổi học lên Lịch dạy và cuốn chiếu qua các tuần tiếp theo. Bạn vẫn có thể sửa giờ hoặc xóa lẻ từng buổi trên Lịch dạy.\n\nThêm buổi dạy trong tuần\nChọn nhanh thứ:\nT2\nT3\nT4\nT5\nT6\nT7\nCN\nLink Google Meet mặc định cho lớp (tùy chọn)\nThứ 2\nThứ 3\nThứ 4\nThứ 5\nThứ 6\nThứ 7\nChủ nhật\n–\nThứ 2\nThứ 3\nThứ 4\nThứ 5\nThứ 6\nThứ 7\nChủ nhật\n–\nMô tả lộ trình học tập\nHủy\nLưu thay đổi",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/courses/6b1bb4c56e52cd08712c1e54/students",
+   "/teacher/students/6b1bb63b6e52cd08712c1f10"
+  ]
+ },
+ "17-course-students": {
+  "url": "https://riseielts.com/teacher/courses/6b1bb4c56e52cd08712c1e54/students",
+  "title": "Học viên trong khóa học | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:36 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nHọc viên lớp: Advanced IELTS Listening & Reading\nThông tin khóa học\nGhi danh học viên vào lớp\nTìm kiếm học viên theo tên hoặc email\nChọn học viên cần ghi danh\n-- Chọn học viên --\nKhổng Phú Cường (email@example.com)\nThêm vào lớp\nDanh sách học viên (1 đang học / 1 tổng cộng)\nHọc viên\tBand điểm\tThời gian học\tĐiểm phạt\tNgày ghi danh\tTrạng thái\tThao tác\n\nDemo 1\n\nemail@example.com\n\n\t—\t53 phút\t0 điểm\t11/12/2026\t\n✓\nĐang hoạt động\n\t\nRút khỏi lớp",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/courses/6b1bb4c56e52cd08712c1e54",
+   "/teacher/students/6b1bb63b6e52cd08712c1f10"
+  ]
+ },
+ "18-student-detail": {
+  "url": "https://riseielts.com/teacher/students/6b1bb63b6e52cd08712c1f10",
+  "title": "Hồ sơ học viên phụ trách | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:36 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nHọc viên: Demo 1\nDanh sách học viên\nTỔNG ĐIỂM PHẠT ĐANG HIỆU LỰC\n0 điểm\nIR221226 — Advanced IELTS Listening & Reading\nThống kê thời gian học trực tuyến\nHoạt động gần nhất: 15:46 15/12/2026\nTổng tích lũy\n53 phút\nHôm nay (giờ VN)\n46 phút\n7 ngày gần nhất\n53 phút\n\nCHI TIẾT 14 NGÀY GẦN ĐÂY\n\n11/12/2026\n5 phút\n12/12/2026\n1 phút\n15/12/2026\n46 phút\nLịch sử điểm phạt (2)\nBài tập liên quan\tĐiểm phạt\tLý do\tThời điểm\tTrạng thái\n\n\n\t+1\tAutomatic penalty reversal upon auto-approved extension request #6b20b292eec531b98e80d1f0\t10:22 15/12/2026\t\n✓\nĐã hoàn tác\n\n\n\n\t+1\tTrễ deadline\t06:00 13/12/2026\t\n✓\nĐã hoàn tác\n\nLý do: Automatic penalty reversal upon auto-approved extension request #6b20b292eec531b98e80d1f0\n\nTiến độ bài tập đã giao (1)\nBài tập\tSố lần nộp\tĐiểm cao nhất\tTrạng thái\tHạn hiệu lực\n\n\nHuhu (v3) (v5) (12/12/2026)\n\nAdvanced IELTS Listening & Reading\n\n\t6\t0%\t\n▸\nĐã nộp\n\t10:23 16/12/2026",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/courses/6b1bb4c56e52cd08712c1e54/students"
+  ]
+ },
+ "19-exam-preview": {
+  "url": "https://riseielts.com/teacher/question-bank/6b20b716eec531b98e80d4b9/preview",
+  "title": "Xem trước đề thi (Góc nhìn học viên) | IELTS Academic LMS",
+  "text": "Thoát phòng thi\nReading\nXem trước đề\nHuhu (v3) (v5) (v6)\nChế độ xem trước góc nhìn Học viên — Đáp án và Transcript của Giảng viên đã được ẩn hoàn toàn.\nPASSAGE 1\n0/1\nHighlight\nSổ từ vựng\n0\nChữ lớn hơn\n45/55\n50/50\n60/40\n\nPASSAGE 1\n\nPassage 1\n\nParagraph A. Nhập jsdbnjfsnjdsnội dung đoạn văn tiếng Anh học thuật tại đây...\n\nNhóm câu 1\nCâu 1\nTRUE / FALSE / NOT GIVEN\n\nComplete the items below.\n\n1\n\nsdffdsfdssfdsdf\n\nChọn một đáp án cho câu 1\nTRUE\nFALSE\nNOT_GIVEN\nNOT GIVEN\nP1\n1",
+  "links": [
+   "/teacher/question-bank/6b20b716eec531b98e80d4b9/edit"
+  ]
+ },
+ "20-exam-edit": {
+  "url": "https://riseielts.com/teacher/question-bank/6b20b716eec531b98e80d4b9/edit",
+  "title": "Biên soạn đề thi IELTS | IELTS Academic LMS",
+  "text": "Bỏ qua đến nội dung chính\nCổng Giảng viên\nTìm nhanh\nCtrl K\n16:36 • Thứ 3 • 15/12/2026\n3\nHuỳnh Anh Khôi\nĐăng xuất\nLớp học & Lịch dạy\nTổng quan\nLịch dạy\nHọc viên\nKhóa học\nĐề thi & Bài tập\nKho đề thi IELTS\nGiao bài tập\nChấm bài dịch\nHồ sơ cá nhân\n\nHuỳnh Anh Khôi\n\nCổng Giảng viên\n\nThu gọn\nBiên soạn & Cập nhật đề thi IELTS\nQuay lại Kho đề thi\nPUBLISHED · v7\nXem trước\n\nĐề thi đang ở trạng thái Xuất bản (v7). Mọi chỉnh sửa được lưu sẽ tăng phiên bản trực tiếp, hoặc bạn có thể nhân bản sang bản nháp mới độc lập.\n\nTạo phiên bản nháp mới (v8)\n1. Thông tin chung\nTARGET_65 · Part\nTiêu đề đề thi *\nKỹ năng / Dạng bài IELTS\nIELTS Reading (Passage)\nIELTS Listening (Section + Audio)\nVocabulary (Trắc nghiệm Từ vựng)\nGrammar (Trắc nghiệm Ngữ pháp)\nThời gian (phút)\nTùy chọn bổ sung (Mô tả, Độ khó, Tags, Chế độ thi, Hướng dẫn)\n2. Danh sách Passage (1)\nThêm Passage\nPASSAGE 1\nTên phần thi\nThời lượng riêng (phút)\nNội dung bài đọc Reading (Hỗ trợ định dạng TinyMCE & Paragraph)\nChế độ soạn thảo:\nTrình soạn thảo\nXem trước\nParagraph\nInter\n14px\np\n›\nstrong\nPress Alt+0 for help\n13 words\nTừ vựng Passage 1 (0 từ)\nBài dịch mẫu & số từ tối thiểu (30 từ · Chưa nhập)\nNHÓM CÂU HỎI (1)\nThêm nhóm câu hỏi\nDạng câu hỏi mặc định\nTrắc nghiệm (1 đáp án)\nTrắc nghiệm (nhiều đáp án)\nTrue / False / Not Given\nYes / No / Not Given\nNối tiêu đề (Matching Headings)\nNối thông tin đoạn văn\nNối đặc điểm / Nhân vật\nHoàn thành vế câu (Sentence Endings)\nĐiền từ hoàn thành câu\nĐiền từ tóm tắt (Summary)\nHoàn thành ghi chú (Note)\nHoàn thành bảng (Table)\nHoàn thành lưu đồ (Flow-chart)\nĐiền nhãn sơ đồ (Diagram)\nTrả lời ngắn (Short Answer)\nTiêu đề nhóm / Hướng dẫn\nCâu #1 · True / False / Not Given\nThêm câu hỏi vào nhóm\nLưu bản nháp\nLưu cập nhật đề thi",
+  "links": [
+   "#main-content",
+   "/",
+   "/teacher/notifications",
+   "/teacher/dashboard",
+   "/teacher/calendar",
+   "/teacher/students",
+   "/teacher/courses",
+   "/teacher/question-bank",
+   "/teacher/assignments",
+   "/teacher/translations",
+   "/teacher/profile",
+   "/teacher/question-bank/6b20b716eec531b98e80d4b9/preview"
+  ]
+ }
+}

@@ -73,3 +73,8 @@ Mỗi người hoặc agent nhận **một dòng** để không đè file của 
 - **C5, C11, C2:** trạng thái khóa tự tính theo ngày ảnh hưởng cả sửa khóa, giao bài và lịch dạy.
 - **C7, C8, C9:** kho đề, soạn đề, xem trước đề dùng chung phiên bản đề và quy tắc xuất bản/gỡ xuất bản.
 - **B9, B10:** phòng thi và kết quả dùng chung cách định dạng giờ và bảng quy đổi band.
+
+## Ảnh chụp và mô tả luồng
+- [`docs/LUONG_HOAT_DONG.md`](docs/LUONG_HOAT_DONG.md): mô tả từng bước của 11 luồng học viên và 9 luồng giáo viên trên website hiện tại, kèm tên ảnh. Có phần ghi rõ những gì chưa quét được.
+- `screenshots/hoc-vien/`, `screenshots/giao-vien/`: ảnh chụp 1440×900 (toàn trang) của từng trang và trạng thái (hộp thoại, báo lỗi, Ctrl K, chế độ tối, menu thu gọn). Email đã được che.
+- `snapshots/`: văn bản và danh sách link của từng trang (JSON), để agent đọc không cần mở ảnh.
