@@ -143,7 +143,7 @@ Cập nhật: 15/12/2026 (lần 4, chuyển phiên giữa lúc sửa Nghe chép)
 - Nút "Thu hồi gia hạn" ở C14 là đề xuất thêm, cần chốt.
 - Ghi chú bôi đen trên bản dịch (C13) cần IT đánh giá.
 
-## 10. VIỆC ĐANG DỞ: yêu cầu mới của chủ dự án cho Nghe chép (chưa làm)
+## 10. Yêu cầu mới của chủ dự án cho Nghe chép (đã chốt, đang làm)
 Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng tính năng Nghe chép chính tả (Dictation)". Phiên trước chưa sửa gì theo yêu cầu này. Tin nhắn bắt đầu bằng mục "B.", nên có thể còn một mục "A." chưa gửi: hỏi lại chủ dự án.
 
 **Yêu cầu (chép theo lời chủ dự án):**
@@ -170,9 +170,10 @@ Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng 
 - Có thể cả `mockups/C17-soan-nghe-chep/index.html` và `tasks/giao-vien/C17-soan-nghe-chep.md`, nếu giáo viên là người đặt số lần tự phát, mốc 10 lần và mốc 50 lần.
 - Bản link riêng tư (logo tạm, thư mục `chung/`) phải đăng lại sau khi sửa. Cách dựng bản này ở mục 9.
 
-**Chưa rõ, nên hỏi chủ dự án trước khi làm:**
-- "Đúng" là đúng 100% các từ của câu, hay đạt một ngưỡng? Nếu sai thì Enter lần 2 làm gì: ở lại sửa?
-- Số lần tự phát do học viên tự chỉnh trong bài, hay giáo viên đặt ở C17? Mặc định mấy lần?
-- Gợi ý mở theo cách nào: một từ tiếp theo, chữ cái đầu mỗi từ, hay cả câu? Còn giữ nút gợi ý bấm tay không?
-- Câu Chưa hoàn thành tính điểm thế nào, và có quay lại làm được không?
-- Phím tắt cụ thể cho nghe lại, chậm lại, bỏ qua (hiện có `Ctrl + Space` để nghe lại).
+**Đã chốt với chủ dự án (phiên 15/12/2026, lần 5):**
+- Không có mục "A." nào khác, chỉ làm phần B (Nghe chép).
+- **Đúng = đúng 100% các từ của câu** (vẫn bỏ qua hoa thường và dấu câu). Sai thì ở lại sửa, Enter lần nữa là kiểm tra lại; chỉ khi đúng thì Enter mới sang câu.
+- **Số lần tự phát khi sang câu: học viên tự đặt** trong bài, từ 1 đến 5, mặc định 1, nhớ cho lần sau. Giáo viên không đặt.
+- **Gợi ý:** tự mở sau mỗi 10 lần nghe chưa đúng, **mỗi gợi ý mở 1 từ tiếp theo** (từ đầu tiên học viên đang sai hoặc thiếu). **Giữ nút gợi ý bấm tay** (ghi lại cho giáo viên).
+- **Câu Chưa hoàn thành** (bỏ qua, hoặc hết 50 lần nghe): **0 điểm**, cuối bài có nút làm lại các câu này.
+- **Phím tắt, mỗi thao tác một phím:** `Ctrl` (nhấn rồi thả, không kèm phím khác) nghe lại · `Tab` gợi ý · `Alt + N` bỏ qua câu · `Enter` kiểm tra, rồi sang câu khi đã đúng.
