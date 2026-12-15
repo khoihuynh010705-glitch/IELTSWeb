@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B15 Góp ý ẩn danh · RISE IELTS</title>
+<link rel="stylesheet" href="../chung/rise.css">
+<script src="../chung/quy-dinh.js"></script>
+<script src="../chung/logo.js"></script>
+</head>
+<body data-role="hv" data-nav="">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap" style="max-width:720px">
+  <div class="head"><div><h1>Góp ý ẩn danh</h1><p class="sub">Quản trị viên đọc góp ý mà không biết ai gửi. Giáo viên không đọc được.</p></div></div>
+  <section class="card" data-hide="da-gui">
+    <form data-check data-ok="sendOk" id="f">
+      <div class="field"><label for="chu">Chủ đề</label><select class="inp" id="chu"><option>Chung</option><option>Giáo viên và buổi học</option><option>Bài tập và đề</option><option>Website</option></select></div>
+      <div class="field">
+        <label for="nd">Nội dung góp ý<span class="req" aria-hidden="true">*</span></label>
+        <textarea class="inp" id="nd" required data-min="10" data-msg="Nhập nội dung góp ý" aria-describedby="nd-h" rows="6"></textarea>
+        <div class="spread"><p class="hint" id="nd-h">Ít nhất 10 ký tự.</p><p class="counter" id="cnt" aria-live="polite">0 ký tự</p></div>
+      </div>
+      <div class="row end"><button class="btn" type="submit">Gửi góp ý</button></div>
+    </form>
+  </section>
+  <section class="card" data-show="da-gui" hidden>
+    <div class="empty"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><h3>Cảm ơn bạn, góp ý đã được gửi ẩn danh tới quản trị viên</h3><p>Gửi lúc 16:34 15/12/2026. Bạn không nhận được phản hồi riêng vì góp ý không gắn với tài khoản.</p><button class="btn sec" type="button" onclick="RISE.state('ready')">Gửi góp ý khác</button></div>
+  </section>
+</div>
+</main>
+<script type="application/json" id="mock">{"code": "B15", "name": "Góp ý ẩn danh", "states": [["ready", "Form"], ["loi", "Báo lỗi (dưới 10 ký tự)"], ["da-gui", "Đã gửi"]]}</script>
+<script>
+window.pageInit=R=>{const nd=document.getElementById('nd'),c=document.getElementById('cnt');const up=()=>c.textContent=nd.value.trim().length+' ký tự';nd.oninput=up;
+  window.sendOk=()=>R.state('da-gui');
+  window.onMockState=id=>{if(id==='loi'){nd.value='Cô dạy';up();R.validate(document.getElementById('f'))}else{nd.value='';up();R.showErr(nd,'')}}};
+</script>
+<script src="../chung/rise.js"></script>
+</body>
+</html>

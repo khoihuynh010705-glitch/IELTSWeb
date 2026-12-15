@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B17 Nghe chép chính tả · RISE IELTS</title>
+<link rel="stylesheet" href="../chung/rise.css">
+<script src="../chung/quy-dinh.js"></script>
+<script src="../chung/logo.js"></script>
+<style>
+.dict{max-width:860px;margin:0 auto;padding:24px 24px 120px;display:grid;gap:16px}
+.para{font-size:19px;line-height:1.8;min-height:72px}
+.para .inc{display:inline-block;font-size:14px;line-height:1.4;padding:2px 8px;margin:0 2px;background:var(--warn-bg);color:var(--warn);border:1px dashed var(--warn);vertical-align:2px}
+.para .empty{color:var(--t3);font-size:15px}
+.player{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.play{width:56px;height:56px;border-radius:50%;border:0;background:var(--iris);color:var(--on-iris);display:grid;place-items:center;cursor:pointer;flex:none}
+.play:hover{background:var(--iris-h)}
+.play:disabled{background:var(--line);color:var(--t3);cursor:not-allowed}
+.play .ico{width:24px;height:24px}
+.play[aria-busy=true]{box-shadow:0 0 0 6px var(--mist)}
+.meter{flex:1;min-width:220px;display:grid;gap:6px}
+.bar{height:6px;background:var(--paper);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--iris)}
+.bar b{position:absolute;top:-3px;width:2px;height:12px;background:var(--t3)}
+.kbd{font:12px/1 ui-monospace,monospace;border:1px solid var(--input);padding:3px 6px;color:var(--t2);background:var(--card)}
+.ans{font-size:20px;line-height:1.5;min-height:88px}
+.mask{font-size:18px;line-height:2;letter-spacing:.2px}
+.mask .b{display:inline-block;border-bottom:2px solid var(--t3);margin-right:6px;color:transparent;user-select:none}
+.mask .r{color:var(--t1);font-weight:600;border-bottom:2px solid var(--iris);margin-right:6px}
+.diff{font-size:20px;line-height:2;padding:12px 16px;background:var(--paper)}
+.diff .w{padding:1px 3px;margin-right:2px}
+.diff .ok{color:var(--pass)}
+.diff .bad{background:var(--err-bg);color:var(--err)}
+.diff .bad s{color:var(--t3);margin-right:4px;font-size:16px}
+.diff .miss{color:var(--warn);border-bottom:2px dashed var(--warn)}
+.diff .extra{color:var(--t3);text-decoration:line-through}
+.keys{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--t3)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.dots li{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--input);background:var(--card);font-weight:600;font-variant-numeric:tabular-nums}
+.dots li.ok{background:var(--pass-bg);border-color:var(--pass);color:var(--pass)}
+.dots li.inc{background:var(--warn-bg);border-color:var(--warn);color:var(--warn);border-style:dashed}
+.dots li.cur{outline:2px solid var(--t1);outline-offset:2px}
+.autop{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2)}
+.autop select{width:auto;min-height:36px;padding:4px 8px}
+</style>
+</head>
+<body>
+<div class="exam">
+  <header class="ex-top">
+    <a class="btn ghost s" href="../B05-bai-tap/index.html" data-show="ket-qua" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Về bài tập</a><button class="btn ghost s" type="button" data-open="dlg-exit" data-hide="ket-qua"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Thoát</button>
+    <div class="name"><div class="row tight"><span class="chip info">Nghe chép</span><span class="chip warn">Bài tập · hạn 23:59 17/12</span></div><strong>Campus tour · đoạn 1</strong></div>
+    <span class="sp"></span>
+    <span class="saved"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/><path d="m9 14 2 2 4-4"/></svg>Đã lưu 16:34</span>
+    <span class="prog" id="prog" data-hide="ket-qua">Câu 3/8</span><span class="prog" data-show="ket-qua" hidden>Đã nộp</span>
+  </header>
+
+  <main id="main" tabindex="-1" class="dict" data-hide="ket-qua">
+    <!-- Khung trên: đoạn văn đã chép đúng -->
+    <section class="card stack s" aria-labelledby="para-h">
+      <div class="spread"><h2 id="para-h" style="font-size:16px">Đoạn văn bạn đã chép</h2><span class="small muted" id="para-c"></span></div>
+      <p class="para" id="para" aria-live="polite"></p>
+    </section>
+
+    <!-- Khung dưới: câu đang làm -->
+    <section class="card stack" aria-labelledby="cur-h">
+      <div class="spread">
+        <h1 id="cur-h" style="font-size:20px">Câu <span id="cur-n">3</span> / 8</h1>
+        <label class="autop" for="autop">Tự phát khi sang câu
+          <select class="inp" id="autop"><option value="1">1 lần</option><option value="2">2 lần</option><option value="3">3 lần</option><option value="4">4 lần</option><option value="5">5 lần</option></select>
+        </label>
+      </div>
+      <div class="player">
+        <button class="play" type="button" id="play" aria-label="Nghe lại câu này (phím Ctrl)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M7 4v16l13-8z"/></svg></button>
+        <div class="meter">
+          <div class="spread"><span class="small"><strong id="heard-n">2</strong> / <span data-q="ngheChep.toiDaLanNghe">50</span> lần nghe</span><span class="small muted" id="next-hint"></span></div>
+          <div class="bar" aria-hidden="true"><i id="bar"></i><b style="left:20%"></b><b style="left:40%"></b><b style="left:60%"></b><b style="left:80%"></b></div>
+        </div>
+      </div>
+
+      <div id="hint-box" class="stack s" hidden>
+        <p class="small t2"><strong id="hint-c">Gợi ý 1</strong> · các từ đã mở:</p>
+        <p class="mask" id="mask"></p>
+      </div>
+
+      <div class="field" id="write">
+        <label for="ans">Gõ lại câu bạn nghe được</label>
+        <textarea class="inp ans" id="ans" spellcheck="false" autocomplete="off" aria-describedby="ans-h"></textarea>
+        <p class="hint" id="ans-h">Phải đúng cả câu mới qua. Không cần gõ dấu câu và chữ hoa.</p>
+      </div>
+
+      <div id="check" hidden class="stack s" aria-live="polite">
+        <p class="note" id="chk-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span id="chk-t"></span></p>
+        <p class="diff" id="diff"></p>
+        <p class="small muted" id="legend">Xanh: đúng · đỏ: sai (chữ gạch là chữ bạn gõ) · cam gạch chân: còn thiếu · xám gạch: thừa</p>
+      </div>
+
+      <div class="spread">
+        <div class="row"><button class="btn ghost s" type="button" id="hint">Gợi ý 1 từ <span class="kbd">Tab</span></button><button class="btn ghost s" type="button" id="skip">Bỏ qua câu <span class="kbd">Alt + N</span></button></div>
+        <button class="btn" type="button" id="go">Kiểm tra <span class="kbd" style="color:inherit;background:none;border-color:currentColor">Enter</span></button>
+      </div>
+      <p class="keys"><span><span class="kbd">Ctrl</span> nghe lại</span><span><span class="kbd">Tab</span> gợi ý 1 từ</span><span><span class="kbd">Alt + N</span> bỏ qua</span><span><span class="kbd">Enter</span> kiểm tra, đúng rồi thì sang câu</span><span><span class="kbd">Shift + Tab</span> rời ô gõ</span></p>
+    </section>
+  </main>
+
+  <main class="dict" data-show="ket-qua" hidden>
+    <section class="card stack l">
+      <div class="spread">
+        <div><span class="chip warn" id="sum-chip"><span class="dot"></span>Chưa hoàn thành</span><h1 style="margin-top:8px">Bạn chép đúng <span id="sum-p">6/8</span> câu</h1><p class="t2" style="margin-top:6px" id="sum-sub"></p></div>
+        <div class="row"><a class="btn sec" href="../B05-bai-tap/index.html">Về bài tập</a><button class="btn" type="button" id="redo">Làm lại 2 câu chưa hoàn thành</button></div>
+      </div>
+      <table><thead><tr><th>Câu</th><th>Kết quả</th><th>Lần nghe</th><th>Gợi ý</th><th>Lời đúng</th></tr></thead><tbody id="sum-rows"></tbody></table>
+      <p class="small muted">Câu Chưa hoàn thành tính 0 điểm. Làm lại đúng thì câu chuyển thành Hoàn thành, kết quả vẫn ghi số gợi ý đã dùng để giáo viên biết.</p>
+      <div>
+        <h2 style="font-size:16px">Từ bạn hay chép sai</h2>
+        <table style="margin-top:8px" id="vw"><thead><tr><th style="width:48px"><span class="sr">Chọn</span></th><th>Từ đúng</th><th>Bạn đã gõ</th><th>Câu</th></tr></thead>
+        <tbody><tr><td><input type="checkbox" checked id="vw0" value="science"></td><td><label for="vw0"><strong>science</strong></label></td><td class="strike">signs</td><td>3</td></tr><tr><td><input type="checkbox" checked id="vw1" value="lectures"></td><td><label for="vw1"><strong>lectures</strong></label></td><td class="strike">lecture</td><td>3</td></tr><tr><td><input type="checkbox" checked id="vw2" value="timetable"></td><td><label for="vw2"><strong>timetable</strong></label></td><td class="strike">time table</td><td>4</td></tr><tr><td><input type="checkbox" checked id="vw3" value="entrance"></td><td><label for="vw3"><strong>entrance</strong></label></td><td class="strike">entrants</td><td>7</td></tr></tbody></table>
+        <p class="row" style="margin-top:12px"><button class="btn sec s" type="button" id="vw-send"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span id="vw-t">Thêm 4 từ vào Sổ từ vựng</span></button><a class="link small" href="../B11-so-tu-vung/index.html">Mở Sổ từ vựng</a></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="ex-nav" aria-label="Tiến độ các câu" data-hide="ket-qua">
+    <span class="pl">Đoạn 1</span>
+    <ol class="dots" id="dots"></ol>
+    <div class="legend"><span><i style="background:var(--pass-bg);border-color:var(--pass)"></i>hoàn thành</span><span><i style="background:var(--warn-bg);border-color:var(--warn);border-style:dashed"></i>chưa hoàn thành</span><span><i></i>chưa làm</span></div>
+    <button class="btn" type="button" data-open="dlg-submit">Nộp bài</button>
+  </nav>
+</div>
+
+<dialog id="dlg-exit" data-state="thoat" aria-labelledby="ex-h">
+  <div class="dlg"><h2 id="ex-h">Thoát bài nghe chép?</h2><p>Các câu đã chép và số lần nghe được lưu. Bạn làm tiếp từ câu đang dở trong trang Bài tập, trước 23:59 17/12.</p>
+  <div class="acts"><button class="btn ghost" type="button" data-close>Ở lại làm tiếp</button><a class="btn" href="../B05-bai-tap/index.html">Thoát</a></div></div>
+</dialog>
+<dialog id="dlg-submit" data-state="nop" aria-labelledby="sb-h">
+  <div class="dlg"><h2 id="sb-h">Nộp bài khi còn câu chưa làm?</h2><p>Còn <strong>6 câu</strong> chưa làm (câu 3–8). Khi nộp, các câu này tính là Chưa hoàn thành, 0 điểm.</p>
+  <div class="acts"><button class="btn ghost" type="button" data-close>Làm tiếp</button><button class="btn" type="button" onclick="this.closest('dialog').close();RISE.state('ket-qua')">Vẫn nộp bài</button></div></div>
+</dialog>
+
+<script type="application/json" id="mock">{"code": "B17", "name": "Nghe chép chính tả", "states": [["ready", "Đang chép câu 3"], ["sai", "Kiểm tra sai, ở lại sửa"], ["dung", "Đúng, Enter sang câu"], ["goi-y", "Nghe lần 10, tự mở gợi ý"], ["het-luot", "Hết 50 lần: Chưa hoàn thành"], ["ket-qua", "Kết quả"], ["thoat", "Hộp thoát"], ["nop", "Hộp nộp sớm"]]}</script>
+<script>
+window.pageInit=R=>{
+  const S=['Welcome to the university, and thank you for joining today\'s campus tour.',
+  'We\'ll start here at the main library, which is open until midnight on weekdays.',
+  'On your left is the science building, where most first-year lectures take place.',
+  'If you need help with your timetable, the student office is on the ground floor.',
+  'The sports centre offers free fitness classes during the first two weeks of term.',
+  'Please remember to collect your student card before Friday afternoon.',
+  'Bikes can be parked behind the café, but not in front of the entrance.',
+  'Finally, we\'ll finish the tour at the lecture theatre at half past eleven.'];
+  const MAXL=R.Q.ngheChep.toiDaLanNghe,STEP=R.Q.ngheChep.goiYMoiLanNghe;
+  const $=id=>document.getElementById(id);
+  const tok=x=>x.toLowerCase().replace(/[‘’]/g,"'").replace(/-/g,' ').replace(/[^\p{L}\p{N}' ]/gu,' ').split(/\s+/).filter(Boolean);
+  const words=x=>x.replace(/-/g,' ').split(/\s+/).filter(Boolean);
+  const fresh=()=>({s:null,heard:0,autoH:0,manH:0,rev:[]});
+  let st,cur,rate=1,phase='type',autoN=+(R.store.get('dict-autop')||R.Q.ngheChep.tuPhatMacDinh);
+  $('autop').value=String(Math.min(5,Math.max(1,autoN)));
+  $('autop').onchange=e=>{autoN=+e.target.value;R.store.set('dict-autop',autoN);R.toast(`Sang câu mới sẽ tự phát ${autoN} lần. Đã lưu cho lần sau.`)};
+
+  function align(ref,typed){
+    const a=tok(ref),shown=words(ref).map(w=>w.replace(/[.,!?]/g,'')),b=tok(typed),n=a.length,m=b.length;
+    const L=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+    let i=0,j=0,out=[],ok=0,gapA=[],gapB=[],good=new Set();
+    const flush=()=>{while(gapA.length&&gapB.length)out.push(`<span class="w bad"><s>${R.esc(gapB.shift())}</s>${R.esc(shown[gapA.shift()])}</span>`);
+      gapA.forEach(k=>out.push(`<span class="w miss">${R.esc(shown[k])}</span>`));gapB.forEach(w=>out.push(`<span class="w extra">${R.esc(w)}</span>`));gapA=[];gapB=[]};
+    while(i<n||j<m){if(i<n&&j<m&&a[i]===b[j]){flush();out.push(`<span class="w ok">${R.esc(shown[i])}</span>`);good.add(i);ok++;i++;j++}
+      else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j]))gapB.push(b[j++]);else gapA.push(i++)}
+    flush();return{html:out.join(' '),ok,n,all:ok===n&&m===n,good,shown};
+  }
+  const x=()=>st[cur];
+  function drawPara(){
+    const done=st.filter(s=>s.s==='ok').length,inc=st.filter(s=>s.s==='inc').length;
+    const parts=st.map((s,k)=>s.s==='ok'?R.esc(S[k]):s.s==='inc'?`<span class="inc">Câu ${k+1} · chưa hoàn thành</span>`:'').filter(Boolean);
+    $('para').innerHTML=parts.length?parts.join(' '):'<span class="empty">Các câu bạn chép đúng sẽ hiện ở đây, nối thành đoạn văn.</span>';
+    $('para-c').textContent=`${done} câu hoàn thành${inc?` · ${inc} chưa hoàn thành`:''}`;
+  }
+  function drawMeter(){
+    const h=x().heard;$('heard-n').textContent=h;$('bar').style.width=Math.min(100,h/MAXL*100)+'%';
+    const nextAt=Math.min(MAXL,(Math.floor(h/STEP)+1)*STEP);
+    $('next-hint').textContent=x().s?'':nextAt>=MAXL?`Lần nghe ${MAXL}: câu tự chuyển Chưa hoàn thành`:`Gợi ý tự mở ở lần nghe ${nextAt}`;
+    $('play').disabled=h>=MAXL&&x().s!=='ok';
+    $('play').setAttribute('aria-label',h>=MAXL&&x().s!=='ok'?`Đã hết ${MAXL} lần nghe câu này`:'Nghe lại câu này (phím Ctrl)');
+  }
+  function drawMask(){
+    const s=x(),shown=words(S[cur]).map(w=>w.replace(/[.,!?]/g,''));
+    const total=s.autoH+s.manH;$('hint-box').hidden=!s.rev.length;
+    $('hint-c').textContent=`Đã mở ${s.rev.length} từ (${s.autoH} tự mở, ${s.manH} bấm tay)`;
+    $('mask').innerHTML=shown.map((w,k)=>s.rev.includes(k)?`<span class="r">${R.esc(w)}</span>`:`<span class="b" aria-hidden="true">${R.esc(w)}</span>`).join('')+`<span class="sr">${s.rev.length} từ đã mở: ${s.rev.slice().sort((a,b)=>a-b).map(k=>shown[k]).join(', ')}</span>`;
+  }
+  function draw(){
+    $('cur-n').textContent=cur+1;$('prog').textContent=`Câu ${cur+1}/8`;
+    $('dots').innerHTML=st.map((s,k)=>`<li class="${s.s==='ok'?'ok':s.s==='inc'?'inc':''} ${k===cur?'cur':''}" aria-label="Câu ${k+1}: ${s.s==='ok'?'hoàn thành':s.s==='inc'?'chưa hoàn thành':'chưa làm'}${k===cur?', đang làm':''}" ${k===cur?'aria-current="step"':''}>${k+1}</li>`).join('');
+    drawPara();drawMeter();drawMask();
+  }
+  function setPhase(p,msg,kind){
+    phase=p;const c=$('check');c.hidden=p==='type';
+    if(msg){$('chk-t').textContent=msg;$('chk-note').className='note '+(kind||'')}
+    $('go').firstChild.textContent=p==='ok'||p==='inc'?(cur<7?'Câu tiếp theo ':'Xem kết quả '):'Kiểm tra ';
+    $('ans').readOnly=p==='ok'||p==='inc';
+    $('hint').disabled=$('skip').disabled=p==='ok'||p==='inc';
+  }
+  function reveal(auto){
+    const s=x(),a=align(S[cur],$('ans').value);
+    const k=a.shown.findIndex((_,i)=>!a.good.has(i)&&!s.rev.includes(i));
+    if(k<0){R.toast('Bạn đã có đủ các từ. Kiểm tra lại thứ tự và chính tả.',{icon:'info'});return}
+    s.rev.push(k);auto?s.autoH++:s.manH++;drawMask();
+    R.toast(auto?`Đã nghe ${s.heard} lần: tự mở gợi ý, từ thứ ${k+1} là "${a.shown[k]}".`:`Gợi ý: từ thứ ${k+1} là "${a.shown[k]}".`,{icon:'info'});
+  }
+  function markInc(why){
+    const s=x();s.s='inc';
+    const a=align(S[cur],$('ans').value);$('diff').innerHTML=a.html;
+    setPhase('inc',`${why} Câu ${cur+1} được đánh dấu Chưa hoàn thành (0 điểm). Lời đúng: "${S[cur]}" Nhấn Enter để sang câu tiếp; bạn làm lại câu này ở cuối bài.`,'warn');
+    draw();
+  }
+  function check(){
+    const t=$('ans').value;
+    if(!t.trim()){R.showErr($('ans'),'Gõ câu bạn nghe được rồi nhấn Enter. Chưa nghe rõ thì nhấn Ctrl để nghe lại.');$('ans').focus();return}
+    R.showErr($('ans'),'');const a=align(S[cur],t);$('diff').innerHTML=a.html;
+    if(a.all){x().s='ok';setPhase('ok',`Chính xác cả câu. Nhấn Enter để sang câu ${cur<7?cur+2:'cuối'}${cur<7?` (tự phát ${autoN} lần)`:''}.`,'pass');draw();return}
+    setPhase('wrong',`Đúng ${a.ok}/${a.n} từ, chưa qua câu. Sửa các từ tô màu rồi nhấn Enter để kiểm tra lại.`,'err');$('ans').focus();
+  }
+  let playQ=0;
+  function speakOnce(done){
+    const s=x();if(s.heard>=MAXL&&s.s!=='ok'){done&&done();return}
+    s.heard++;drawMeter();
+    if(!s.s&&s.heard>=MAXL){markInc(`Đã nghe đủ ${MAXL} lần mà câu vẫn chưa đúng.`)}
+    else if(!s.s&&s.heard%STEP===0)reveal(true);
+    const p=$('play');
+    if(!('speechSynthesis' in window)){done&&done();return}
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S[cur]);u.lang='en-GB';u.rate=rate*.95;p.setAttribute('aria-busy','true');u.onend=u.onerror=()=>{p.removeAttribute('aria-busy');done&&done()};speechSynthesis.speak(u)}catch(e){done&&done()}
+  }
+  function play(n){const my=++playQ;let i=0;const go=()=>{if(my!==playQ||i>=n)return;i++;speakOnce(go)};go()}
+  function next(){
+    const k=st.findIndex((s,i)=>i>cur&&s.s===null);
+    if(k<0){R.state('ket-qua');return}
+    cur=k;$('ans').value='';R.showErr($('ans'),'');setPhase('type');draw();$('ans').focus();play(autoN);
+  }
+  function enter(){phase==='ok'||phase==='inc'?next():check()}
+  function skip(){
+    if(phase==='ok'||phase==='inc')return;
+    const k=cur,keep={...x(),rev:[...x().rev]},typed=$('ans').value;
+    x().s='inc';draw();
+    R.toast(`Đã bỏ qua câu ${k+1}: Chưa hoàn thành, làm lại ở cuối bài.`,{icon:'info',undo:()=>{playQ++;st[k]=keep;cur=k;$('ans').value=typed;setPhase('type');draw();$('ans').focus()},undoMsg:`Đã quay lại câu ${k+1}`});
+    next();
+  }
+  $('play').onclick=()=>play(1);
+  $('go').onclick=enter;$('hint').onclick=()=>{reveal(false);$('ans').focus()};$('skip').onclick=skip;
+  $('ans').addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();enter()}
+    else if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&phase!=='ok'&&phase!=='inc'){e.preventDefault();reveal(false)}
+  });
+  $('ans').addEventListener('input',()=>{if(phase==='wrong')setPhase('wrong')});
+  // Ctrl một mình (nhấn rồi thả, không kèm phím khác) = nghe lại
+  let ctrlAlone=false;
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Control'){ctrlAlone=!e.repeat;return}
+    ctrlAlone=false;
+    if(e.altKey&&!e.ctrlKey&&(e.code==='KeyN')){e.preventDefault();skip()}
+    if(e.key==='Enter'&&phase!=='type'&&phase!=='wrong'&&document.activeElement!==$('ans')&&!e.target.closest('button,a,select,dialog')){e.preventDefault();enter()}
+  });
+  document.addEventListener('keyup',e=>{if(e.key==='Control'&&ctrlAlone&&!document.querySelector('dialog[open]')){ctrlAlone=false;if(!$('play').disabled)play(1)}});
+  window.addEventListener('blur',()=>ctrlAlone=false);
+
+  function base(){
+    st=S.map(fresh);st[0]={...fresh(),s:'ok',heard:3};st[1]={...fresh(),s:'ok',heard:7,autoH:0};
+    cur=2;st[2].heard=2;$('ans').value='';R.showErr($('ans'),'');setPhase('type');
+  }
+  function drawResult(){
+    const R2=S.map(fresh);[[3,0,0],[7,0,0],[12,1,0],[5,0,1],[50,5,0],[4,0,0],[0,0,0],[9,0,0]].forEach(([h,a,m],k)=>{R2[k].heard=h;R2[k].autoH=a;R2[k].manH=m;R2[k].s=k===4||k===6?'inc':'ok'});
+    const done=R2.filter(s=>s.s==='ok').length,inc=8-done,hints=R2.reduce((t,s)=>t+s.autoH+s.manH,0);
+    $('sum-p').textContent=`${done}/8`;$('sum-chip').innerHTML=`<span class="dot"></span>${done>=R.can(8)?`Bài hoàn thành · đạt từ ${R.Q.nguongDat}%`:`Chưa đạt · cần ${R.can(8)}/8 câu (≥ ${R.Q.nguongDat}%)`}`;$('sum-chip').className='chip '+(done>=R.can(8)?'pass':'warn');
+    $('sum-sub').textContent=`${inc} câu chưa hoàn thành (0 điểm) · dùng ${hints} gợi ý · làm trong 11 phút 05 giây · nộp lúc 16:43 15/12/2026`;
+    $('redo').textContent=`Làm lại ${inc} câu chưa hoàn thành`;
+    $('redo').onclick=()=>{R.state('ready');st=S.map((_,k)=>({...fresh(),s:R2[k].s==='ok'?'ok':null,heard:R2[k].s==='ok'?R2[k].heard:0}));cur=4;$('ans').value='';setPhase('type');draw();$('ans').focus();R.toast('Làm lại câu 5 và câu 7. Lượt nghe tính lại từ 0.',{icon:'info'})};
+    $('sum-rows').innerHTML=R2.map((s,k)=>`<tr><td>${k+1}</td><td>${s.s==='ok'?'<span class="chip pass">Chép đúng</span>':`<span class="chip warn">Chưa hoàn thành${k===6?' · bỏ qua':` · hết ${MAXL} lần`}</span>`}</td><td>${s.heard}</td><td>${s.autoH+s.manH?`${s.autoH+s.manH}${s.manH?` (${s.manH} bấm tay)`:''}`:'<span class="muted">0</span>'}</td><td class="small">${R.esc(S[k])}</td></tr>`).join('');
+  }
+  window.onMockState=id=>{
+    if(['ready','sai','dung','goi-y','het-luot'].includes(id)){playQ++;base();draw()}
+    if(id==='sai'){$('ans').value='On your left is the signs building where most first year lecture take place';check()}
+    if(id==='dung'){$('ans').value='on your left is the science building where most first year lectures take place';check()}
+    if(id==='goi-y'){x().heard=9;$('ans').value='On your left is the signs building';draw();speakOnce()}
+    if(id==='het-luot'){const s=x();s.heard=49;s.autoH=4;s.rev=[5,6,7,10];$('ans').value='On your left is the science building where most first year lecture take place';draw();speakOnce()}
+    if(id==='ket-qua')drawResult();
+  };
+  const vw=()=>[...document.querySelectorAll('#vw input:checked')].map(i=>i.value);
+  $('vw').onchange=()=>{const n=vw().length;$('vw-t').textContent=n?`Thêm ${n} từ vào Sổ từ vựng`:'Tích ít nhất 1 từ để thêm';$('vw-send').disabled=!n};
+  $('vw-send').onclick=()=>{const n=vw().length;R.toast(`Đã thêm ${n} từ vào Sổ từ vựng (bài nguồn: Nghe chép · Campus tour)`,{href:'../B11-so-tu-vung/index.html',linkText:'Mở sổ'})};
+  base();draw();drawResult();
+};
+</script>
+<script src="../chung/rise.js"></script>
+</body>
+</html>

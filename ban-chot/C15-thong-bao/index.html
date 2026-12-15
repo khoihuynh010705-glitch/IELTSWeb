@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C15 Thông báo giáo viên · RISE IELTS</title>
+<link rel="stylesheet" href="../chung/rise.css">
+<script src="../chung/quy-dinh.js"></script>
+<script src="../chung/logo.js"></script>
+<style>.grp-h{font-size:13px;font-weight:500;color:var(--t3);padding:16px 16px 4px}
+.ntf-a{display:flex;gap:8px;margin-top:8px}</style>
+</head>
+<body data-role="gv" data-nav="">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap" style="max-width:860px">
+  <div class="head"><h1>Thông báo</h1><button class="btn ghost s" type="button" id="all">Đánh dấu tất cả đã đọc</button></div>
+  <section class="card" style="padding:8px 0" id="list">
+    <h2 class="grp-h">Hôm nay</h2>
+    <a class="ntf unread" href="../C13-cham-bai-dich/index.html"><span class="ic" data-ic="lang"></span><span><span class="t">2 bản dịch chờ chấm</span><span class="d">Reading 01 · Rooftop farming, đoạn B và C.</span></span><time datetime="2026-12-15T09:40" title="09:40 15/12/2026">7 giờ trước</time></a>
+    <div class="ntf unread" style="cursor:default"><span class="ic" data-ic="send"></span><span><span class="t">Nhắc giao bài tuần 21/12 – 27/12/2026</span><span class="d">Khóa IR221226 chưa có bài nào cho tuần sau. Nhắc lần 2, cập nhật lúc 08:00 hôm nay.</span>
+      <span class="ntf-a"><a class="btn s" href="../C11-giao-bai/index.html">Giao bài ngay</a><button class="btn ghost s" type="button" onclick="this.closest('.ntf').remove();RISE.toast('Đã tắt nhắc cho tuần 21/12 – 27/12',{undo:()=>location.reload()})">Tắt nhắc tuần này</button></span></span><time datetime="2026-12-15T08:00" title="08:00 15/12/2026">8 giờ trước</time></div>
+    <h2 class="grp-h">Hôm qua</h2>
+    <a class="ntf unread" href="../C14-gia-han/index.html"><span class="ic" data-ic="clock"></span><span><span class="t">Lê Minh Anh gửi đơn nộp muộn Reading 01 · Rooftop farming</span><span class="d">Hạn mới 23:59 16/12/2026. Đã tự duyệt. Học viên đã dùng 1/<span data-q="donNopMuon.luotMoiThang">3</span> đơn tháng 12.</span></span><time datetime="2026-12-14T21:10" title="21:10 14/12/2026">21:10 hôm qua</time></a>
+    <a class="ntf" href="../C12-bai-tap-da-giao/index.html#ketqua"><span class="ic" data-ic="clip"></span><span><span class="t">Reading 01 · Rooftop farming đã hết hạn chung</span><span class="d">5/6 học viên đã nộp, 2/6 hoàn thành. Lê Minh Anh còn hạn tới 23:59 16/12 nhờ đơn nộp muộn.</span></span><time datetime="2026-12-13T06:00" title="23:59 14/12/2026">2 ngày trước</time></a>
+    <h2 class="grp-h">Trước đó</h2>
+    <a class="ntf" href="../C05-khoa-hoc/index.html"><span class="ic" data-ic="check"></span><span><span class="t">Khóa IR221226 đã được duyệt</span><span class="d">Khóa tự chuyển sang Đang hoạt động ngày 22/12/2026.</span></span><time datetime="2026-12-08T14:30" title="14:30 08/12/2026">7 ngày trước</time></a>
+  </section>
+</div>
+</main>
+<script type="application/json" id="mock">{"code": "C15", "name": "Thông báo giáo viên", "states": [["ready", "Có thông báo"]]}</script>
+<script>window.pageInit=R=>{document.getElementById('all').onclick=()=>{document.querySelectorAll('#list .unread').forEach(x=>x.classList.remove('unread'));R.toast('Đã đánh dấu tất cả là đã đọc')}};</script>
+<script src="../chung/rise.js"></script>
+</body>
+</html>

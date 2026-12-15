@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C13 Chấm bài dịch · RISE IELTS</title>
+<link rel="stylesheet" href="../chung/rise.css">
+<script src="../chung/quy-dinh.js"></script>
+<script src="../chung/logo.js"></script>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.src-t{font-family:Georgia,serif;font-size:16px;line-height:1.7}
+.tr{font-size:16px;line-height:1.7}
+.tr mark{background:var(--warn-bg);border-bottom:2px solid var(--warn);color:inherit}
+.score{display:flex;gap:6px;flex-wrap:wrap}
+.score label{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--input);cursor:pointer;font-weight:600}
+.score label:has(input:checked){background:var(--iris);color:#fff;border-color:var(--iris)}
+.score label:has(input:focus-visible){outline:2px solid var(--iris);outline-offset:2px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-role="gv" data-nav="C13">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <div data-hide="cham">
+    <div class="head"><h1>Chấm bài dịch</h1></div>
+    <div class="tabs" role="tablist" aria-label="Bài dịch" id="tl">
+      <button role="tab" id="t-c" aria-controls="p-c" aria-selected="true">Chờ chấm <span class="badge">2</span></button>
+      <button role="tab" id="t-d" aria-controls="p-d" aria-selected="false" tabindex="-1">Đã chấm</button>
+    </div>
+    <div class="row" style="margin:0 0 12px"><label for="ng" class="small muted">Nguồn</label><select class="inp" id="ng" style="width:auto"><option>Tất cả</option><option>Bài tập</option><option>Luyện tự do</option></select></div>
+    <section class="card" id="p-c" role="tabpanel" aria-labelledby="t-c">
+      <table><thead><tr><th>Học viên</th><th>Đoạn dịch</th><th>Nguồn</th><th>Nộp lúc</th><th><span class="sr">Thao tác</span></th></tr></thead><tbody>
+        <tr class="click" data-href="#cham"><td>Lê Minh Anh</td><td>Rooftop farming, đoạn B · 64 từ</td><td><span class="chip info">Bài tập</span> Reading 01</td><td class="num">16:10 15/12/2026</td><td style="text-align:right"><a class="btn s" href="#cham">Chấm bài</a></td></tr>
+        <tr class="click" data-href="#cham"><td>Nguyễn Thảo Vy</td><td>Rooftop farming, đoạn C · 71 từ</td><td><span class="chip">Luyện tự do</span> sau Reading 01, đúng ≥ <span data-q="nguongDat">70</span>%</td><td class="num">09:38 15/12/2026</td><td style="text-align:right"><a class="btn s" href="#cham">Chấm bài</a></td></tr>
+      </tbody></table></section>
+    <section class="card" id="p-d" role="tabpanel" aria-labelledby="t-d" hidden>
+      <table><thead><tr><th>Học viên</th><th>Đoạn dịch</th><th>Nguồn</th><th>Điểm</th><th>Chấm lúc</th></tr></thead><tbody>
+        <tr><td>Lê Minh Anh</td><td>Rooftop farming, đoạn B (lần 1)</td><td>Bài tập</td><td>7/10 · đạt</td><td class="num">20:14 12/12/2026</td></tr>
+        <tr><td>Phạm Quốc Bảo</td><td>Rooftop farming, đoạn A</td><td>Luyện tự do</td><td>8/10 · đạt</td><td class="num">19:50 12/12/2026</td></tr>
+      </tbody></table></section>
+  </div>
+
+  <div data-show="cham" hidden>
+    <nav class="crumb" aria-label="Đường dẫn"><a href="#">Chấm bài dịch</a> / <span aria-current="page">Lê Minh Anh · đoạn B</span></nav>
+    <div class="head"><div><h1>Chấm bài dịch của Lê Minh Anh</h1><p class="sub">Reading 01 · Rooftop farming, đoạn B · nộp 16:10 15/12/2026 · bài 1/2 chờ chấm</p></div></div>
+    <div class="two">
+      <section class="card"><h2>Bản gốc</h2><p class="src-t" style="margin-top:8px">Supporters argue that rooftop farms cut transport costs and reduce the heat absorbed by buildings in summer. A study of 30 sites in Singapore found that planted roofs were on average 4°C cooler than bare concrete ones. However, the same study noted that savings on air conditioning were modest, because most heat enters a building through its windows rather than its roof.</p></section>
+      <section class="card"><div class="spread"><h2>Bản dịch</h2><span class="small muted">Bôi đen để ghi chú</span></div><p class="tr" style="margin-top:8px">Những người ủng hộ cho rằng nông trại trên mái giúp giảm chi phí vận chuyển và giảm nhiệt mà tòa nhà hấp thụ vào mùa hè. Một nghiên cứu ở 30 địa điểm tại Singapore cho thấy mái có trồng cây mát hơn trung bình 4°C so với mái bê tông trống. Tuy nhiên, nghiên cứu cũng ghi nhận rằng tiền tiết kiệm điều hòa <mark title="Ghi chú: modest = không đáng kể, khiêm tốn">là khiêm nhường</mark>, vì phần lớn nhiệt đi vào tòa nhà <mark title="Ghi chú: thiếu ý rather than its roof">qua cửa sổ</mark>.</p></section>
+    </div>
+    <form class="card" style="margin-top:16px" data-check data-ok="chamOk" id="f">
+      <h2>Chấm điểm</h2>
+      <fieldset class="field" style="border:0;padding:0;margin:12px 0 0"><legend style="font-weight:600;margin-bottom:6px">Điểm (đạt từ 7)<span class="req" aria-hidden="true">*</span></legend>
+        <div class="score">${''}</div></fieldset>
+      <div class="field"><label for="nx">Nhận xét cho học viên<span class="req" aria-hidden="true">*</span></label><textarea class="inp" id="nx" rows="4" required data-min="20">Dịch trôi chảy, đúng ý chính. Hai chỗ cần sửa: "modest" ở đây là "không đáng kể"; câu cuối thiếu ý "chứ không phải qua mái".</textarea></div>
+      <div class="row end"><a class="btn ghost" href="#">Để sau</a><button class="btn" type="submit">Lưu điểm và chấm bài tiếp</button></div>
+    </form>
+  </div>
+</div>
+</main>
+<script type="application/json" id="mock">{"code": "C13", "name": "Chấm bài dịch", "states": [["ready", "Danh sách chờ chấm"], ["dacham", "Tab Đã chấm"], ["cham", "Màn hình chấm"]]}</script>
+<script>
+window.pageInit=R=>{document.querySelector('.score').innerHTML=[...Array(11)].map((_,i)=>`<label><input type="radio" class="sr" name="diem" value="${i}" ${i===0?'data-group="diem" data-label="Điểm" data-msg="Chọn điểm cho bài dịch"':''} ${i===7?'checked':''}>${i}</label>`).join('');
+  window.chamOk=()=>{R.toast('Đã lưu 7/10 cho Lê Minh Anh. Học viên nhận được nhận xét.');document.querySelector('.head .sub').textContent='Reading 01 · Rooftop farming, đoạn C · nộp 09:38 15/12/2026 · bài 2/2 chờ chấm';document.querySelector('.head h1').textContent='Chấm bài dịch của Nguyễn Thảo Vy'};
+  window.onMockState=id=>{const t=document.getElementById('tl');t.select&&t.select(id==='dacham'?'t-d':'t-c')}};
+</script>
+<script src="../chung/rise.js"></script>
+</body>
+</html>

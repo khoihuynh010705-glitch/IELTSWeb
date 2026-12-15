@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C01 Tổng quan giáo viên · RISE IELTS</title>
+<link rel="stylesheet" href="../chung/rise.css">
+<script src="../chung/quy-dinh.js"></script>
+<script src="../chung/logo.js"></script>
+<style>
+.att{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.att a{display:grid;gap:4px;padding:16px;background:var(--card);border:1px solid var(--line);color:var(--t1);text-decoration:none}
+.att a:hover{border-color:var(--iris)}
+.att a b{font-size:30px;line-height:1.1}
+.att a.hot b{color:var(--err)}
+.att a.zero{color:var(--t3)}
+.att a.zero b{color:var(--t3)}
+.att span{font-size:14px}
+@media(max-width:1100px){.att{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body data-role="gv" data-nav="C01">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <div class="head"><div><h1>Tổng quan</h1><p class="sub">Thứ 3, 15/12/2026</p></div><a class="btn" href="../C11-giao-bai/index.html">Giao bài tập</a></div>
+
+  <section aria-labelledby="att-h" class="stack s" data-hide="moi">
+    <h2 id="att-h">Cần chú ý</h2>
+    <div class="att" data-show="ready">
+      <a class="hot" href="../C12-bai-tap-da-giao/index.html#ketqua"><b>2</b><span>học viên chưa nộp, hạn còn dưới 24 giờ</span></a>
+      <a class="hot" href="../C12-bai-tap-da-giao/index.html#ketqua"><b>1</b><span>bài quá hạn chưa đạt, không có đơn</span></a>
+      <a href="../C12-bai-tap-da-giao/index.html#ketqua"><b>3</b><span>học viên chưa đạt <span data-q="nguongDat">70</span>%</span></a>
+      <a href="../C13-cham-bai-dich/index.html"><b>2</b><span>bản dịch chờ chấm</span></a>
+      <a href="../C14-gia-han/index.html"><b>1</b><span>đơn nộp muộn mới</span></a>
+      <a class="zero" href="../C03-hoc-vien/index.html"><b>0</b><span>học viên từ <span data-q="diemPhat.baoGiaoVienTu">3</span> điểm phạt tháng này</span></a>
+      <a class="zero" href="../C05-khoa-hoc/index.html"><b>0</b><span>khóa chờ phê duyệt</span></a>
+    </div>
+    <p class="note pass" data-show="xong" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Không có việc cần xử lý. Mọi học viên đã nộp bài, không có bản dịch hay đơn nộp muộn mới.</span></p>
+  </section>
+
+  <div class="grid2" data-hide="moi">
+    <section class="card" aria-labelledby="bg-h">
+      <div class="spread"><h2 id="bg-h">Bài giao gần đây</h2><a class="link small" href="../C12-bai-tap-da-giao/index.html">Xem tất cả</a></div>
+      <table style="margin-top:8px"><thead><tr><th>Bài</th><th>Hạn</th><th>Đã nộp</th><th>Hoàn thành</th></tr></thead><tbody>
+        <tr class="click" data-href="../C12-bai-tap-da-giao/index.html#ketqua"><td><a href="../C12-bai-tap-da-giao/index.html#ketqua">Reading 01 · Rooftop farming</a><div class="small muted">1 học viên xin nộp muộn</div></td><td class="num">23:59 14/12</td><td>5/6</td><td>2/6</td></tr>
+        <tr class="click" data-href="../C12-bai-tap-da-giao/index.html#ketqua"><td><a href="../C12-bai-tap-da-giao/index.html#ketqua">Nghe chép · Campus tour</a></td><td class="num">23:59 17/12</td><td>2/6</td><td>2/6</td></tr>
+        <tr class="click" data-href="../C12-bai-tap-da-giao/index.html#ketqua"><td><a href="../C12-bai-tap-da-giao/index.html#ketqua">Reading 02 · Coral reefs</a></td><td class="num">23:59 18/12</td><td>1/6</td><td>1/6</td></tr>
+      </tbody></table>
+    </section>
+    <section class="card dark stack" aria-labelledby="nx-h">
+      <h2 id="nx-h" style="font-size:16px;font-weight:500">Buổi dạy tiếp theo</h2>
+      <div><p style="font-size:28px;font-weight:600;line-height:1.15">Thứ 3, 22/12</p><p style="font-size:28px;line-height:1.15">21:00 – 23:00</p></div>
+      <p style="color:#c9c7d1">IR221226 · Buổi 1 · 6 học viên</p>
+      <a class="btn" href="#" onclick="RISE.toast('Mở link Google Meet của buổi học (link thật do hệ thống gắn)',{icon:'info'});return false">Mở Google Meet</a>
+      <a class="btn sec" href="../C02-lich-day/index.html" style="border-color:#fff">Xem lịch dạy</a>
+    </section>
+  </div>
+
+  <div class="grid3" data-hide="moi">
+    <a class="card" href="../C05-khoa-hoc/index.html" style="text-decoration:none;color:inherit"><p class="muted small">Khóa học</p><p class="big">1</p><p class="small t2">Sắp khai giảng 22/12</p></a>
+    <a class="card" href="../C03-hoc-vien/index.html" style="text-decoration:none;color:inherit"><p class="muted small">Học viên</p><p class="big">6</p><p class="small t2">Trong 1 khóa</p></a>
+    <a class="card" href="../C07-kho-de/index.html" style="text-decoration:none;color:inherit"><p class="muted small">Đề đã xuất bản</p><p class="big">4</p><p class="small t2">Và 2 bài nghe chép</p></a>
+  </div>
+
+  <section class="card" data-show="moi" hidden><div class="empty"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg><h3>Bạn chưa có khóa học nào</h3><p>Tạo khóa học, chờ quản trị viên phê duyệt, rồi thêm học viên và giao bài. Trang này sẽ hiện việc cần chú ý của các lớp.</p><a class="btn" href="../C05-khoa-hoc/index.html#tao">Tạo khóa học</a></div></section>
+</div>
+</main>
+<script type="application/json" id="mock">{"code": "C01", "name": "Tổng quan giáo viên", "states": [["ready", "Có việc cần xử lý"], ["xong", "Không có việc"], ["moi", "Giáo viên mới"]]}</script>
+<script src="../chung/rise.js"></script>
+</body>
+</html>

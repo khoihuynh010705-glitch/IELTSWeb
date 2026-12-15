@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C03 Học viên · RISE IELTS</title>
+<link rel="stylesheet" href="../chung/rise.css">
+<script src="../chung/quy-dinh.js"></script>
+<script src="../chung/logo.js"></script>
+</head>
+<body data-role="gv" data-nav="C03">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <div class="head"><div><h1>Học viên</h1><p class="sub">6 học viên trong 1 khóa</p></div><a class="btn sec" href="../C06-hoc-vien-lop/index.html">Thêm học viên vào lớp</a></div>
+  <section class="card">
+    <div class="row" data-hide="trong">
+      <div class="field" style="margin:0"><label class="sr" for="q">Tìm học viên</label><div class="inline-inp"><input class="inp" id="q" placeholder="Tìm theo tên"></div></div>
+      <div class="field" style="margin:0"><label class="sr" for="kh">Lọc theo khóa</label><select class="inp" id="kh"><option>Tất cả khóa</option><option>IR221226 · Advanced IELTS Listening &amp; Reading</option></select></div>
+      <label class="check"><input type="checkbox" id="no"> Chỉ học viên còn bài chưa nộp</label>
+    </div>
+    <table style="margin-top:12px" data-hide="trong" id="tb">
+      <thead><tr><th data-sort>Học viên</th><th>Khóa</th><th data-sort>Điểm gần nhất</th><th data-sort>Bài chưa nộp</th><th data-sort>Điểm phạt</th><th data-sort>Hoạt động gần nhất</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="muted" id="none" hidden style="padding:24px 0;text-align:center">Không có học viên khớp bộ lọc. <button class="link" type="button" id="clr">Xóa bộ lọc</button></p>
+    <div class="empty" data-show="trong" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><h3>Chưa có học viên nào</h3><p>Học viên hiện ở đây sau khi bạn thêm họ vào một khóa học.</p><a class="btn" href="../C06-hoc-vien-lop/index.html">Thêm học viên vào lớp</a></div>
+  </section>
+</div>
+</main>
+<script type="application/json" id="mock">{"code": "C03", "name": "Học viên", "states": [["ready", "Danh sách"], ["trong", "Chưa có học viên"]]}</script>
+<script>
+window.pageInit=R=>{
+  const S=[['Lê Minh Anh','4/8 · Reading 01',50,1,'1 điểm (đã gỡ 1)',1,'16:20 hôm nay',1620],['Phạm Quốc Bảo','7/8 · Reading 01',88,0,'0',0,'14:05 hôm nay',1405],['Nguyễn Thảo Vy','6/8 · Reading 01',75,1,'0',0,'21:40 hôm qua',-260],
+    ['Đỗ Gia Huy','3/8 · Reading 01',38,2,'2 điểm',2,'3 ngày trước',-4000],['Vũ Ngọc Hân','8/8 · Reading 01',100,0,'0',0,'09:12 hôm nay',912],['Trịnh Đức Long','Chưa làm',-1,2,'1 điểm',1,'Chưa đăng nhập',-9999]];
+  const tb=document.querySelector('#tb tbody');
+  tb.innerHTML=S.map(s=>`<tr class="click" data-href="../C04-chi-tiet-hoc-vien/index.html"><td><a href="../C04-chi-tiet-hoc-vien/index.html">${s[0]}</a></td><td>IR221226</td><td data-v="${s[2]}">${s[2]<0?'<span class="muted">Chưa làm</span>':s[1]+(s[2]<70?' <span class="chip warn">dưới 70%</span>':'')}</td><td data-v="${s[3]}">${s[3]?`<b>${s[3]}</b>`:'<span class="muted">0</span>'}</td><td data-v="${s[5]}">${s[4]==='0'?'<span class="muted">0</span>':s[4]}</td><td data-v="${s[7]}">${s[6]}</td></tr>`).join('');
+  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLowerCase();
+  const q=document.getElementById('q'),no=document.getElementById('no');
+  const run=()=>{let n=0;[...tb.rows].forEach((r,i)=>{const ok=norm(S[i]?S.find(s=>s[0]===r.cells[0].textContent)[0]:'').includes(norm(q.value))&&(!no.checked||+r.cells[3].dataset.v>0);r.hidden=!ok;n+=ok});document.getElementById('none').hidden=!!n};
+  q.oninput=run;no.onchange=run;document.getElementById('clr').onclick=()=>{q.value='';no.checked=false;run()};
+};
+</script>
+<script src="../chung/rise.js"></script>
+</body>
+</html>

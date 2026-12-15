@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C02 Lịch dạy · RISE IELTS</title>
+<link rel="stylesheet" href="../chung/rise.css">
+<script src="../chung/quy-dinh.js"></script>
+<script src="../chung/logo.js"></script>
+<style>
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:16px}
+.month .dh{padding:8px;font-size:13px;color:var(--t3);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cell{min-height:104px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;display:grid;align-content:start;gap:4px;background:var(--card);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.cell:hover{background:var(--paper)}
+.cell.out{color:var(--t3);background:var(--paper)}
+.cell .n{font-size:13px;font-weight:600}
+.cell.today .n{color:#fff;background:var(--iris);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%}
+.ev{display:block;font-size:12px;padding:3px 6px;background:var(--mist);border-left:3px solid var(--iris);color:var(--t1);text-decoration:none;position:relative}
+.ev.dl{background:var(--warn-bg);border-left-color:var(--warn)}
+.ev:hover .tt,.ev:focus .tt{display:block}
+.tt{display:none;position:absolute;z-index:10;left:0;top:calc(100% + 4px);width:240px;background:#17161c;color:#fff;padding:10px;font-size:13px;box-shadow:var(--shadow)}
+</style>
+</head>
+<body data-role="gv" data-nav="C02">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <div class="head"><h1>Lịch dạy</h1><button class="btn" type="button" data-open="dlg-ll">Lên lịch buổi học</button></div>
+  <section class="card">
+    <div class="spread">
+      <div class="row"><button class="btn ghost s" type="button" aria-label="Tháng trước"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><h2>Tháng 12, 2026</h2><button class="btn ghost s" type="button" aria-label="Tháng sau"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+      <p class="small muted">Bấm ô ngày trống để lên lịch buổi học · tím: buổi học · vàng: hạn bài tập</p>
+    </div>
+    <div class="month" id="month"></div>
+  </section>
+</div>
+</main>
+
+<dialog id="dlg-ll" data-state="lenlich lenlich-loi" aria-labelledby="ll-h">
+  <form class="dlg" data-check data-ok="llOk" id="f">
+    <div class="spread"><h2 id="ll-h">Lên lịch buổi học</h2><button type="button" class="btn icon" data-close aria-label="Đóng"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div data-sum></div>
+    <div class="field"><label for="kh">Khóa học<span class="req" aria-hidden="true">*</span></label><select class="inp" id="kh" required><option value="">Chọn khóa</option><option selected>IR221226 · Advanced IELTS Listening &amp; Reading (Sắp khai giảng)</option></select></div>
+    <div class="grid-h">
+      <div class="field"><label for="ngay">Ngày<span class="req" aria-hidden="true">*</span></label><div class="dp" id="dp" data-id="ngay" data-time="0" data-req="1" data-value="2026-12-17"></div></div>
+      <div class="field"><label for="gio">Giờ học<span class="req" aria-hidden="true">*</span></label><div class="row tight" style="flex-wrap:nowrap"><select class="inp" id="gio" required aria-label="Giờ bắt đầu"><option>19:00</option><option>19:30</option><option>20:00</option><option selected>21:00</option></select><span>–</span><select class="inp" aria-label="Giờ kết thúc"><option>22:00</option><option selected>23:00</option></select></div></div>
+    </div>
+    <div class="field"><label for="meet">Link Google Meet</label><input class="inp" id="meet" type="url" placeholder="https://meet.google.com/…" value="https://meet.google.com/abc-defg-hij"></div>
+    <div class="field"><label for="nd">Nội dung buổi học</label><input class="inp" id="nd" placeholder="Ví dụ: Workshop Reading, chữa bài Reading 01"></div>
+    <div class="acts"><button type="button" class="btn ghost" data-close>Hủy</button><button class="btn" type="submit">Lên lịch</button></div>
+  </form>
+</dialog>
+
+<script type="application/json" id="mock">{"code": "C02", "name": "Lịch dạy", "states": [["ready", "Lịch tháng"], ["lenlich", "Hộp lên lịch (bấm ô 17/12)"], ["lenlich-loi", "Hộp lên lịch: báo lỗi"]]}</script>
+<script>
+window.pageInit=R=>{
+  const EV={22:[['s','21:00 Buổi 1 · IR221226','21:00 – 23:00 · IR221226 · 6 học viên · meet.google.com/abc-defg-hij']],25:[['s','21:00 Buổi 2 · IR221226','21:00 – 23:00 · IR221226 · meet.google.com/abc-defg-hij']],29:[['s','21:00 Buổi 3 · IR221226','21:00 – 23:00 · IR221226 · meet.google.com/abc-defg-hij']],
+    13:[['d','Hạn Reading 01','23:59 14/12 · 5/6 đã nộp']],16:[['d','Hạn mới Reading 01 (1 HV)','Lê Minh Anh được nộp muộn tới 23:59 16/12']],17:[['d','Hạn Nghe chép · Campus tour','23:59 17/12 · 2/6 đã nộp']],18:[['d','Hạn Reading 02','23:59 18/12 · 1/6 đã nộp']]};
+  let h=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'].map(d=>`<div class="dh">${d}</div>`).join('');
+  for(let i=0;i<35;i++){const d=i-0;const day=d===0?30:d;const out=d===0||d>31;const n=out?(d===0?30:d-31):d;
+    const ev=(!out&&EV[n]||[]).map(e=>`<a class="ev ${e[0]==='d'?'dl':''}" href="${e[0]==='d'?'../C12-bai-tap-da-giao/index.html#ketqua':'#'}" ${e[0]==='s'?'onclick="event.stopPropagation();return false"':''}>${e[1]}<span class="tt" role="tooltip">${e[2]}</span></a>`).join('');
+    h+=`<div class="cell ${out?'out':''} ${!out&&n===15?'today':''}" ${out?'':`data-day="${n}" role="button" tabindex="0" aria-label="${n}/12/2026${ev?'':', bấm để lên lịch'}"`}><span class="n">${n}</span>${ev}</div>`}
+  const m=document.getElementById('month');m.innerHTML=h;
+  const open=d=>{R.state('lenlich');const b=document.getElementById('dp');b.dataset.value=`2026-12-${String(d).padStart(2,'0')}`;R.dp(b)};
+  m.addEventListener('click',e=>{if(e.target.closest('.ev'))return;const c=e.target.closest('[data-day]');if(c)open(+c.dataset.day)});
+  m.addEventListener('keydown',e=>{const c=e.target.closest('[data-day]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+c.dataset.day)}});
+  window.llOk=f=>{f.closest('dialog').close();R.toast('Đã lên lịch buổi học '+document.getElementById('ngay').value+' lúc 21:00. Học viên nhận được thông báo.')};
+  window.onMockState=id=>{const f=document.getElementById('f');f.querySelectorAll('[aria-invalid]').forEach(x=>R.showErr(x,''));f.querySelector('.form-sum')?.remove();
+    if(id==='lenlich'){const b=document.getElementById('dp');b.dataset.value='2026-12-17';R.dp(b);document.getElementById('kh').selectedIndex=1}
+    if(id==='lenlich-loi'){document.getElementById('kh').value='';const b=document.getElementById('dp');b.dataset.value='';R.dp(b);R.validate(f)}};
+};
+</script>
+<script src="../chung/rise.js"></script>
+</body>
+</html>

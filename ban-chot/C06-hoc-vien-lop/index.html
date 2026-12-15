@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C06 Học viên lớp · RISE IELTS</title>
+<link rel="stylesheet" href="../chung/rise.css">
+<script src="../chung/quy-dinh.js"></script>
+<script src="../chung/logo.js"></script>
+<style>
+.cb{position:relative;flex:1;min-width:280px}
+.cb .box{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--input);background:var(--card);padding:6px 8px;min-height:44px}
+.cb .box:focus-within{outline:2px solid var(--iris);outline-offset:-1px}
+.cb .box input{border:0;outline:0;flex:1;min-width:140px;font:inherit;background:transparent;color:inherit;padding:4px}
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--mist);padding:2px 4px 2px 8px;font-size:14px}
+.tag button{border:0;background:none;cursor:pointer;padding:2px;display:grid;color:inherit}
+.cb ul{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);list-style:none;margin:0;padding:4px;z-index:20;max-height:260px;overflow:auto}
+.cb li{padding:8px 10px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.cb li[aria-selected=true],.cb li:hover{background:var(--mist)}
+.cb li[aria-disabled=true]{color:var(--t3);cursor:default;background:none}
+</style>
+</head>
+<body data-role="gv" data-nav="C05">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <nav class="crumb" aria-label="Đường dẫn"><a href="../C05-khoa-hoc/index.html">Khóa học</a> / <span>IR221226</span> / <span aria-current="page">Học viên lớp</span></nav>
+  <div class="head"><div><h1>Học viên lớp IR221226</h1><p class="sub">Advanced IELTS Listening &amp; Reading · Sắp khai giảng 22/12/2026</p></div></div>
+  <section class="card">
+    <h2>Thêm học viên</h2>
+    <div class="row" style="margin-top:12px;align-items:flex-start">
+      <div class="cb"><label class="sr" for="cbi" id="cbl">Tìm học viên theo tên hoặc email</label>
+        <div class="box" id="box"><input id="cbi" role="combobox" aria-expanded="false" aria-controls="cbl-list" aria-autocomplete="list" placeholder="Gõ tên hoặc email, chọn được nhiều người" autocomplete="off"></div>
+        <ul id="cbl-list" role="listbox" aria-multiselectable="true" aria-labelledby="cbl" hidden></ul>
+        <p class="err-msg" id="cb-err" hidden></p></div>
+      <button class="btn" type="button" id="add">Thêm vào lớp</button>
+    </div>
+  </section>
+  <section class="card" style="margin-top:16px">
+    <div class="spread"><h2>Trong lớp</h2><span class="small muted" id="cnt">6 học viên</span></div>
+    <table style="margin-top:8px"><thead><tr><th>Học viên</th><th>Email</th><th>Band đầu vào</th><th>Vào lớp</th><th><span class="sr">Thao tác</span></th></tr></thead><tbody id="tb"></tbody></table>
+  </section>
+</div>
+</main>
+<dialog id="dlg-rut" data-state="rut" aria-labelledby="rut-h">
+  <div class="dlg">
+    <h2 id="rut-h">Rút Đỗ Gia Huy khỏi lớp IR221226?</h2>
+    <p style="margin-top:12px">Học viên không còn thấy lịch học và bài tập của lớp này. Bài làm cũ (5 lượt, 1 bản dịch) <b>được giữ lại</b> và vẫn hiện trong kết quả bài tập. Thêm lại vào lớp thì học viên thấy lại toàn bộ.</p>
+    <div class="acts"><button class="btn ghost" type="button" data-close>Giữ trong lớp</button><button class="btn danger" type="button" id="rut-ok">Rút khỏi lớp</button></div>
+  </div>
+</dialog>
+<script type="application/json" id="mock">{"code": "C06", "name": "Học viên lớp", "states": [["ready", "Danh sách"], ["chon", "Đang chọn 2 học viên"], ["rut", "Xác nhận rút khỏi lớp"]]}</script>
+<script>
+window.pageInit=R=>{
+  let IN=[['Lê Minh Anh','5.0','08/12/2026'],['Phạm Quốc Bảo','5.5','08/12/2026'],['Nguyễn Thảo Vy','5.0','08/12/2026'],['Đỗ Gia Huy','4.5','09/12/2026'],['Vũ Ngọc Hân','5.5','09/12/2026'],['Trịnh Đức Long','5.0','10/12/2026']];
+  const ALL=[['Hoàng Bảo Ngọc','5.0'],['Hoàng Minh Khôi','5.5'],['Bùi Thanh Tâm','4.5'],['Mai Anh Thư','5.0'],['Lê Minh Anh','5.0']];
+  let sel=[],act=0;const tb=document.getElementById('tb'),inp=document.getElementById('cbi'),ul=document.getElementById('cbl-list'),box=document.getElementById('box'),err=document.getElementById('cb-err');
+  const draw=()=>{tb.innerHTML=IN.map((s,i)=>`<tr><td><a class="link" href="../C04-chi-tiet-hoc-vien/index.html">${s[0]}</a></td><td class="muted">email@example.com</td><td>${s[1]}</td><td class="num">${s[2]}</td><td style="text-align:right"><button class="btn ghost s" type="button" data-rut="${i}">Rút khỏi lớp</button></td></tr>`).join('');document.getElementById('cnt').textContent=IN.length+' học viên';
+    box.querySelectorAll('.tag').forEach(t=>t.remove());sel.forEach(n=>inp.insertAdjacentHTML('beforebegin',`<span class="tag">${n}<button type="button" aria-label="Bỏ chọn ${n}" data-un="${n}">${R.ic('x','s')}</button></span>`))};
+  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLowerCase();
+  const list=()=>{const q=norm(inp.value);const L=ALL.filter(a=>!sel.includes(a[0])&&(!q||norm(a[0]).includes(q)));
+    ul.innerHTML=L.length?L.map((a,i)=>{const inC=IN.some(x=>x[0]===a[0]);return `<li role="option" id="o${i}" data-n="${a[0]}" aria-selected="${i===act}" ${inC?'aria-disabled="true"':''}><span>${a[0]} <span class="muted small">email@example.com</span></span><span class="small muted">${inC?'Đã trong lớp':'band '+a[1]}</span></li>`}).join(''):`<li aria-disabled="true">Không tìm thấy "${R.esc(inp.value)}"</li>`;
+    ul.hidden=false;inp.setAttribute('aria-expanded','true')};
+  const pick=n=>{if(!n||IN.some(x=>x[0]===n))return;sel.push(n);inp.value='';err.hidden=true;draw();list();inp.focus()};
+  inp.onfocus=list;inp.oninput=()=>{act=0;list()};
+  inp.onkeydown=e=>{const o=[...ul.querySelectorAll('li[data-n]')];if(e.key==='ArrowDown'){act=Math.min(act+1,o.length-1);list();e.preventDefault()}if(e.key==='ArrowUp'){act=Math.max(act-1,0);list();e.preventDefault()}if(e.key==='Enter'){e.preventDefault();pick(o[act]?.dataset.n)}if(e.key==='Escape'){ul.hidden=true}if(e.key==='Backspace'&&!inp.value&&sel.length){sel.pop();draw()}};
+  ul.onmousedown=e=>{e.preventDefault();const li=e.target.closest('li[data-n]');if(li)pick(li.dataset.n)};
+  document.addEventListener('click',e=>{if(!e.target.closest('.cb')){ul.hidden=true;inp.setAttribute('aria-expanded','false')}});
+  box.onclick=e=>{const b=e.target.closest('[data-un]');if(b){sel=sel.filter(x=>x!==b.dataset.un);draw()}};
+  document.getElementById('add').onclick=()=>{if(!sel.length){err.innerHTML=R.ic('err','s')+'<span>Chọn ít nhất một học viên để thêm</span>';err.hidden=false;inp.focus();return}
+    const n=sel.length,added=sel.map(x=>[x,ALL.find(a=>a[0]===x)[1],'15/12/2026']);IN=IN.concat(added);sel=[];draw();R.toast(`Đã thêm ${n} học viên vào lớp IR221226`,{undo:()=>{IN=IN.slice(0,-n);draw()}})};
+  let rid=3;tb.onclick=e=>{const b=e.target.closest('[data-rut]');if(!b)return;rid=+b.dataset.rut;document.getElementById('rut-h').textContent=`Rút ${IN[rid][0]} khỏi lớp IR221226?`;R.state('rut')};
+  document.getElementById('rut-ok').onclick=()=>{const s=IN[rid],i=rid;document.getElementById('dlg-rut').close();IN.splice(i,1);draw();R.toast(`Đã rút ${s[0]} khỏi lớp`,{undo:()=>{IN.splice(i,0,s);draw()}})};
+  window.onMockState=id=>{if(id==='chon'){sel=['Hoàng Bảo Ngọc','Mai Anh Thư'];draw()}else if(id==='ready'){sel=[];draw()}};
+  draw();
+};
+</script>
+<script src="../chung/rise.js"></script>
+</body>
+</html>

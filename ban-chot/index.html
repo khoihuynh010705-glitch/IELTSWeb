@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản chốt RISE IELTS</title>
+<meta name="claude:search" content="Bản chốt giao diện cổng học viên và cổng giáo viên RISE IELTS: bài tập mỗi ngày, đơn xin nộp muộn, đạt 70% mới hoàn thành; kèm cấu hình quy định cho IT.">
+<link rel="stylesheet" href="chung/rise.css">
+<script src="chung/quy-dinh.js"></script>
+<script src="chung/logo.js"></script>
+<style>
+body{display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 24px 80px}
+.logo-l{color:var(--t1);display:inline-block;height:28px}.logo-l svg{height:28px;width:auto}
+.portals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.portal-c{display:grid;gap:12px;align-content:start;padding:24px;background:var(--card);border:1px solid var(--line);color:var(--t1);text-decoration:none}
+.portal-c:hover{border-color:var(--iris)}
+.portal-c h2{font-size:22px}
+.portal-c ul{margin:0;padding-left:18px;color:var(--t2);display:grid;gap:4px}
+.portal-c .go{color:var(--iris);font-weight:600}
+.rules-l{margin-top:24px}
+.rules-l ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--t2)}
+.it{margin-top:24px}
+.it ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--t2)}
+@media(max-width:760px){.portals{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap" id="main">
+  <span class="logo-l" id="lg" aria-hidden="true"></span>
+  <h1 style="margin-top:16px">Website học IELTS: bản chốt</h1>
+  <p class="sub">Chọn cổng để xem. Bản này dùng dữ liệu mẫu, ngày giả định là Thứ 3, 15/12/2026.</p>
+
+  <div class="portals">
+    <a class="portal-c" href="B02-tong-quan/index.html">
+      <h2>Cổng học viên</h2>
+      <ul><li>Làm bài tập mỗi ngày: luyện đề, dịch bài, nghe chép</li><li>Gửi đơn xin nộp muộn khi không kịp hạn</li><li>Luyện thi tự do, lịch học, sổ từ vựng</li></ul>
+      <span class="go">Vào cổng học viên</span>
+    </a>
+    <a class="portal-c" href="C01-tong-quan/index.html">
+      <h2>Cổng giảng viên</h2>
+      <ul><li>Giao bài mỗi ngày, theo dõi ai chưa đạt</li><li>Xem đơn nộp muộn và điểm phạt</li><li>Soạn đề, soạn bài nghe chép, chấm bài dịch</li></ul>
+      <span class="go">Vào cổng giảng viên</span>
+    </a>
+  </div>
+
+  <section class="card rules-l" aria-labelledby="r-h">
+    <h2 id="r-h">Quy định bài tập</h2>
+    <ol>
+      <li>Bài tập giao mỗi ngày và bắt buộc. Hạn mặc định <span data-q="giaoBai.gioHanMacDinh">23:59</span> của ngày mở bài, giờ Việt Nam.</li>
+      <li>Bài hoàn thành khi có một lượt đạt từ <span data-q="nguongDat">70</span>%. Làm bao nhiêu lượt cũng được.</li>
+      <li>Không kịp hạn thì gửi đơn xin nộp muộn trước hạn: <span data-q="donNopMuon.luotMoiThang">3</span> đơn mỗi tháng, duyệt ngay, hạn mới xa nhất <span data-q="donNopMuon.toiDaNgay">7</span> ngày.</li>
+      <li>Không có đơn xin bỏ bài. Quá hạn mà chưa đạt và không có đơn: <span data-q="diemPhat.moiBaiQuaHan">1</span> điểm phạt, bài vẫn phải làm.</li>
+    </ol>
+  </section>
+
+  <section class="card it" aria-labelledby="it-h">
+    <h2 id="it-h">Dành cho IT</h2>
+    <ul>
+      <li>Mọi con số ở trên nằm trong một file: <code>chung/quy-dinh.js</code>. Đổi ở đó thì chữ trên mọi trang đổi theo.</li>
+      <li>Đặc tả, trạng thái từng trang và tiêu chí nghiệm thu: <code>DAC_TA_CHO_IT.md</code> trong thư mục này.</li>
+      <li>Xem các trạng thái của trang (đang tải, trống, lỗi...): <a href="B05-bai-tap/index.html?it">mở một trang với <code>?it</code></a>, tắt bằng <code>?it=0</code>.</li>
+      <li>Thành phần dùng chung (ngày giờ, bộ chọn ngày, báo lỗi form, thông báo): <a href="A-sua-chung/index.html">xem trang thành phần</a>. Trang đăng nhập: <a href="B01-dang-nhap/index.html">B01</a>.</li>
+    </ul>
+  </section>
+</main>
+<script>
+document.getElementById('lg').innerHTML=window.RISE_LOGO||'RISE';
+document.querySelectorAll('[data-q]').forEach(x=>{const v=x.dataset.q.split('.').reduce((o,k)=>o==null?o:o[k],window.QUY_DINH);if(v!=null)x.textContent=v});
+</script>
+</body>
+</html>

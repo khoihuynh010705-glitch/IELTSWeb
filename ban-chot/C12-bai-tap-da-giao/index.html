@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C12 Bài tập đã giao · RISE IELTS</title>
+<link rel="stylesheet" href="../chung/rise.css">
+<script src="../chung/quy-dinh.js"></script>
+<script src="../chung/logo.js"></script>
+<style>
+.pbar{height:6px;background:var(--line);margin-top:4px;width:120px}
+.pbar i{display:block;height:100%;background:var(--iris)}
+.miss{display:grid;grid-template-columns:80px minmax(0,1fr) 60px;gap:8px 12px;align-items:center;font-size:14px}
+.miss .b{height:10px;background:var(--line)}.miss .b i{display:block;height:100%;background:var(--err)}
+tr.sub td{background:var(--paper);font-size:13px}
+.xb{background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:inherit;color:var(--t1);padding:0}
+.xb[aria-expanded=true] .ico{transform:rotate(180deg)}
+.kpi{display:flex;flex-wrap:wrap;gap:12px 40px}
+.kpi div{display:grid}.kpi span{font-size:13px;color:var(--t3)}.kpi b{font-size:28px;line-height:1.2}
+</style>
+</head>
+<body data-role="gv" data-nav="C12">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap">
+  <!-- Danh sách -->
+  <div data-hide="ketqua">
+    <div class="head"><h1>Bài tập đã giao</h1><a class="btn" href="../C11-giao-bai/index.html">Giao bài tập</a></div>
+    <section class="card">
+      <div class="row">
+        <label class="sr" for="q">Tìm bài</label><input class="inp" id="q" placeholder="Tìm theo tên bài" style="max-width:260px">
+        <label class="sr" for="kh">Khóa</label><select class="inp" id="kh" style="width:auto"><option>Tất cả khóa</option><option>IR221226</option></select>
+        <div class="seg" role="group" aria-label="Lọc trạng thái" id="seg"><button type="button" aria-pressed="true" data-f="">Tất cả</button><button type="button" aria-pressed="false" data-f="mo">Đang mở</button><button type="button" aria-pressed="false" data-f="sap">Sắp mở</button><button type="button" aria-pressed="false" data-f="het">Đã hết hạn</button></div>
+      </div>
+      <table style="margin-top:12px"><thead><tr><th>Bài</th><th>Loại</th><th>Trạng thái</th><th>Hạn</th><th>Tiến độ</th></tr></thead><tbody id="tb"></tbody></table>
+      <p class="muted" id="none" hidden style="padding:20px 0;text-align:center">Không có bài khớp bộ lọc.</p>
+    </section>
+  </div>
+
+  <!-- Kết quả -->
+  <div data-show="ketqua" hidden>
+    <nav class="crumb" aria-label="Đường dẫn"><a href="#">Bài tập đã giao</a> / <span aria-current="page">Reading 01 · Rooftop farming</span></nav>
+    <div class="head"><div><div class="row tight"><h1>Reading 01 · Rooftop farming</h1><span class="chip pass">Đang mở</span></div><p class="sub">IR221226 · Luyện đề Reading · hạn chung 23:59 14/12/2026 · 1 học viên được nộp muộn tới 23:59 16/12</p></div><a class="btn sec" href="../C09-xem-truoc-de/index.html">Xem đề</a></div>
+    <div class="grid2">
+      <section class="card"><h2>Kết quả lớp</h2>
+        <div class="kpi" style="margin-top:12px"><div><span>Đã nộp</span><b>5/6</b></div><div><span>Hoàn thành (≥ <span data-q="nguongDat">70</span>%)</span><b>2/6</b></div><div><span>Điểm trung bình</span><b>5,2/8</b></div></div></section>
+      <section class="card"><h2>Câu sai nhiều nhất</h2><p class="small muted">Theo lượt tốt nhất của mỗi học viên. Nên chữa trên lớp.</p>
+        <div class="miss" style="margin-top:12px">
+          <span>Câu 2</span><span class="b"><i style="width:80%"></i></span><span>4/5 sai</span>
+          <span>Câu 6</span><span class="b"><i style="width:60%"></i></span><span>3/5 sai</span>
+          <span>Câu 4</span><span class="b"><i style="width:40%"></i></span><span>2/5 sai</span></div>
+        <p class="small" style="margin-top:8px">Câu 2: 3 học viên chọn FALSE thay vì NOT GIVEN.</p></section>
+    </div>
+    <section class="card" style="margin-top:16px"><h2>Từng học viên</h2>
+      <table style="margin-top:8px"><thead><tr><th>Học viên</th><th>Hạn</th><th>Lượt</th><th>Tốt nhất</th><th>Trạng thái</th></tr></thead><tbody id="rs"></tbody></table></section>
+  </div>
+</div>
+</main>
+<script type="application/json" id="mock">{"code": "C12", "name": "Bài tập đã giao", "states": [["ready", "Danh sách"], ["ketqua", "Kết quả Reading 01"]]}</script>
+<script>
+window.pageInit=R=>{
+  const A=[['Reading 01 · Rooftop farming','Luyện đề Reading','mo','23:59 16/12 (1 HV)<div class="small muted">Hạn chung 23:59 14/12</div>',5,2,'1 được nộp muộn'],['Nghe chép · Campus tour','Nghe chép','mo','23:59 17/12',2,2,''],['Reading 02 · Coral reefs','Luyện đề Reading','mo','23:59 18/12',1,1,''],['Listening 01 · Campus tour','Luyện đề Listening','sap','Mở 08:00 19/12 · hạn 23:59 22/12',0,0,''],['Dịch bài · Rooftop farming, đoạn B','Dịch bài','het','23:59 11/12',6,5,'']];
+  const chip={mo:'<span class="chip pass">Đang mở</span>',sap:'<span class="chip info">Sắp mở</span>',het:'<span class="chip">Đã hết hạn</span>'};
+  const $=id=>document.getElementById(id);let filt='';
+  const draw=()=>{const q=$('q').value.toLowerCase();const L=A.filter(a=>(!filt||a[2]===filt)&&a[0].toLowerCase().includes(q));
+    $('tb').innerHTML=L.map(a=>`<tr class="click" data-href="#ketqua"><td><a href="#ketqua"><b>${a[0]}</b></a>${a[6]?`<div class="small" style="color:var(--warn)">${a[6]}</div>`:''}</td><td>${a[1]}</td><td>${chip[a[2]]}</td><td class="num">${a[3]}</td><td>${a[2]==='sap'?'<span class="muted">Chưa mở</span>':`${a[4]}/6 đã nộp · ${a[5]}/6 hoàn thành<div class="pbar" aria-hidden="true"><i style="width:${a[4]/6*100}%"></i></div>`}</td></tr>`).join('');$('none').hidden=!!L.length};
+  $('q').oninput=draw;$('seg').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;$('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+  const S=[['Lê Minh Anh','23:59 16/12 <span class="chip warn">nộp muộn</span>',6,'4/8','<span class="chip warn">Chưa đạt</span>',[['6','16:05 15/12','4/8','Câu 2, 4, 6, 8'],['5','22:41 14/12','4/8','Câu 2, 3, 6, 8']]],['Phạm Quốc Bảo','23:59 14/12',2,'7/8','<span class="chip pass">Hoàn thành</span>',[['2','20:10 12/12','7/8','Câu 2'],['1','19:40 12/12','5/8','Câu 2, 4, 6']]],['Vũ Ngọc Hân','23:59 14/12',1,'8/8','<span class="chip pass">Hoàn thành</span>',[['1','21:02 12/12','8/8','Không sai câu nào']]],['Nguyễn Thảo Vy','23:59 14/12',3,'5/8','<span class="chip err">Quá hạn, chưa đạt · +1 điểm phạt</span>',[['3','05:41 13/12','5/8','Câu 2, 6, 7']]],['Đỗ Gia Huy','23:59 14/12',1,'3/8','<span class="chip err">Quá hạn, chưa đạt · +1 điểm phạt</span>',[['1','23:12 12/12','3/8','Câu 1, 2, 4, 5, 6']]],['Trịnh Đức Long','23:59 14/12',0,'—','<span class="chip err">Quá hạn, chưa làm · +1 điểm phạt</span>',[]]];
+  let open=new Set([0]);
+  const drawR=()=>{$('rs').innerHTML=S.map((s,i)=>`<tr><td><button class="xb" type="button" aria-expanded="${open.has(i)}" data-x="${i}" aria-label="${open.has(i)?'Thu gọn':'Mở'} các lượt của ${s[0]}">${R.ic('chd','s')}</button> <a class="link" href="../C04-chi-tiet-hoc-vien/index.html">${s[0]}</a></td><td class="num">${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]}</td></tr>`+(open.has(i)?(s[5].length?s[5].map(t=>`<tr class="sub"><td style="padding-left:40px">Lượt ${t[0]}</td><td class="num">Nộp ${t[1]}</td><td></td><td>${t[2]}</td><td>Sai: ${t[3]} · <a class="link" href="../B10-ket-qua-thi/index.html#khong">Xem bài làm</a></td></tr>`).join(''):'<tr class="sub"><td colspan="5" style="padding-left:40px">Chưa có lượt nộp nào.</td></tr>'):'')).join('')};
+  $('rs').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const i=+b.dataset.x;open.has(i)?open.delete(i):open.add(i);drawR();$('rs').querySelector(`[data-x="${i}"]`).focus()};
+  draw();drawR();
+};
+</script>
+<script src="../chung/rise.js"></script>
+</body>
+</html>

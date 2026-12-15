@@ -224,3 +224,10 @@ Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng 
 - Quá hạn mà không có đơn: +1 điểm phạt, bài vẫn nằm ở "Cần làm" cho tới khi đạt 70%.
 - Mockup đã đổi theo: toàn bộ chữ "gia hạn" thành "đơn xin nộp muộn" (B05, B06, B14, C01, C02, C04, C12, C14, C15, menu giáo viên); B05 có khung quy định đầu trang; C11 bỏ ô chọn ngưỡng; B17/C17/C07 đổi 80% thành 70%. Tên thư mục (B12-gia-han, C14-gia-han) giữ nguyên để không gãy link.
 - Chủ dự án xác nhận 70% cho Nghe chép. Link riêng tư đã đăng lại sau thay đổi này.
+
+## 14. Bản chốt cho học viên và giáo viên (15/12/2026, phiên 7)
+- Chủ dự án yêu cầu: từ bản cũ và các chỗ đã sửa, làm một bản dùng được cho học viên và giáo viên; giữ quy định cốt lõi (mục 13); còn lại tự chọn phương án tốt nhất cho người dùng và dễ cho IT chỉnh.
+- Kết quả: thư mục `ban-chot/` (mở `ban-chot/index.html`, có 2 cổng). Đặc tả cho IT: `ban-chot/DAC_TA_CHO_IT.md` (quy định, trạng thái bài, đơn, điểm phạt, trang và trạng thái, tiêu chí nghiệm thu, mặc định chờ duyệt). `mockups/` giữ làm bản góp ý vòng 1; khi khác nhau thì theo `ban-chot/`.
+- Điểm chính: mọi con số quy định ở `ban-chot/chung/quy-dinh.js` (chữ trên trang lấy qua `data-q`, `data-can`); thanh trạng thái chỉ hiện khi thêm `?it`; bỏ trang B04, B12, B13; bỏ nút Thu hồi và dòng Bị từ chối ở C14; bỏ ô chọn ngưỡng và ô giới hạn số lượt ở C11; hạn mặc định 23:59 ngày mở bài; bài quá hạn chưa đạt nằm ở Cần làm; thống nhất chữ "Hoàn thành" cho bài đạt từ 70%.
+- Mặc định chờ chủ dự án duyệt: mục 6 của `ban-chot/DAC_TA_CHO_IT.md` (đơn chỉ gửi trước hạn, giờ hạn và giờ mở mặc định, điểm phạt giữ nguyên, báo giáo viên từ 3 điểm, thứ 7 và chủ nhật).
+- Link riêng tư của bản chốt: artifact "Bản chốt · website học IELTS" (logo tạm, bỏ chữ RISE như bản mockup). Bản trong repo giữ logo thật.

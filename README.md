@@ -15,6 +15,7 @@ Repo này chứa kết quả quét website https://riseielts.com (học viên v�
 | `tasks/00-sua-chung.md` | Sửa chung cho cả website (nhóm A) |
 | `tasks/hoc-vien/` | 17 file, mỗi file một trang học viên (B17 là trang mới) |
 | `tasks/giao-vien/` | 17 file, mỗi file một trang giáo viên (C17 là trang mới) |
+| `ban-chot/` | **Bản chốt** cho học viên và giáo viên, mở `ban-chot/index.html`. Đặc tả cho IT: `ban-chot/DAC_TA_CHO_IT.md` |
 | `mockups/` | Vòng 1: mockup HTML bấm qua lại được, mở `mockups/index.html` |
 | `BAO_CAO_DE_XUAT_UIUX.md` | Báo cáo tổng hợp dạng bảng, có độ phức tạp, để gửi IT |
 | `KE_HOACH_CHINH_SUA_UIUX.md` | Bản gốc đầy đủ (các file trong `tasks/` được tách từ đây) |

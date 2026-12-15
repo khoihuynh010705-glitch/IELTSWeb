@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C17 Soạn bài nghe chép · RISE IELTS</title>
+<link rel="stylesheet" href="../chung/rise.css">
+<script src="../chung/quy-dinh.js"></script>
+<script src="../chung/logo.js"></script>
+<style>
+.drop{border:2px dashed var(--input);padding:24px;display:flex;gap:16px;align-items:center;background:var(--paper)}
+.drop.has{border-style:solid;border-color:var(--line);background:var(--card)}
+.drop .ico.l{color:var(--t3)}
+.wave{height:36px;flex:1;background:repeating-linear-gradient(90deg,var(--iris) 0 2px,transparent 2px 5px);mask:linear-gradient(0deg,transparent 0,#000 30%,#000 70%,transparent 100%);opacity:.5}
+.sents td{vertical-align:top}
+.sents .t{width:92px}
+.sents .t .inp{min-height:36px;padding:6px 8px;font-variant-numeric:tabular-nums;font-size:14px}
+.sents .txt{font-size:15px}
+</style>
+</head>
+<body data-role="gv" data-nav="C07">
+<main class="main" id="main" tabindex="-1">
+<form class="wrap" data-check data-ok="saveOk" id="f">
+  <div>
+    <nav class="crumb" aria-label="Vị trí"><a href="../C07-kho-de/index.html">Kho đề</a><span aria-hidden="true">/</span><span>Bài nghe chép mới</span></nav>
+    <div class="head"><div><h1>Soạn bài nghe chép</h1><p class="sub">Học viên nghe từng câu, gõ lại; câu phải đúng cả câu mới qua.</p></div></div>
+  </div>
+  <div data-sum></div>
+
+  <section class="card stack" aria-labelledby="s1">
+    <h2 id="s1">Thông tin</h2>
+    <div class="grid-h">
+      <div class="field"><label for="ten">Tên bài<span class="req" aria-hidden="true">*</span></label><input class="inp" id="ten" required value="Campus tour · đoạn 1" data-msg="Nhập tên bài, học viên sẽ thấy tên này"></div>
+      <div class="field"><label for="cap">Độ khó</label><select class="inp" id="cap"><option>Band 5.0</option><option>Band 5.5</option><option selected>Band 6.0</option><option>Band 6.5</option><option>Band 7.0</option></select></div>
+    </div>
+  </section>
+
+  <section class="card stack" aria-labelledby="s2">
+    <h2 id="s2">Audio và lời thoại</h2>
+    <div class="field">
+      <span class="lab" id="au-l">File audio<span class="req" aria-hidden="true">*</span></span>
+      <div class="drop" data-hide="moi">
+        <svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <div><strong>campus-tour.mp3</strong><div class="small muted">1 phút 12 giây · 1,1 MB · tải lên 16:20 15/12/2026</div></div>
+        <div class="wave" aria-hidden="true"></div>
+        <label class="btn ghost s" for="au">Đổi file</label>
+      </div>
+      <div class="drop" data-show="moi" hidden>
+        <svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        <div><strong>Kéo file audio vào đây</strong><div class="small muted">MP3 hoặc WAV, tối đa 20 MB</div></div>
+        <span class="grow"></span><label class="btn sec s" for="au">Chọn file</label>
+      </div>
+      <input type="file" id="au" accept="audio/mpeg,audio/wav" class="sr" aria-labelledby="au-l">
+    </div>
+    <div class="field">
+      <label for="loi">Lời thoại<span class="req" aria-hidden="true">*</span></label>
+      <textarea class="inp" id="loi" required rows="6" data-msg="Dán lời thoại để hệ thống tách câu và chấm bài" aria-describedby="loi-h">Welcome to the university, and thank you for joining today's campus tour. We'll start here at the main library, which is open until midnight on weekdays. On your left is the science building, where most first-year lectures take place. If you need help with your timetable, the student office is on the ground floor. The sports centre offers free fitness classes during the first two weeks of term. Please remember to collect your student card before Friday afternoon. Bikes can be parked behind the café, but not in front of the entrance. Finally, we'll finish the tour at the lecture theatre at half past eleven.</textarea>
+      <p class="hint" id="loi-h">Dán đúng lời trong audio. Hệ thống tách theo dấu chấm và tự dò mốc giờ từng câu; bạn chỉnh lại ở bảng dưới.</p>
+    </div>
+    <p><button class="btn sec s" type="button" id="split">Tách câu lại</button></p>
+  </section>
+
+  <section class="card stack" aria-labelledby="s3">
+    <div class="spread"><h2 id="s3">Các câu <span class="badge soft">8</span></h2><span class="small muted">Mốc giờ dạng phút:giây. Bấm nghe để kiểm tra từng câu.</span></div>
+    <table class="sents">
+      <thead><tr><th>#</th><th>Bắt đầu</th><th>Kết thúc</th><th>Lời</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="card stack" aria-labelledby="s4">
+    <h2 id="s4">Cách chấm</h2>
+    <div class="grid-h">
+      <div class="field"><label for="nguong">Ngưỡng đạt (% số câu hoàn thành)<span class="req" aria-hidden="true">*</span></label><input class="inp" id="nguong" type="number" min="1" max="100" value="80" required style="max-width:140px"></div>
+    </div>
+    <div class="note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="stack s"><strong>Quy tắc cố định cho mọi bài nghe chép</strong><span>Câu phải đúng 100% các từ mới qua. Cứ <span data-q="ngheChep.goiYMoiLanNghe">10</span> lần nghe chưa đúng thì tự mở 1 từ gợi ý. Nghe tới lần thứ <span data-q="ngheChep.toiDaLanNghe">50</span> mà chưa đúng, hoặc học viên bỏ qua, thì câu tính Chưa hoàn thành (0 điểm), làm lại được ở cuối bài. Học viên tự chọn số lần tự phát khi sang câu (1–<span data-q="ngheChep.tuPhatToiDa">5</span>). Audio phát ở tốc độ gốc của file. Bài hoàn thành khi chép đúng từ <span data-q="nguongDat">70</span>% số câu, như mọi bài tập khác.</span></div></div>
+    <div class="stack s">
+      <label class="check"><input type="checkbox" checked> Cho học viên bấm gợi ý tay (vẫn ghi vào kết quả)</label>
+      <label class="check"><input type="checkbox"> Chấm cả dấu câu và chữ hoa</label>
+      <label class="check"><input type="checkbox" checked> Chấp nhận cả cách viết Anh và Mỹ (centre/center, theatre/theater)</label>
+    </div>
+  </section>
+
+  <div class="bottom">
+    <span class="small muted" data-hide="moi">Nháp · đã lưu 16:31</span><span class="small muted" data-show="moi" hidden>Chưa lưu</span>
+    <span class="sp"></span>
+    <button class="btn ghost" type="button" onclick="RISE.toast('Đã lưu nháp')">Lưu nháp</button>
+    <a class="btn sec" href="../B17-nghe-chep/index.html">Làm thử như học viên</a>
+    <button class="btn" type="submit">Lưu vào kho đề</button>
+  </div>
+</form>
+</main>
+
+<script type="application/json" id="mock">{"code": "C17", "name": "Soạn bài nghe chép", "states": [["ready", "Đang soạn"], ["moi", "Bài mới, chưa có audio"]]}</script>
+<script>
+window.pageInit=R=>{
+  const T=[[0,8.6],[8.6,16.9],[16.9,25.4],[25.4,34],[34,42.8],[42.8,50.1],[50.1,58.3],[58.3,72]];
+  const f=s=>`${Math.floor(s/60)}:${(s%60).toFixed(1).padStart(4,'0')}`;
+  const draw=()=>{const txt=document.getElementById('loi').value.match(/[^.!?]+[.!?]+/g)||[];
+    document.getElementById('rows').innerHTML=txt.map((x,i)=>{const t=T[i]||[0,0];return `<tr><td class="muted">${i+1}</td><td class="t"><label class="sr" for="b${i}">Câu ${i+1} bắt đầu</label><input class="inp" id="b${i}" value="${f(t[0])}"></td><td class="t"><label class="sr" for="e${i}">Câu ${i+1} kết thúc</label><input class="inp" id="e${i}" value="${f(t[1])}"></td><td class="txt">${R.esc(x.trim())}</td><td><button type="button" class="btn icon" aria-label="Nghe câu ${i+1}" data-say="${i}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M7 4v16l13-8z"/></svg></button></td></tr>`}).join('');
+    document.querySelector('#s3 .badge').textContent=txt.length};
+  document.getElementById('split').onclick=()=>{draw();R.toast('Đã tách lại thành '+document.querySelectorAll('#rows tr').length+' câu')};
+  document.getElementById('rows').onclick=e=>{const b=e.target.closest('[data-say]');if(!b)return;const t=b.closest('tr').querySelector('.txt').textContent;
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';speechSynthesis.speak(u)}catch(x){R.toast('Mockup: trình duyệt không có giọng đọc.',{icon:'info'})}};
+  window.saveOk=()=>R.toast('Đã lưu "Campus tour · đoạn 1" vào kho đề',{href:'../C11-giao-bai/index.html#nghechep',linkText:'Giao bài này'});
+  window.onMockState=id=>{const l=document.getElementById('loi'),t=document.getElementById('ten');
+    if(id==='moi'){l.dataset.keep=l.dataset.keep||l.value;l.value='';t.value='';document.getElementById('rows').innerHTML='<tr><td colspan="5" class="muted">Dán lời thoại để tách câu.</td></tr>'}
+    else{if(l.dataset.keep)l.value=l.dataset.keep;t.value='Campus tour · đoạn 1';draw()}};
+};
+</script>
+<script src="../chung/rise.js"></script>
+</body>
+</html>

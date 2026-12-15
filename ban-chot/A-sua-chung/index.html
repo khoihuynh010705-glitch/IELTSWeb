@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thành phần dùng chung · RISE IELTS</title>
+<link rel="stylesheet" href="../chung/rise.css">
+<script src="../chung/quy-dinh.js"></script>
+<script src="../chung/logo.js"></script>
+<style>
+.sec-h{display:flex;gap:10px;align-items:baseline}
+.sec-h code{font-size:13px;color:var(--t3);font-family:inherit}
+.cmp td:first-child{color:var(--err);text-decoration:line-through;text-decoration-color:rgba(179,38,30,.4)}
+.cmp td:nth-child(2){color:var(--pass);font-weight:600}
+.e404{text-align:center;padding:64px 16px}
+.e404 b{font-size:72px;color:var(--iris);display:block;line-height:1}
+section.card{margin-top:16px}
+</style>
+</head>
+<body data-role="hv" data-nav="">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap" style="max-width:960px">
+  <div data-show="404" hidden class="card e404"><b>404</b><h1 style="margin-top:12px">Không tìm thấy trang này</h1><p class="muted" style="margin-top:8px">Đường dẫn có thể đã đổi hoặc gõ sai. <code>/student</code> và <code>/teacher</code> giờ tự chuyển về trang tổng quan.</p><div class="row" style="justify-content:center;margin-top:20px"><a class="btn" href="../B02-tong-quan/index.html">Về trang tổng quan</a><button class="btn ghost" type="button" data-cmdk>Tìm trang khác</button></div></div>
+
+  <div data-hide="404">
+  <div class="head"><div><h1>Thành phần dùng chung</h1><p class="sub">Trang dành cho IT: các thành phần mọi trang dùng lại. Mỗi khối ghi cách hiển thị đúng và trạng thái cần có.</p></div></div>
+
+  <section class="card" aria-labelledby="a1"><div class="sec-h"><h2 id="a1">Ngày giờ</h2><code>A-1 · A-2</code></div>
+    <p class="small muted">Một hàm định dạng chung, luôn theo giờ Việt Nam. Ngày giờ dạng HH:mm dd/MM/yyyy.</p>
+    <table class="cmp" style="margin-top:8px"><thead><tr><th>Trước</th><th>Sau</th><th>Chỗ</th></tr></thead><tbody>
+      <tr><td>Đã lưu lúc 08:45:18 (giờ UTC)</td><td>Đã lưu 15:45:18</td><td>Phòng thi</td></tr>
+      <tr><td>2026-12-13T06:00:00+07:00</td><td>23:59 14/12/2026</td><td>Thông báo</td></tr>
+      <tr><td>(2026-12-15 – 2026-12-21)</td><td>15/12 – 21/12/2026</td><td>Lời nhắc giao bài</td></tr>
+      <tr><td>12/17/2026, 10:23 AM</td><td>10:23 17/12/2026</td><td>Ô chọn ngày</td></tr>
+    </tbody></table></section>
+
+  <section class="card" aria-labelledby="a3"><div class="sec-h"><h2 id="a3">Bộ chọn ngày giờ</h2><code>A-3</code></div>
+    <p class="small muted">dd/mm/yyyy, giờ 24h, tuần bắt đầu thứ Hai. Gõ tay hoặc bấm biểu tượng lịch. Có nút chọn nhanh khi phù hợp.</p>
+    <div class="grid-h" style="margin-top:12px"><div class="field"><label for="d1">Hạn nộp mới</label><div class="dp" data-id="d1" data-value="2026-12-17T10:23" data-base="2026-12-16T23:59" data-quick="1,2,3"></div></div>
+      <div class="field"><label for="d2">Ngày khai giảng</label><div class="dp" data-id="d2" data-time="0" data-value="2026-12-22"></div></div></div></section>
+
+  <section class="card" aria-labelledby="a4"><div class="sec-h"><h2 id="a4">Báo lỗi form</h2><code>A-4 · A-5 · A-6</code></div>
+    <ol class="small t2" style="margin:8px 0 0;padding-left:18px"><li>Kiểm tra khi rời ô và khi bấm gửi.</li><li>Lỗi nằm ngay dưới ô, ô viền đỏ, có biểu tượng.</li><li>Gửi mà có lỗi: con trỏ về ô lỗi đầu tiên; từ 3 lỗi thì thêm khung tóm tắt.</li><li>Ô bắt buộc có dấu *. Điều kiện như "tối thiểu 10 ký tự" là dòng hướng dẫn, không giấu trong chữ gợi ý.</li><li>Nút gửi luôn bấm được.</li></ol>
+    <form data-check data-ok-msg="Đã gửi góp ý. Cảm ơn bạn." id="f" style="margin-top:16px;max-width:560px">
+      <div data-sum></div>
+      <div class="field"><label for="cd">Chủ đề<span class="req" aria-hidden="true">*</span></label><select class="inp" id="cd" required><option value="">Chọn chủ đề</option><option>Bài tập</option><option>Giáo viên</option><option>Website</option></select></div>
+      <div class="field"><label for="nd">Nội dung<span class="req" aria-hidden="true">*</span></label><textarea class="inp" id="nd" rows="3" required data-min="10" placeholder="Bạn muốn góp ý điều gì?"></textarea><p class="hint">Tối thiểu 10 ký tự.</p></div>
+      <div class="field"><label for="em">Email nhận phản hồi</label><input class="inp" id="em" type="email" placeholder="ten@gmail.com"><p class="hint">Không bắt buộc. Để trống thì góp ý ẩn danh hoàn toàn.</p></div>
+      <div class="row end"><button class="btn" type="submit">Gửi góp ý</button></div>
+    </form></section>
+
+  <section class="card" aria-labelledby="a7"><div class="sec-h"><h2 id="a7">Phản hồi sau thao tác</h2><code>A-7 · A-8</code></div>
+    <p class="small muted">Một kiểu toast cho mọi thao tác thành công, tự ẩn, có Hoàn tác khi phù hợp. Hộp xác nhận chỉ dành cho việc lớn không hoàn tác được.</p>
+    <div class="row" style="margin-top:12px"><button class="btn sec" type="button" id="t1">Thêm vào sổ từ</button><button class="btn sec" type="button" id="t2">Xóa từ khỏi sổ</button><button class="btn sec" type="button" data-open="dlg-x">Rút học viên khỏi lớp</button></div>
+    <table style="margin-top:16px"><thead><tr><th>Thao tác</th><th>Cách xử lý</th></tr></thead><tbody>
+      <tr><td>Đăng xuất</td><td>Đăng xuất ngay, không hỏi</td></tr>
+      <tr><td>Xóa từ khỏi sổ, bỏ passage, đánh dấu đã đọc</td><td>Làm ngay, toast có Hoàn tác</td></tr>
+      <tr><td>Xuất bản đề, gỡ xuất bản</td><td>Hộp xác nhận nói rõ ai thấy đề; sau đó vẫn có Hoàn tác</td></tr>
+      <tr><td>Xóa đề, rút học viên, thu hồi đơn nộp muộn</td><td>Hộp xác nhận nêu hậu quả, nút ghi đúng việc ("Rút khỏi lớp", không ghi "OK")</td></tr>
+    </tbody></table></section>
+
+  <section class="card" aria-labelledby="a9"><div class="sec-h"><h2 id="a9">Chữ, nhãn và nút</h2><code>A-9 · A-10 · A-11 · A-15</code></div>
+    <p class="small muted">Chỉ viết hoa chữ đầu. Giữ tiếng Anh cho thuật ngữ IELTS, dịch hết chữ của hệ thống. Nhãn trạng thái dùng màu kèm chữ, không có "▸". Đỏ chỉ dành cho xóa và gỡ.</p>
+    <div class="row" style="margin-top:12px"><span class="chip pass">Đã nộp</span><span class="chip warn">Chưa đạt</span><span class="chip err">Quá hạn</span><span class="chip info">Sắp khai giảng</span><span class="chip">Nháp</span></div>
+    <div class="row" style="margin-top:12px"><button class="btn" type="button">Đổi mật khẩu</button><button class="btn sec" type="button">Xem trước</button><button class="btn ghost" type="button">Để sau</button><button class="btn danger" type="button">Xóa đề</button><button class="btn icon" type="button" aria-label="Sửa đề" title="Sửa đề" data-ic="edit"></button></div>
+    <table class="cmp" style="margin-top:16px"><thead><tr><th>Trước</th><th>Sau</th><th>Ghi chú</th></tr></thead><tbody>
+      <tr><td>Đổi Mật khẩu Tài khoản</td><td>Đổi mật khẩu</td><td>Viết hoa chữ đầu</td></tr>
+      <tr><td>PUBLISHED · v6</td><td>Đã xuất bản · phiên bản 6</td><td>Chữ hệ thống</td></tr>
+      <tr><td>&gt;=70%</td><td>≥ <span data-q="nguongDat">70</span>%</td><td></td></tr>
+      <tr><td>▸ Đang học</td><td>Đang học</td><td>Nhãn, không phải nút</td></tr>
+    </tbody></table></section>
+
+  <section class="card" aria-labelledby="a12"><div class="sec-h"><h2 id="a12">Khung trang</h2><code>A-12 · A-13 · A-14</code></div>
+    <ul class="small t2" style="margin:8px 0 0;padding-left:18px"><li>Thanh trên bỏ đồng hồ. Bấm tên người dùng mở menu Hồ sơ · Góp ý · Chế độ tối · Đăng xuất.</li><li>Mỗi mục menu một biểu tượng riêng. Bấm "Thu gọn menu" ở cuối menu trái rồi rê chuột vào biểu tượng để thấy tên.</li><li>Tìm nhanh tìm cả bài tập, đề, từ vựng (và học viên ở cổng giáo viên), chia nhóm.</li></ul>
+    <div class="row" style="margin-top:12px"><button class="btn sec" type="button" data-cmdk>Mở Tìm nhanh (Ctrl K)</button><button class="btn sec" type="button" onclick="document.querySelector('[data-collapse]').click()">Thu gọn hoặc mở menu</button><a class="btn ghost" href="#404">Xem trang 404</a></div></section>
+
+  <section class="card" aria-labelledby="a17"><div class="sec-h"><h2 id="a17">Việc kỹ thuật không có giao diện</h2><code>A-16 · A-17 · A-18</code></div>
+    <ul class="small t2" style="margin:8px 0 0;padding-left:18px"><li><b>A-16:</b> <code>/student</code> chuyển về <code>/student/dashboard</code>, <code>/teacher</code> về <code>/teacher/dashboard</code>. Trang 404 tiếng Việt: xem trạng thái "Trang 404".</li><li><b>A-17:</b> thêm <code>static.cloudflareinsights.com</code> vào <code>script-src</code> hoặc tắt Web Analytics. Chỉ thấy trong console.</li><li><b>A-18:</b> dọn đề "Huhu", câu hỏi và đáp án thử trước khi có học viên thật. Mockup chỉ dùng dữ liệu mẫu sạch.</li></ul></section>
+  </div>
+</div>
+</main>
+<dialog id="dlg-x" aria-labelledby="x-h"><div class="dlg"><h2 id="x-h">Rút Đỗ Gia Huy khỏi lớp IR221226?</h2><p>Học viên không còn thấy lịch và bài tập của lớp. Bài làm cũ được giữ lại.</p><div class="acts"><button class="btn ghost" type="button" data-close>Giữ trong lớp</button><button class="btn danger" type="button" onclick="this.closest('dialog').close();RISE.toast('Đã rút Đỗ Gia Huy khỏi lớp',{undo:()=>{}})">Rút khỏi lớp</button></div></div></dialog>
+<script type="application/json" id="mock">{"code": "A", "name": "Thành phần dùng chung", "states": [["ready", "Thành phần chung"], ["loi", "Form báo lỗi"], ["404", "Trang 404"]]}</script>
+<script>
+window.pageInit=R=>{
+  document.getElementById('t1').onclick=()=>R.toast('Đã thêm "hydroponic" vào Sổ từ vựng',{href:'../B11-so-tu-vung/index.html',linkText:'Mở sổ'});
+  document.getElementById('t2').onclick=()=>R.toast('Đã xóa "modest" khỏi sổ',{undo:()=>{},undoMsg:'Đã khôi phục "modest"'});
+  window.onMockState=id=>{const f=document.getElementById('f');f.reset();f.querySelectorAll('[aria-invalid]').forEach(x=>R.showErr(x,''));f.querySelector('.form-sum')?.remove();
+    if(id==='loi'){document.getElementById('nd').value='Hay';document.getElementById('em').value='abc@';R.validate(f)}};
+};
+</script>
+<script src="../chung/rise.js"></script>
+</body>
+</html>
