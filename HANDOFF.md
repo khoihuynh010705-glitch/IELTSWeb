@@ -105,7 +105,7 @@ Cập nhật: 15/12/2026 (lần 5, đã làm xong yêu cầu Nghe chép mục 10
   Task: `tasks/hoc-vien/B17-nghe-chep.md`, `tasks/giao-vien/C17-soan-nghe-chep.md`.
 
 **Mặc định ban đầu cho nghe chép** (phần chấm và lượt nghe đã được thay bằng quyết định ở mục 10):
-- Học viên làm từng câu, có tốc độ chậm 0,75×.
+- Học viên làm từng câu.
 - Bài mở từ trang Bài tập, menu vẫn 5 mục.
 - Giáo viên tải audio, dán lời thoại, hệ thống tách câu; giáo viên chỉnh mốc giờ.
 - Bài lưu vào Kho đề (tab Nghe chép) và giao ở Giao bài tập (loại Nghe chép).
@@ -173,8 +173,11 @@ Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng 
 - Kiểm tra lại bằng Playwright: 36 trang, 108 trạng thái, không lỗi JS, không link hỏng; B17 và C17 không cuộn ngang ở 375px; thử luồng bàn phím (Enter, Tab, Ctrl, Ctrl + A không phát, Alt + N).
 
 **Mặc định agent tự đặt, chủ dự án chưa duyệt:**
-- Ngưỡng đạt cả bài: hoàn thành ≥ 80% số câu (giáo viên đổi ở C17).
 - Bỏ qua câu không hỏi xác nhận, thông báo có Hoàn tác.
 - Làm lại câu chưa hoàn thành: lượt nghe tính lại từ 0.
-- Câu hết 50 lần: lần kiểm tra ngay sau lần nghe thứ 50 mà vẫn sai thì mới chuyển Chưa hoàn thành.
-- Tốc độ chậm chưa có phím tắt (chủ dự án không nêu).
+
+**Chủ dự án chốt thêm (cùng ngày, sau khi xem bản sửa):**
+- **Bỏ nút nghe chậm 0,75×** ở B17 và tùy chọn nghe chậm ở C17: audio phát đúng tốc độ gốc của file.
+- **Bài đạt khi hoàn thành ≥ 80% số câu** (giáo viên đổi ở C17). Dưới mức này bài ghi **Chưa hoàn thành** (thay cho "Chưa đạt").
+- **Hết 50 lần nghe:** chỉ tính theo số lần nghe. Nghe tới lần thứ 50 mà câu chưa đúng thì câu chuyển Chưa hoàn thành ngay, không cho kiểm tra thêm lần cuối.
+- Hai mặc định còn chờ duyệt: bỏ qua câu không hỏi xác nhận (có Hoàn tác); làm lại câu thì lượt nghe tính lại từ 0.

@@ -74,7 +74,6 @@
           <div class="spread"><span class="small"><strong id="heard-n">2</strong> / 50 lần nghe</span><span class="small muted" id="next-hint"></span></div>
           <div class="bar" aria-hidden="true"><i id="bar"></i><b style="left:20%"></b><b style="left:40%"></b><b style="left:60%"></b><b style="left:80%"></b></div>
         </div>
-        <div class="seg" role="group" aria-label="Tốc độ"><button type="button" aria-pressed="false" data-rate="0.75">Chậm 0.75x</button><button type="button" aria-pressed="true" data-rate="1">Bình thường</button></div>
       </div>
 
       <div id="hint-box" class="stack s" hidden>
@@ -105,7 +104,7 @@
   <main class="dict" data-show="ket-qua" hidden>
     <section class="card stack l">
       <div class="spread">
-        <div><span class="chip warn" id="sum-chip"><span class="dot"></span>Chưa đạt</span><h1 style="margin-top:8px">Bạn hoàn thành <span id="sum-p">6/8</span> câu</h1><p class="t2" style="margin-top:6px" id="sum-sub"></p></div>
+        <div><span class="chip warn" id="sum-chip"><span class="dot"></span>Chưa hoàn thành</span><h1 style="margin-top:8px">Bạn hoàn thành <span id="sum-p">6/8</span> câu</h1><p class="t2" style="margin-top:6px" id="sum-sub"></p></div>
         <div class="row"><a class="btn sec" href="../B05-bai-tap/index.html">Về bài tập</a><button class="btn" type="button" id="redo">Làm lại 2 câu chưa hoàn thành</button></div>
       </div>
       <table><thead><tr><th>Câu</th><th>Kết quả</th><th>Lần nghe</th><th>Gợi ý</th><th>Lời đúng</th></tr></thead><tbody id="sum-rows"></tbody></table>
@@ -143,11 +142,11 @@
 ["Enter 2 lần","Enter kiểm tra. Đúng thì Enter lần nữa sang câu và tự phát audio câu mới. Số lần tự phát học viên tự chọn 1–5 (mặc định 1), nhớ cho lần sau."],
 ["Phím tắt","Mỗi thao tác một phím: Ctrl (nhấn rồi thả) nghe lại, Tab gợi ý 1 từ, Alt + N bỏ qua, Enter kiểm tra / sang câu. Shift + Tab để rời ô gõ (vì Tab đã dùng cho gợi ý)."],
 ["Gợi ý","Cứ 10 lần nghe chưa đúng thì tự mở 1 từ tiếp theo (từ đầu tiên đang sai hoặc thiếu). Vẫn có nút gợi ý bấm tay. Mọi gợi ý được ghi vào kết quả."],
-["Chưa hoàn thành","Bỏ qua câu, hoặc nghe đủ 50 lần (đã nhận 5 gợi ý) mà lần kiểm tra cuối vẫn sai: câu tự đánh dấu Chưa hoàn thành, 0 điểm, hiện lời đúng. Cuối bài có nút làm lại các câu này."],
-["Kết quả","Số câu hoàn thành, bảng từng câu (lần nghe, gợi ý), từ hay sai, lưu sổ từ vựng. Giờ nộp theo giờ Việt Nam (A-1)."],
+["Chưa hoàn thành","Bỏ qua câu, hoặc nghe tới lần thứ 50 mà chưa chép đúng: câu tự đánh dấu Chưa hoàn thành ngay, không có lần kiểm tra thêm, 0 điểm, hiện lời đúng. Cuối bài có nút làm lại các câu này."],
+["Kết quả","Đạt khi hoàn thành ≥ 80% số câu, dưới mức này bài ghi Chưa hoàn thành (chủ dự án chốt). Số câu hoàn thành, bảng từng câu (lần nghe, gợi ý), từ hay sai, lưu sổ từ vựng. Giờ nộp theo giờ Việt Nam (A-1)."],
 ["A-8","Thoát và nộp sớm có hộp xác nhận vì có hệ quả (hạn nộp, câu chưa làm tính 0 điểm)."]],
 "skipped":[["Audio","Mockup dùng giọng đọc tiếng Anh có sẵn của trình duyệt. Website thật phát file audio giáo viên tải lên, cắt theo mốc giờ từng câu (xem C17)."],
-["Ngưỡng đạt","Agent tự đặt: đạt khi hoàn thành ≥ 80% số câu, giáo viên đổi ở C17. Chủ dự án chưa duyệt."],
+
 ["Bỏ qua","Bỏ qua không hỏi xác nhận để giữ nhịp bàn phím; toast có Hoàn tác. Cần chủ dự án duyệt."],
 ["Phím Ctrl","Ctrl một mình là phím nghe lại theo yêu cầu. IT cần đảm bảo Ctrl + C/V/Z không kích hoạt nghe lại."]],
 "note":"Đề xuất tính năng mới theo yêu cầu chủ dự án ngày 15/12/2026, cập nhật theo yêu cầu Nghe chép mục B cùng ngày."}</script>
@@ -191,9 +190,9 @@ window.pageInit=R=>{
   function drawMeter(){
     const h=x().heard;$('heard-n').textContent=h;$('bar').style.width=Math.min(100,h/MAXL*100)+'%';
     const nextAt=Math.min(MAXL,(Math.floor(h/STEP)+1)*STEP);
-    $('next-hint').textContent=x().s?'' : h>=MAXL?'Đã hết lượt nghe: kiểm tra lần cuối':`Gợi ý tự mở ở lần nghe ${nextAt}`;
-    $('play').disabled=h>=MAXL&&!x().s;
-    $('play').setAttribute('aria-label',h>=MAXL&&!x().s?'Đã hết 50 lần nghe câu này':'Nghe lại câu này (phím Ctrl)');
+    $('next-hint').textContent=x().s?'':nextAt>=MAXL?`Lần nghe ${MAXL}: câu tự chuyển Chưa hoàn thành`:`Gợi ý tự mở ở lần nghe ${nextAt}`;
+    $('play').disabled=h>=MAXL&&x().s!=='ok';
+    $('play').setAttribute('aria-label',h>=MAXL&&x().s!=='ok'?'Đã hết 50 lần nghe câu này':'Nghe lại câu này (phím Ctrl)');
   }
   function drawMask(){
     const s=x(),shown=words(S[cur]).map(w=>w.replace(/[.,!?]/g,''));
@@ -231,14 +230,14 @@ window.pageInit=R=>{
     if(!t.trim()){R.showErr($('ans'),'Gõ câu bạn nghe được rồi nhấn Enter. Chưa nghe rõ thì nhấn Ctrl để nghe lại.');$('ans').focus();return}
     R.showErr($('ans'),'');const a=align(S[cur],t);$('diff').innerHTML=a.html;
     if(a.all){x().s='ok';setPhase('ok',`Chính xác cả câu. Nhấn Enter để sang câu ${cur<7?cur+2:'cuối'}${cur<7?` (tự phát ${autoN} lần)`:''}.`,'pass');draw();return}
-    if(x().heard>=MAXL){markInc('Đã nghe đủ 50 lần mà câu vẫn chưa đúng.');return}
     setPhase('wrong',`Đúng ${a.ok}/${a.n} từ, chưa qua câu. Sửa các từ tô màu rồi nhấn Enter để kiểm tra lại.`,'err');$('ans').focus();
   }
   let playQ=0;
   function speakOnce(done){
-    const s=x();if(s.heard>=MAXL&&!s.s){done&&done();return}
+    const s=x();if(s.heard>=MAXL&&s.s!=='ok'){done&&done();return}
     s.heard++;drawMeter();
-    if(!s.s&&s.heard%STEP===0)reveal(true);
+    if(!s.s&&s.heard>=MAXL){markInc('Đã nghe đủ 50 lần mà câu vẫn chưa đúng.')}
+    else if(!s.s&&s.heard%STEP===0)reveal(true);
     const p=$('play');
     if(!('speechSynthesis' in window)){done&&done();return}
     try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S[cur]);u.lang='en-GB';u.rate=rate*.95;p.setAttribute('aria-busy','true');u.onend=u.onerror=()=>{p.removeAttribute('aria-busy');done&&done()};speechSynthesis.speak(u)}catch(e){done&&done()}
@@ -258,7 +257,6 @@ window.pageInit=R=>{
     next();
   }
   $('play').onclick=()=>play(1);
-  document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{rate=+b.dataset.rate;document.querySelectorAll('[data-rate]').forEach(y=>y.setAttribute('aria-pressed',y===b))});
   $('go').onclick=enter;$('hint').onclick=()=>{reveal(false);$('ans').focus()};$('skip').onclick=skip;
   $('ans').addEventListener('keydown',e=>{
     if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();enter()}
@@ -283,7 +281,7 @@ window.pageInit=R=>{
   function drawResult(){
     const R2=S.map(fresh);[[3,0,0],[7,0,0],[12,1,0],[5,0,1],[50,5,0],[4,0,0],[0,0,0],[9,0,0]].forEach(([h,a,m],k)=>{R2[k].heard=h;R2[k].autoH=a;R2[k].manH=m;R2[k].s=k===4||k===6?'inc':'ok'});
     const done=R2.filter(s=>s.s==='ok').length,inc=8-done,hints=R2.reduce((t,s)=>t+s.autoH+s.manH,0);
-    $('sum-p').textContent=`${done}/8`;$('sum-chip').innerHTML=`<span class="dot"></span>${done/8>=.8?'Đạt':'Chưa đạt'} · cần 7/8 câu (≥ 80%)`;$('sum-chip').className='chip '+(done/8>=.8?'pass':'warn');
+    $('sum-p').textContent=`${done}/8`;$('sum-chip').innerHTML=`<span class="dot"></span>${done/8>=.8?'Đạt':'Chưa hoàn thành'} · cần 7/8 câu (≥ 80%)`;$('sum-chip').className='chip '+(done/8>=.8?'pass':'warn');
     $('sum-sub').textContent=`${inc} câu chưa hoàn thành (0 điểm) · dùng ${hints} gợi ý · làm trong 11 phút 05 giây · nộp lúc 16:43 15/12/2026`;
     $('redo').textContent=`Làm lại ${inc} câu chưa hoàn thành`;
     $('redo').onclick=()=>{R.state('ready');st=S.map((_,k)=>({...fresh(),s:R2[k].s==='ok'?'ok':null,heard:R2[k].s==='ok'?R2[k].heard:0}));cur=4;$('ans').value='';setPhase('type');draw();$('ans').focus();R.toast('Làm lại câu 5 và câu 7. Lượt nghe tính lại từ 0.',{icon:'info'})};
@@ -294,7 +292,7 @@ window.pageInit=R=>{
     if(id==='sai'){$('ans').value='On your left is the signs building where most first year lecture take place';check()}
     if(id==='dung'){$('ans').value='on your left is the science building where most first year lectures take place';check()}
     if(id==='goi-y'){x().heard=9;$('ans').value='On your left is the signs building';draw();speakOnce()}
-    if(id==='het-luot'){const s=x();s.heard=50;s.autoH=5;s.rev=[5,6,7,8,10];$('ans').value='On your left is the science building where most first year lecture take place';draw();check()}
+    if(id==='het-luot'){const s=x();s.heard=49;s.autoH=4;s.rev=[5,6,7,10];$('ans').value='On your left is the science building where most first year lecture take place';draw();speakOnce()}
     if(id==='ket-qua')drawResult();
   };
   base();draw();drawResult();

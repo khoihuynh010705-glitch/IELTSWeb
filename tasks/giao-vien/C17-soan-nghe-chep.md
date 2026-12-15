@@ -8,7 +8,7 @@
 - `GV-NC-1` (P1) Tải file nghe (kéo thả hoặc chọn file), hiện tên, độ dài, dung lượng; đổi file được.
 - `GV-NC-2` (P1) Dán lời thoại. Hệ thống tự tách câu theo dấu chấm, dấu hỏi, dấu chấm than.
 - `GV-NC-3` (P1) Bảng các câu: số thứ tự, thời điểm bắt đầu và kết thúc (sửa được, dạng mm:ss), nút nghe thử từng câu. Sửa lời thoại rồi bấm "Tách câu lại" để tách lại.
-- `GV-NC-4` (P1) Cách chấm: ngưỡng đạt theo **% số câu hoàn thành** (mặc định 80%, agent tự đặt, chưa duyệt); bật/tắt nghe chậm, gợi ý bấm tay, chấm dấu câu và hoa thường, cách viết Anh/Mỹ. Quy tắc cố định hiện cho giáo viên biết, không chỉnh: câu đúng 100% mới qua, tự mở 1 từ gợi ý sau mỗi 10 lần nghe, Chưa hoàn thành sau 50 lần nghe hoặc khi bỏ qua. Số lần tự phát khi sang câu do học viên tự chọn ở B17, giáo viên không đặt.
+- `GV-NC-4` (P1) Cách chấm: ngưỡng đạt theo **% số câu hoàn thành** (mặc định 80%, chủ dự án chốt; dưới mức này bài ghi Chưa hoàn thành); bật/tắt gợi ý bấm tay, chấm dấu câu và hoa thường, cách viết Anh/Mỹ. Quy tắc cố định hiện cho giáo viên biết, không chỉnh: câu đúng 100% mới qua, tự mở 1 từ gợi ý sau mỗi 10 lần nghe, Chưa hoàn thành ngay khi nghe tới lần thứ 50 mà chưa đúng, hoặc khi bỏ qua. Không có tùy chọn nghe chậm: audio phát tốc độ gốc của file. Số lần tự phát khi sang câu do học viên tự chọn ở B17, giáo viên không đặt.
 - `GV-NC-5` (P2) Thanh dưới: "Lưu nháp" · "Làm thử như học viên" · "Lưu vào kho đề". Lưu xong có link "Giao bài này" mở trang Giao bài với loại Nghe chép.
 - Báo lỗi theo A-4: thiếu tên bài, thiếu file nghe, thiếu lời thoại.
 
