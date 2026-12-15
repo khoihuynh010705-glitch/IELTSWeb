@@ -231,3 +231,15 @@ Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng 
 - Điểm chính: mọi con số quy định ở `ban-chot/chung/quy-dinh.js` (chữ trên trang lấy qua `data-q`, `data-can`); thanh trạng thái chỉ hiện khi thêm `?it`; bỏ trang B04, B12, B13; bỏ nút Thu hồi và dòng Bị từ chối ở C14; bỏ ô chọn ngưỡng và ô giới hạn số lượt ở C11; hạn mặc định 23:59 ngày mở bài; bài quá hạn chưa đạt nằm ở Cần làm; thống nhất chữ "Hoàn thành" cho bài đạt từ 70%.
 - Mặc định chờ chủ dự án duyệt: mục 6 của `ban-chot/DAC_TA_CHO_IT.md` (đơn chỉ gửi trước hạn, giờ hạn và giờ mở mặc định, điểm phạt giữ nguyên, báo giáo viên từ 3 điểm, thứ 7 và chủ nhật).
 - Link riêng tư của bản chốt: artifact "Bản chốt · website học IELTS" (logo tạm, bỏ chữ RISE như bản mockup). Bản trong repo giữ logo thật.
+
+## 15. Quy định bổ sung và chỉnh tổng quan (15/12/2026, phiên 7, lần 2)
+- Chủ dự án chốt thêm:
+  1. Học viên chỉ xin nộp muộn cho **bài của ngày hôm đó** (`donNopMuon.chiBaiHomNay`).
+  2. Bài mở **06:00** và hạn **06:00 sáng hôm sau** (`giaoBai.gioMo`, `giaoBai.gioHan`).
+  3. Điểm phạt gửi vào **Google Sheet của chủ trung tâm ngày cuối tháng** (`baoCaoThang`, link Sheet còn trống, chờ chủ dự án gửi).
+  4. Giáo viên nhận **email mỗi lần học viên bị điểm phạt** (`diemPhat.emailGiaoVien`). Đơn nộp muộn còn lượt thì **không báo giáo viên**, chỉ thêm vào thống kê cuối tháng (`donNopMuon.baoGiaoVien = false`).
+  5. Ngày nào cũng giao bài, **trừ ngày có buổi học online** (`giaoBai.khongGiaoNgayCoBuoiHoc`).
+- Đã làm trong `ban-chot/`: bỏ trang C14 (đơn nộp muộn của giáo viên); B05 chỉ dòng "Bài hôm nay" có link xin nộp muộn, hộp đơn bỏ ô chọn bài; C11 hạn tự đặt 06:00 hôm sau, lịch khóa ngày có buổi học (bộ chọn ngày trong `rise.js` nhận `data-block`); thông báo giáo viên (chuông, C15, C04) đổi sang email điểm phạt; mọi ngày giờ đổi sang 06:00 → 06:00.
+- C01 làm lại cho dễ nhìn: thẻ "Bài hôm nay" (số hoàn thành lớn, thanh tiến độ), danh sách "Cần xử lý" ngắn (ô 0 thì ẩn), dải "Lịch giao bài 7 ngày tới" có nút Giao bài ở ngày trống và ô Nghỉ ở ngày có buổi học, số liệu khóa/học viên/kho đề gọn một dòng.
+- B02 giữ chuỗi ngày học, làm thành thẻ riêng: ngọn lửa, số ngày liên tiếp, kỷ lục, 7 vòng tròn của 7 ngày gần nhất, giờ học trong 7 ngày. Danh sách việc cần làm đưa "Bài hôm nay" lên đầu, có link xin nộp muộn.
+- Mặc định mới chờ duyệt: mục 6 của `ban-chot/DAC_TA_CHO_IT.md` (hạn mới tối đa 7 ngày, mỗi bài xin một lần, giờ gửi báo cáo 23:00 và chuyện bài ngày cuối tháng, cách tính chuỗi ngày).

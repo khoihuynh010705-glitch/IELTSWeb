@@ -8,15 +8,33 @@
 <script src="../chung/quy-dinh.js"></script>
 <script src="../chung/logo.js"></script>
 <style>
-.att{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.att a{display:grid;gap:4px;padding:16px;background:var(--card);border:1px solid var(--line);color:var(--t1);text-decoration:none}
-.att a:hover{border-color:var(--iris)}
-.att a b{font-size:30px;line-height:1.1}
-.att a.hot b{color:var(--err)}
-.att a.zero{color:var(--t3)}
-.att a.zero b{color:var(--t3)}
-.att span{font-size:14px}
-@media(max-width:1100px){.att{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.today{display:grid;gap:16px}
+.today .kpi{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.today .kpi b{font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.today .bar{height:10px}
+.todo{display:grid}
+.todo a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--t1);text-decoration:none}
+.todo a:last-child{border-bottom:0}
+.todo a:hover .go{text-decoration:underline}
+.todo b{display:grid;place-items:center;width:44px;height:44px;font-size:20px;background:var(--paper)}
+.todo a.hot b{background:var(--err-bg);color:var(--err)}
+.todo .go{color:var(--iris);font-weight:600;font-size:14px;white-space:nowrap}
+.todo .why{font-size:13px;color:var(--t2);margin-top:2px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.week>*{display:grid;align-content:start;gap:6px;min-height:118px;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--t1);text-decoration:none}
+.week .d{font-size:13px;color:var(--t3)}
+.week .d b{display:block;font-size:20px;color:var(--t1);font-weight:600}
+.week .n{font-size:14px;font-weight:600;line-height:1.3}
+.week a.ok:hover{border-color:var(--iris)}
+.week .gap{border:1px dashed var(--warn);background:var(--warn-bg)}
+.week .gap .n{color:var(--warn)}
+.week .gap .btn{margin-top:auto}
+.week .off{background:var(--paper);border-style:dashed}
+.week .off .n{color:var(--t2);font-weight:500}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--t2)}
+.stats a{color:inherit;text-decoration:none}.stats a:hover{color:var(--t1);text-decoration:underline}
+.stats b{color:var(--t1);font-size:16px}
+@media(max-width:900px){.week{grid-template-columns:minmax(0,1fr)}.week>*{min-height:0;grid-template-columns:72px minmax(0,1fr) auto;align-items:center}.week .gap .btn{margin:0}.week .d b{display:inline;font-size:16px;margin-right:4px}}
 </style>
 </head>
 <body data-role="gv" data-nav="C01">
@@ -24,42 +42,56 @@
 <div class="wrap">
   <div class="head"><div><h1>Tổng quan</h1><p class="sub">Thứ 3, 15/12/2026</p></div><a class="btn" href="../C11-giao-bai/index.html">Giao bài tập</a></div>
 
-  <section aria-labelledby="att-h" class="stack s" data-hide="moi">
-    <h2 id="att-h">Cần chú ý</h2>
-    <div class="att" data-show="ready">
-      <a class="hot" href="../C12-bai-tap-da-giao/index.html#ketqua"><b>2</b><span>học viên chưa nộp, hạn còn dưới 24 giờ</span></a>
-      <a class="hot" href="../C12-bai-tap-da-giao/index.html#ketqua"><b>1</b><span>bài quá hạn chưa đạt, không có đơn</span></a>
-      <a href="../C12-bai-tap-da-giao/index.html#ketqua"><b>3</b><span>học viên chưa đạt <span data-q="nguongDat">70</span>%</span></a>
-      <a href="../C13-cham-bai-dich/index.html"><b>2</b><span>bản dịch chờ chấm</span></a>
-      <a href="../C14-gia-han/index.html"><b>1</b><span>đơn nộp muộn mới</span></a>
-      <a class="zero" href="../C03-hoc-vien/index.html"><b>0</b><span>học viên từ <span data-q="diemPhat.baoGiaoVienTu">3</span> điểm phạt tháng này</span></a>
-      <a class="zero" href="../C05-khoa-hoc/index.html"><b>0</b><span>khóa chờ phê duyệt</span></a>
-    </div>
-    <p class="note pass" data-show="xong" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Không có việc cần xử lý. Mọi học viên đã nộp bài, không có bản dịch hay đơn nộp muộn mới.</span></p>
-  </section>
-
   <div class="grid2" data-hide="moi">
-    <section class="card" aria-labelledby="bg-h">
-      <div class="spread"><h2 id="bg-h">Bài giao gần đây</h2><a class="link small" href="../C12-bai-tap-da-giao/index.html">Xem tất cả</a></div>
-      <table style="margin-top:8px"><thead><tr><th>Bài</th><th>Hạn</th><th>Đã nộp</th><th>Hoàn thành</th></tr></thead><tbody>
-        <tr class="click" data-href="../C12-bai-tap-da-giao/index.html#ketqua"><td><a href="../C12-bai-tap-da-giao/index.html#ketqua">Reading 01 · Rooftop farming</a><div class="small muted">1 học viên xin nộp muộn</div></td><td class="num">23:59 14/12</td><td>5/6</td><td>2/6</td></tr>
-        <tr class="click" data-href="../C12-bai-tap-da-giao/index.html#ketqua"><td><a href="../C12-bai-tap-da-giao/index.html#ketqua">Nghe chép · Campus tour</a></td><td class="num">23:59 17/12</td><td>2/6</td><td>2/6</td></tr>
-        <tr class="click" data-href="../C12-bai-tap-da-giao/index.html#ketqua"><td><a href="../C12-bai-tap-da-giao/index.html#ketqua">Reading 02 · Coral reefs</a></td><td class="num">23:59 18/12</td><td>1/6</td><td>1/6</td></tr>
-      </tbody></table>
+    <section class="card today" aria-labelledby="td-h">
+      <div class="spread"><h2 id="td-h">Bài hôm nay</h2><span class="chip info"><span class="dot"></span>Đang mở</span></div>
+      <div><p class="title" style="font-size:18px;font-weight:600">Nghe chép · Campus tour</p><p class="small t2">Mở 06:00 15/12 · hạn 06:00 16/12 · khóa IR221226</p></div>
+      <div class="kpi"><b>2/6</b><span class="t2">học viên đã hoàn thành (đạt từ <span data-q="nguongDat">70</span>%)</span></div>
+      <div class="bar" role="img" aria-label="2 trên 6 học viên đã hoàn thành"><i style="width:33%"></i></div>
+      <p class="small t2">2 đã nộp · 4 chưa nộp.</p>
+      <div class="row"><a class="btn sec s" href="../C12-bai-tap-da-giao/index.html#ketqua">Xem kết quả</a><a class="link small" href="../C12-bai-tap-da-giao/index.html">Tất cả bài đã giao</a></div>
     </section>
     <section class="card dark stack" aria-labelledby="nx-h">
       <h2 id="nx-h" style="font-size:16px;font-weight:500">Buổi dạy tiếp theo</h2>
       <div><p style="font-size:28px;font-weight:600;line-height:1.15">Thứ 3, 22/12</p><p style="font-size:28px;line-height:1.15">21:00 – 23:00</p></div>
-      <p style="color:#c9c7d1">IR221226 · Buổi 1 · 6 học viên</p>
+      <p style="color:#c9c7d1">IR221226 · Buổi 1 · Online · 6 học viên</p>
       <a class="btn" href="#" onclick="RISE.toast('Mở link Google Meet của buổi học (link thật do hệ thống gắn)',{icon:'info'});return false">Mở Google Meet</a>
       <a class="btn sec" href="../C02-lich-day/index.html" style="border-color:#fff">Xem lịch dạy</a>
     </section>
   </div>
 
-  <div class="grid3" data-hide="moi">
-    <a class="card" href="../C05-khoa-hoc/index.html" style="text-decoration:none;color:inherit"><p class="muted small">Khóa học</p><p class="big">1</p><p class="small t2">Sắp khai giảng 22/12</p></a>
-    <a class="card" href="../C03-hoc-vien/index.html" style="text-decoration:none;color:inherit"><p class="muted small">Học viên</p><p class="big">6</p><p class="small t2">Trong 1 khóa</p></a>
-    <a class="card" href="../C07-kho-de/index.html" style="text-decoration:none;color:inherit"><p class="muted small">Đề đã xuất bản</p><p class="big">4</p><p class="small t2">Và 2 bài nghe chép</p></a>
+  <section class="card" aria-labelledby="att-h" data-hide="moi">
+    <h2 id="att-h">Cần xử lý</h2>
+    <div class="todo" data-show="ready">
+      <a class="hot" href="../C12-bai-tap-da-giao/index.html#ketqua"><b>3</b><span><span>Học viên quá hạn Reading 01, đã tính điểm phạt</span><span class="why" style="display:block">Thảo Vy, Gia Huy, Đức Long · email đã gửi cho bạn lúc 06:00. Họ vẫn phải làm cho đạt.</span></span><span class="go">Xem</span></a>
+      <a href="../C12-bai-tap-da-giao/index.html#ketqua"><b>1</b><span><span>Học viên đang nộp muộn Reading 01, chưa đạt</span><span class="why" style="display:block">Lê Minh Anh · hạn mới 06:00 16/12</span></span><span class="go">Xem</span></a>
+      <a href="../C13-cham-bai-dich/index.html"><b>2</b><span><span>Bản dịch chờ chấm</span><span class="why" style="display:block">Gửi lúc 22:40 và 23:15 hôm qua</span></span><span class="go">Chấm bài</span></a>
+    </div>
+    <p class="note pass" data-show="xong" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><span>Không có việc cần xử lý. Không có bài quá hạn, bản dịch nào chờ chấm hay học viên nào chưa đạt.</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="wk-h" data-hide="moi">
+    <div class="spread"><h2 id="wk-h">Lịch giao bài 7 ngày tới</h2><span class="chip warn" data-show="ready">Còn 4 ngày chưa giao</span><span class="chip pass" data-show="xong" hidden>Đã giao đủ</span></div>
+    <p class="small t2" style="margin-top:4px">Mỗi ngày một bài, mở 06:00 và hạn 06:00 hôm sau. Ngày có buổi học online thì không giao.</p>
+    <div class="week">
+      <a class="ok" href="../C12-bai-tap-da-giao/index.html"><span class="d">T4 <b>16/12</b></span><span class="n">Reading 02 · Coral reefs</span><span class="chip pass">Đã giao</span></a>
+      <a class="ok" href="../C12-bai-tap-da-giao/index.html"><span class="d">T5 <b>17/12</b></span><span class="n">Listening 01 · Campus tour</span><span class="chip pass">Đã giao</span></a>
+      <div class="gap" data-show="ready"><span class="d">T6 <b>18/12</b></span><span class="n">Chưa có bài</span><a class="btn s" href="../C11-giao-bai/index.html" aria-label="Giao bài ngày 18/12">Giao bài</a></div>
+      <div class="gap" data-show="ready"><span class="d">T7 <b>19/12</b></span><span class="n">Chưa có bài</span><a class="btn s" href="../C11-giao-bai/index.html" aria-label="Giao bài ngày 19/12">Giao bài</a></div>
+      <div class="gap" data-show="ready"><span class="d">CN <b>20/12</b></span><span class="n">Chưa có bài</span><a class="btn s" href="../C11-giao-bai/index.html" aria-label="Giao bài ngày 20/12">Giao bài</a></div>
+      <div class="gap" data-show="ready"><span class="d">T2 <b>21/12</b></span><span class="n">Chưa có bài</span><a class="btn s" href="../C11-giao-bai/index.html" aria-label="Giao bài ngày 21/12">Giao bài</a></div>
+      <a class="ok" data-show="xong" hidden href="../C12-bai-tap-da-giao/index.html"><span class="d">T6 <b>18/12</b></span><span class="n">Reading 03 · Urban heat islands</span><span class="chip pass">Đã giao</span></a>
+      <a class="ok" data-show="xong" hidden href="../C12-bai-tap-da-giao/index.html"><span class="d">T7 <b>19/12</b></span><span class="n">Dịch bài · Coral reefs, đoạn A</span><span class="chip pass">Đã giao</span></a>
+      <a class="ok" data-show="xong" hidden href="../C12-bai-tap-da-giao/index.html"><span class="d">CN <b>20/12</b></span><span class="n">Nghe chép · Library orientation</span><span class="chip pass">Đã giao</span></a>
+      <a class="ok" data-show="xong" hidden href="../C12-bai-tap-da-giao/index.html"><span class="d">T2 <b>21/12</b></span><span class="n">Reading Full Test 01</span><span class="chip pass">Đã giao</span></a>
+      <a class="off" href="../C02-lich-day/index.html"><span class="d">T3 <b>22/12</b></span><span class="n">Buổi học online, không giao bài</span><span class="chip">Nghỉ</span></a>
+    </div>
+  </section>
+
+  <div class="stats" data-hide="moi">
+    <a href="../C05-khoa-hoc/index.html"><b>1</b> khóa học, khai giảng 22/12</a>
+    <a href="../C03-hoc-vien/index.html"><b>6</b> học viên</a>
+    <a href="../C07-kho-de/index.html"><b>4</b> đề và 2 bài nghe chép trong kho</a>
   </div>
 
   <section class="card" data-show="moi" hidden><div class="empty"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg><h3>Bạn chưa có khóa học nào</h3><p>Tạo khóa học, chờ quản trị viên phê duyệt, rồi thêm học viên và giao bài. Trang này sẽ hiện việc cần chú ý của các lớp.</p><a class="btn" href="../C05-khoa-hoc/index.html#tao">Tạo khóa học</a></div></section>

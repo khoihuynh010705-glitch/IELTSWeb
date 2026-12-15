@@ -48,8 +48,8 @@
     <div class="field"><label for="tt">Tiêu đề bài giao<span class="req" aria-hidden="true">*</span></label><input class="inp" id="tt" required><p class="hint">Tự điền từ tên đề và ngày mở. Bạn sửa được.</p></div>
 
     <div class="grid-h">
-      <div class="field"><label for="mo">Mở lúc<span class="req" aria-hidden="true">*</span></label><div class="dp" data-id="mo" data-req="1" data-value="2026-12-16T08:00" data-min="2026-12-15T21:00"></div></div>
-      <div class="field"><label for="han">Hạn nộp<span class="req" aria-hidden="true">*</span></label><div class="dp" data-id="han" data-req="1" data-value="2026-12-16T23:59" data-min="2026-12-16T08:00" data-base="2026-12-16T23:59" data-quick="1,2"></div><p class="hint" id="han-h">Bài tập giao mỗi ngày: hạn tự đặt <span data-q="giaoBai.gioHanMacDinh">23:59</span> của ngày mở bài. Bạn sửa được.</p></div>
+      <div class="field"><label for="mo">Mở lúc<span class="req" aria-hidden="true">*</span></label><div class="dp" data-id="mo" data-req="1" data-value="2026-12-18T06:00" data-min="2026-12-15T21:00" data-block="2026-12-22,2026-12-25,2026-12-29" data-block-msg="Ngày này có buổi học online nên không giao bài. Chọn ngày khác."></div><p class="hint">Gợi ý ngày gần nhất chưa có bài. Ngày có buổi học online (22, 25, 29/12) không chọn được.</p></div>
+      <div class="field"><label for="han">Hạn nộp<span class="req" aria-hidden="true">*</span></label><div class="dp" data-id="han" data-req="1" data-value="2026-12-19T06:00" data-min="2026-12-18T06:00" data-base="2026-12-19T06:00" data-quick="1,2"></div><p class="hint" id="han-h">Hạn tự đặt <span data-q="giaoBai.gioHan">06:00</span> sáng hôm sau ngày mở. Bạn sửa được.</p></div>
     </div>
     <div class="rule-box" id="f-ng"><p><b>Hoàn thành khi:</b> <span id="ng">≥ <span data-q="nguongDat">70</span>% số câu đúng</span></p><p class="small muted">Học viên làm bao nhiêu lượt cũng được tới khi đạt. Không kịp hạn thì học viên tự gửi đơn xin nộp muộn (<span data-q="donNopMuon.luotMoiThang">3</span> đơn mỗi tháng). Các con số này là quy định chung của trung tâm, không đổi theo từng bài.</p></div>
     <div class="row end" style="margin-top:8px"><a class="btn ghost" href="../C12-bai-tap-da-giao/index.html">Hủy</a><button class="btn" type="submit">Giao bài</button></div>
@@ -74,10 +74,10 @@ window.pageInit=R=>{
     if(box.dataset.id==='han'&&e.detail instanceof Date)hanTay=true;
     if(box.dataset.id!=='mo')return;fill();
     const d=R.parseVN($('mo').value);if(!d||hanTay)return;
-    const [h,m]=R.Q.giaoBai.gioHanMacDinh.split(':').map(Number);const due=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m);
+    const [h,m]=R.Q.giaoBai.gioHan.split(':').map(Number);const due=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,h,m);
     const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}T${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`;
     const hb=document.querySelector('.dp[data-id=han]'),hi=$('han');Object.assign(hb.dataset,{value:iso(due),base:iso(due),min:iso(d)});
-    hi.value=`${R.fmtD(due)} ${R.Q.giaoBai.gioHanMacDinh}`;hi.dataset.min=iso(d);if(hi.getAttribute('aria-invalid'))R.showErr(hi,'');
+    hi.value=`${R.fmtD(due)} ${R.Q.giaoBai.gioHan}`;hi.dataset.min=iso(d);if(hi.getAttribute('aria-invalid'))R.showErr(hi,'');
     setTimeout(()=>{if(!hb.contains(document.activeElement))R.dp(hb)},0)});
   $('tt').addEventListener('input',()=>auto=false);
   window.giaoOk=()=>R.toast(`Đã giao "${$('tt').value}" cho 6 học viên khóa IR221226`,{href:'../C12-bai-tap-da-giao/index.html',linkText:'Xem bài đã giao'});

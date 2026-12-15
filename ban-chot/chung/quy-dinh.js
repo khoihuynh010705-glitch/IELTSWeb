@@ -8,25 +8,35 @@ window.QUY_DINH = {
   // luyện đề (số câu đúng), dịch bài (điểm giáo viên chấm), nghe chép (số câu chép đúng).
   nguongDat: 70,
 
+  // Giao bài: mỗi ngày một bài, mở lúc gioMo, hạn lúc gioHan sáng hôm sau.
+  giaoBai: {
+    gioMo: '06:00',
+    gioHan: '06:00',             // của ngày hôm sau
+    khongGiaoNgayCoBuoiHoc: true // ngày có buổi học online thì không giao bài
+  },
+
   // Đơn xin nộp muộn. Không có đơn xin bỏ bài.
   donNopMuon: {
-    luotMoiThang: 3,      // số đơn mỗi học viên mỗi tháng (tính theo giờ Việt Nam, đặt lại ngày 1)
+    luotMoiThang: 3,      // số đơn mỗi học viên mỗi tháng (giờ Việt Nam, đặt lại ngày 1)
+    chiBaiHomNay: true,   // chỉ xin cho bài của ngày hôm đó, trước khi bài hết hạn
     toiDaNgay: 7,         // hạn mới xa nhất, tính từ hạn hiện tại
-    guiTruocHan: true,    // true: chỉ gửi được khi bài còn hạn. false: gửi được cả khi đã quá hạn
-    tuDuyet: true,        // true: còn lượt là duyệt ngay. false: chờ giáo viên duyệt
+    tuDuyet: true,        // còn lượt là duyệt ngay
+    baoGiaoVien: false,   // false: không báo giáo viên, chỉ ghi vào báo cáo tháng
     lyDoToiThieu: 10      // số ký tự tối thiểu của lý do
   },
 
   // Điểm phạt
   diemPhat: {
     moiBaiQuaHan: 1,      // quá hạn mà chưa đạt và không có đơn
-    baoGiaoVienTu: 3      // từ số điểm này trong tháng, học viên hiện ở mục Cần chú ý của giáo viên
+    emailGiaoVien: true   // gửi email cho giáo viên phụ trách mỗi lần học viên bị điểm phạt
   },
 
-  // Giao bài mỗi ngày
-  giaoBai: {
-    gioHanMacDinh: '23:59', // hạn mặc định: giờ này của ngày mở bài
-    gioMoMacDinh: '08:00'
+  // Báo cáo tháng gửi chủ trung tâm (ghi vào Google Sheet)
+  baoCaoThang: {
+    googleSheet: '',      // đường dẫn Google Sheet của chủ trung tâm, IT điền khi cài đặt
+    ngayGui: 'cuoi-thang',// ngày cuối cùng của tháng
+    gioGui: '23:00',
+    gom: ['diemPhat', 'donNopMuon'] // mỗi học viên: điểm phạt, số đơn nộp muộn đã dùng
   },
 
   // Nghe chép chính tả

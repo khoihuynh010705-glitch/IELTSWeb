@@ -64,18 +64,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem('rise-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('rise-'+k,v)}catch(e){}}};
 
-const Q=window.QUY_DINH||{nguongDat:70,donNopMuon:{luotMoiThang:3,toiDaNgay:7,guiTruocHan:true,tuDuyet:true,lyDoToiThieu:10},diemPhat:{moiBaiQuaHan:1,baoGiaoVienTu:3},giaoBai:{gioHanMacDinh:'23:59',gioMoMacDinh:'08:00'},ngheChep:{goiYMoiLanNghe:10,toiDaLanNghe:50,tuPhatMacDinh:1,tuPhatToiDa:5}};
+const Q=window.QUY_DINH||{nguongDat:70,donNopMuon:{luotMoiThang:3,toiDaNgay:7,chiBaiHomNay:true,tuDuyet:true,baoGiaoVien:false,lyDoToiThieu:10},diemPhat:{moiBaiQuaHan:1,emailGiaoVien:true},giaoBai:{gioMo:'06:00',gioHan:'06:00',khongGiaoNgayCoBuoiHoc:true},ngheChep:{goiYMoiLanNghe:10,toiDaLanNghe:50,tuPhatMacDinh:1,tuPhatToiDa:5}};
 const qv=path=>path.split('.').reduce((o,k)=>o==null?o:o[k],Q);
 const can=n=>Math.ceil(n*Q.nguongDat/100);
 const F={A:'A-sua-chung',B01:'B01-dang-nhap',B02:'B02-tong-quan',B03:'B03-lich-hoc',B05:'B05-bai-tap',B06:'B06-chi-tiet-bai-tap',B07:'B07-luyen-thi',B08:'B08-chi-tiet-de',B09:'B09-phong-thi',B10:'B10-ket-qua-thi',B11:'B11-so-tu-vung',B14:'B14-thong-bao',B15:'B15-gop-y-an-danh',B16:'B16-ho-so',B17:'B17-nghe-chep',
-C01:'C01-tong-quan',C02:'C02-lich-day',C03:'C03-hoc-vien',C04:'C04-chi-tiet-hoc-vien',C05:'C05-khoa-hoc',C06:'C06-hoc-vien-lop',C07:'C07-kho-de',C08:'C08-tao-sua-de',C09:'C09-xem-truoc-de',C10:'C10-ghep-full-test',C11:'C11-giao-bai',C12:'C12-bai-tap-da-giao',C13:'C13-cham-bai-dich',C14:'C14-gia-han',C15:'C15-thong-bao',C16:'C16-ho-so',C17:'C17-soan-nghe-chep'};
+C01:'C01-tong-quan',C02:'C02-lich-day',C03:'C03-hoc-vien',C04:'C04-chi-tiet-hoc-vien',C05:'C05-khoa-hoc',C06:'C06-hoc-vien-lop',C07:'C07-kho-de',C08:'C08-tao-sua-de',C09:'C09-xem-truoc-de',C10:'C10-ghep-full-test',C11:'C11-giao-bai',C12:'C12-bai-tap-da-giao',C13:'C13-cham-bai-dich',C15:'C15-thong-bao',C16:'C16-ho-so',C17:'C17-soan-nghe-chep'};
 const go=(code,hash='')=>{const [c,h]=String(code).split('#');hash=hash||h||'';return `../${F[c]}/index.html${hash?'#'+hash:''}`};
 
 const ROLE={
 hv:{name:'Lê Minh Anh',portal:'Cổng học viên',
   nav:[[null,[['B02','Tổng quan','grid'],['B05','Bài tập','clip',1],['B07','Luyện thi','target'],['B03','Lịch học','cal'],['B11','Sổ từ vựng','book']]]],
   menu:[['B16','Hồ sơ','user'],['B15','Góp ý ẩn danh','msg']],
-  bell:[['B06','Bài tập sắp hết hạn: Reading 01 · Rooftop farming',`Hạn 23:59 16/12. Bạn đang có 4/8 câu, cần ${can(8)}/8 để hoàn thành.`,'Hôm nay, 10:00','clock',1],
+  bell:[['B06','Bài tập sắp hết hạn: Reading 01 · Rooftop farming',`Hạn 06:00 16/12. Bạn đang có 4/8 câu, cần ${can(8)}/8 để hoàn thành.`,'Hôm nay, 10:00','clock',1],
         ['B05#diemphat','Grammar 01 · Tenses đã quá hạn','Bạn bị 1 điểm phạt. Bài vẫn phải làm cho đạt.','Hôm nay, 00:00','alert',1],
         ['B03','Lịch học khóa IR221226','Buổi đầu tiên: Thứ 3, 22/12 lúc 21:00.','Hôm qua, 09:15','cal',0]],
   bellAll:'B14',
@@ -83,17 +83,18 @@ hv:{name:'Lê Minh Anh',portal:'Cổng học viên',
        ['Bài tập',[['B06','Reading 01 · Rooftop farming','clip','Cần làm lại · hạn 16/12'],['B06','Reading 02 · Coral reefs','clip','Chưa làm · hạn 18/12'],['B17','Nghe chép · Campus tour','clip','Chưa làm · hạn 17/12'],['B05','Listening 01 · Campus tour','clip','Sắp mở 19/12']]],
        ['Đề luyện thi',[['B08','Reading 03 · Urban heat islands','target','Độ khó: band 6.5'],['B08','Reading 04 · Sleep and memory','target','Độ khó: band 7.0'],['B08','Reading Full Test 01','target','3 passage · 40 câu']]]]},
 gv:{name:'Trần Thu Hà',portal:'Cổng giảng viên',
-  nav:[['Lớp học',[['C01','Tổng quan','grid'],['C02','Lịch dạy','cal'],['C03','Học viên','users'],['C05','Khóa học','layers'],['C14','Đơn nộp muộn','clock',1]]],
+  nav:[['Lớp học',[['C01','Tổng quan','grid'],['C02','Lịch dạy','cal'],['C03','Học viên','users'],['C05','Khóa học','layers']]],
        ['Đề thi và bài tập',[['C07','Kho đề','library'],['C12','Bài tập đã giao','send'],['C13','Chấm bài dịch','lang',2]]]],
   menu:[['C16','Hồ sơ','user']],
-  bell:[['C14','Lê Minh Anh gửi đơn nộp muộn Reading 01','Đã tự duyệt, hạn mới 23:59 16/12. Đã dùng 1/3 đơn tháng 12.','Hôm qua, 21:10','clock',1],
+  bell:[['C12#ketqua','Đã email: 3 học viên bị điểm phạt','Reading 01 · Rooftop farming quá hạn chưa đạt: Thảo Vy, Gia Huy, Đức Long.','Hôm nay, 06:00','alert',1],
+        ['C04#diemphat','Đã email: Lê Minh Anh bị 1 điểm phạt','Grammar 01 · Tenses (bài ngày 10/12) quá hạn chưa đạt, không có đơn.','11/12, 06:00','alert',0],
         ['C13','2 bản dịch chờ chấm','Reading 01 · Rooftop farming, đoạn B và C.','Hôm nay, 09:40','lang',1],
-        ['C11','Nhắc lên lịch giao bài tuần 21/12 – 27/12/2026','Khóa IR221226 chưa có bài cho tuần sau.','Hôm nay, 08:00','send',1]],
+        ['C11','Còn 4 ngày chưa giao bài: 18/12 – 21/12','Khóa IR221226. Ngày 22/12 có buổi học online nên không giao.','Hôm nay, 06:00','send',1]],
   bellAll:'C15',
-  cmd:[['Trang',[['C01','Tổng quan','grid'],['C02','Lịch dạy','cal'],['C03','Học viên','users'],['C05','Khóa học','layers'],['C14','Đơn nộp muộn','clock'],['C07','Kho đề','library'],['C08','Tạo đề mới','plus'],['C17','Soạn bài nghe chép','plus'],['C10','Ghép Full Test','layers'],['C11','Giao bài tập','send'],['C12','Bài tập đã giao','send'],['C13','Chấm bài dịch','lang'],['C15','Thông báo','bell'],['C16','Hồ sơ','user']]],
+  cmd:[['Trang',[['C01','Tổng quan','grid'],['C02','Lịch dạy','cal'],['C03','Học viên','users'],['C05','Khóa học','layers'],['C07','Kho đề','library'],['C08','Tạo đề mới','plus'],['C17','Soạn bài nghe chép','plus'],['C10','Ghép Full Test','layers'],['C11','Giao bài tập','send'],['C12','Bài tập đã giao','send'],['C13','Chấm bài dịch','lang'],['C15','Thông báo','bell'],['C16','Hồ sơ','user']]],
        ['Học viên',[['C04','Lê Minh Anh','user','IR221226 · 4/8 lượt gần nhất'],['C04','Phạm Quốc Bảo','user','IR221226'],['C04','Nguyễn Thảo Vy','user','IR221226']]],
        ['Đề',[['C08','Reading 01 · Rooftop farming','library','Đã xuất bản · phiên bản 6'],['C08','Reading 03 · Urban heat islands','library','Nháp · phiên bản 2'],['C17','Nghe chép · Campus tour','library','8 câu · 1 phút 12 giây']]],
-       ['Bài tập đã giao',[['C12','Reading 01 · Rooftop farming (12/12)','send','5/6 đã nộp'],['C12','Reading 02 · Coral reefs (15/12)','send','1/6 đã nộp']]]]}
+       ['Bài tập đã giao',[['C12','Reading 01 · Rooftop farming (14/12)','send','5/6 đã nộp'],['C12','Reading 02 · Coral reefs (15/12)','send','1/6 đã nộp']]]]}
 };
 
 const R={ic,esc,go,F,store,Q,qv,can};
@@ -131,10 +132,12 @@ function datePicker(box){
   box.innerHTML=`<div class="inline-inp"><input class="inp" id="${id}" name="${id}" autocomplete="off" inputmode="numeric" placeholder="${time?'dd/mm/yyyy hh:mm':'dd/mm/yyyy'}" value="${text(val)}" ${box.dataset.req?'required':''} data-kind="date"><button type="button" class="btn icon" aria-label="Mở lịch chọn ngày" aria-expanded="false">${ic('cal')}</button></div><div class="dp-pop" hidden role="dialog" aria-label="Chọn ngày"></div>`;
   const inp=$('input',box), btn=$('button',box), pop=$('.dp-pop',box);
   if(min)inp.dataset.min=box.dataset.min; if(max)inp.dataset.max=box.dataset.max;
+  const block=(box.dataset.block||'').split(',').filter(Boolean);if(block.length){inp.dataset.block=box.dataset.block;inp.dataset.blockMsg=box.dataset.blockMsg||'Không chọn được ngày này'}
+  const ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
   const draw=()=>{
     const y=view.getFullYear(),m=view.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
     let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
-    for(let d=1;d<=days;d++){const dt=new Date(y,m,d),sel=val&&dt.toDateString()==val.toDateString(),dis=(min&&dt<new Date(min.getFullYear(),min.getMonth(),min.getDate()))||(max&&dt>max);
+    for(let d=1;d<=days;d++){const dt=new Date(y,m,d),sel=val&&dt.toDateString()==val.toDateString(),dis=(min&&dt<new Date(min.getFullYear(),min.getMonth(),min.getDate()))||(max&&dt>max)||block.includes(ymd(dt));
       cells+=`<button type="button" data-d="${d}" aria-pressed="${!!sel}" ${dis?'disabled':''} class="${dt.toDateString()==new Date(2026,11,15).toDateString()?'today':''}" aria-label="${R.dow(dt)}, ${R.fmtD(dt)}">${d}</button>`}
     const h=val?val.getHours():21, mi=val?val.getMinutes():0;
     pop.innerHTML=`<div class="spread"><button type="button" class="btn icon" data-nav="-1" aria-label="Tháng trước">${ic('chl')}</button><strong>Tháng ${m+1}, ${y}</strong><button type="button" class="btn icon" data-nav="1" aria-label="Tháng sau">${ic('chr')}</button></div>
@@ -170,6 +173,7 @@ function check(el){
   if(el.dataset.min&&el.dataset.kind!=='date'&&v.length<+el.dataset.min)return `Cần ít nhất ${el.dataset.min} ký tự, bạn đã nhập ${v.length}`;
   if(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(v))return 'Email chưa đúng dạng, ví dụ ten@gmail.com';
   if(el.dataset.kind==='date'){const d=parseVN(v);if(!d)return 'Ngày chưa đúng dạng dd/mm/yyyy hh:mm';
+    if(el.dataset.block&&el.dataset.block.split(',').includes(`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`))return el.dataset.blockMsg;
     const mn=parseISO(el.dataset.min),mx=parseISO(el.dataset.max);if(mn&&d<mn)return `Chọn sau ${R.fmt(mn)}`;if(mx&&d>mx)return el.dataset.maxMsg||`Chọn trước ${R.fmt(mx)}`}
   if(el.dataset.rule==='pw'){const miss=PW.filter(([,f])=>!f(v));if(miss.length)return 'Mật khẩu mới còn thiếu: '+miss.map(x=>x[0].toLowerCase()).join(', ')}
   if(el.dataset.match){const o=$(el.dataset.match);if(o&&o.value!==el.value)return el.dataset.matchMsg||'Không khớp'}

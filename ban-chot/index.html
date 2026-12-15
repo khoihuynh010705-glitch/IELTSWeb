@@ -39,7 +39,7 @@ body{display:block}
     </a>
     <a class="portal-c" href="C01-tong-quan/index.html">
       <h2>Cổng giảng viên</h2>
-      <ul><li>Giao bài mỗi ngày, theo dõi ai chưa đạt</li><li>Xem đơn nộp muộn và điểm phạt</li><li>Soạn đề, soạn bài nghe chép, chấm bài dịch</li></ul>
+      <ul><li>Giao bài mỗi ngày, theo dõi ai chưa đạt</li><li>Nhận email khi học viên bị điểm phạt</li><li>Soạn đề, soạn bài nghe chép, chấm bài dịch</li></ul>
       <span class="go">Vào cổng giảng viên</span>
     </a>
   </div>
@@ -47,10 +47,11 @@ body{display:block}
   <section class="card rules-l" aria-labelledby="r-h">
     <h2 id="r-h">Quy định bài tập</h2>
     <ol>
-      <li>Bài tập giao mỗi ngày và bắt buộc. Hạn mặc định <span data-q="giaoBai.gioHanMacDinh">23:59</span> của ngày mở bài, giờ Việt Nam.</li>
+      <li>Ngày nào cũng có một bài, bắt buộc. Bài mở <span data-q="giaoBai.gioMo">06:00</span> và hạn <span data-q="giaoBai.gioHan">06:00</span> sáng hôm sau, giờ Việt Nam. Ngày có buổi học online thì không giao bài.</li>
       <li>Bài hoàn thành khi có một lượt đạt từ <span data-q="nguongDat">70</span>%. Làm bao nhiêu lượt cũng được.</li>
-      <li>Không kịp hạn thì gửi đơn xin nộp muộn trước hạn: <span data-q="donNopMuon.luotMoiThang">3</span> đơn mỗi tháng, duyệt ngay, hạn mới xa nhất <span data-q="donNopMuon.toiDaNgay">7</span> ngày.</li>
-      <li>Không có đơn xin bỏ bài. Quá hạn mà chưa đạt và không có đơn: <span data-q="diemPhat.moiBaiQuaHan">1</span> điểm phạt, bài vẫn phải làm.</li>
+      <li>Không kịp thì gửi đơn xin nộp muộn cho bài của hôm đó, trước hạn: <span data-q="donNopMuon.luotMoiThang">3</span> đơn mỗi tháng, duyệt ngay, hạn mới xa nhất <span data-q="donNopMuon.toiDaNgay">7</span> ngày. Bài đã quá hạn thì không xin được nữa.</li>
+      <li>Không có đơn xin bỏ bài. Quá hạn mà chưa đạt và không có đơn: <span data-q="diemPhat.moiBaiQuaHan">1</span> điểm phạt, bài vẫn phải làm. Giáo viên nhận email mỗi lần có điểm phạt.</li>
+      <li>Ngày cuối tháng, hệ thống gửi điểm phạt và số đơn nộp muộn của từng học viên vào Google Sheet của trung tâm.</li>
     </ol>
   </section>
 

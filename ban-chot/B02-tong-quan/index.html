@@ -21,8 +21,23 @@
 .road .tick{position:absolute;bottom:0;translate:-50% 0;font-size:12px;color:var(--t3)}
 .next .when{font-size:28px;font-weight:600;line-height:1.15}
 .next .t2{color:#c9c7d1}
-.streak{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--t2)}
-.streak .ico{color:#d9480f}
+.streak{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 32px;align-items:center;padding:20px 24px}
+.streak .big-n{display:flex;align-items:center;gap:14px}
+.streak .fl{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff1e8;color:#d9480f}
+.streak .fl .ico{width:30px;height:30px}
+.streak .n{font-size:36px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.streak .n small{font-size:16px;font-weight:500;color:var(--t2);margin-left:4px}
+.streak .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.streak .days li{display:grid;justify-items:center;gap:6px;font-size:12px;color:var(--t3)}
+.streak .days i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--paper);border:2px solid var(--line);font-style:normal}
+.streak .days li.on i{background:#d9480f;border-color:#d9480f;color:#fff}
+.streak .days li.on i .ico{width:16px;height:16px}
+.streak .days li.now{color:var(--t1);font-weight:600}
+.streak .days li.now i{box-shadow:0 0 0 3px #fff,0 0 0 5px #d9480f}
+.streak .st-side{font-size:14px;color:var(--t2);text-align:right}
+.streak .st-side b{color:var(--t1)}
+.today-row{background:var(--mist);margin:0 -24px;padding-left:24px;padding-right:24px}
+@media(max-width:900px){.streak{grid-template-columns:minmax(0,1fr)}.streak .st-side{text-align:left}.streak .days i{width:30px;height:30px}}
 .skill{display:grid;grid-template-columns:90px minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:14px}
 </style>
 </head>
@@ -35,56 +50,62 @@
       <h1>Chào Minh Anh</h1>
       <p class="sub">Khóa IR221226 · Advanced IELTS Listening &amp; Reading · khai giảng Thứ 3, 22/12/2026</p>
     </div>
-    <p class="streak" data-ic="flame"><span><strong>Chuỗi 1 ngày</strong> · 53 phút học trong 7 ngày qua</span></p>
   </div>
+
+  <section class="card streak" aria-labelledby="st-h">
+    <div class="big-n"><span class="fl" data-ic="flame"></span><div><h2 id="st-h" class="sr">Chuỗi ngày học</h2><p class="n">5<small>ngày liên tiếp</small></p><p class="small t2">Kỷ lục của bạn: 9 ngày</p></div></div>
+    <ol class="days" aria-label="7 ngày gần nhất">
+      <li><i aria-hidden="true"></i><span>T4 09</span><span class="sr">không học</span></li>
+      <li><i aria-hidden="true"></i><span>T5 10</span><span class="sr">không học</span></li>
+      <li class="on"><i data-ic="check" data-icc="s" aria-hidden="true"></i><span>T6 11</span><span class="sr">có học</span></li>
+      <li class="on"><i data-ic="check" data-icc="s" aria-hidden="true"></i><span>T7 12</span><span class="sr">có học</span></li>
+      <li class="on"><i data-ic="check" data-icc="s" aria-hidden="true"></i><span>CN 13</span><span class="sr">có học</span></li>
+      <li class="on"><i data-ic="check" data-icc="s" aria-hidden="true"></i><span>T2 14</span><span class="sr">có học</span></li>
+      <li class="on now" aria-current="date"><i data-ic="check" data-icc="s" aria-hidden="true"></i><span>Hôm nay</span><span class="sr">có học</span></li>
+    </ol>
+    <div class="st-side"><p><b>3 giờ 10 phút</b> học trong 7 ngày qua</p><p class="small">Ngày nào có làm bài là giữ được chuỗi.</p></div>
+  </section>
 
   <div class="grid2">
     <section class="card" aria-labelledby="todo-h">
-      <div class="spread"><h2 id="todo-h">Việc cần làm <span class="badge soft" data-hide="empty loading error">4</span></h2><a class="link small" href="../B05-bai-tap/index.html">Xem tất cả bài tập</a></div>
+      <div class="spread"><h2 id="todo-h">Việc cần làm <span class="badge soft" data-hide="empty loading error">3</span></h2><a class="link small" href="../B05-bai-tap/index.html">Xem tất cả bài tập</a></div>
       <p class="small muted" style="margin-top:4px">Bài hoàn thành khi đạt từ <span data-q="nguongDat">70</span>% · còn 2/<span data-q="donNopMuon.luotMoiThang">3</span> đơn nộp muộn tháng 12</p>
 
       <div class="list task" data-show="ready">
+        <div class="item today-row">
+          <div>
+            <div class="row tight"><span class="chip ink">Bài hôm nay</span><span class="title"><a href="../B17-nghe-chep/index.html">Nghe chép · Campus tour</a></span></div>
+            <div class="meta"><span class="due" data-ic="clock" data-icc="s"> Hạn 06:00 16/12 · còn 13 giờ</span><span>8 câu · cần chép đúng <span data-can="8">6/8</span></span><a class="link" href="../B05-bai-tap/index.html#giahan">Không kịp? Xin nộp muộn</a></div>
+          </div>
+          <a class="btn" href="../B17-nghe-chep/index.html">Làm bài</a>
+        </div>
+        <div class="item">
+          <div>
+            <div class="row tight"><span class="chip warn"><span class="dot"></span>Đang nộp muộn</span><span class="title"><a href="../B06-chi-tiet-bai-tap/index.html">Reading 01 · Rooftop farming</a></span></div>
+            <div class="meta"><span class="due" data-ic="clock" data-icc="s"> Hạn mới 06:00 16/12 · còn 13 giờ</span><span>Tốt nhất 4/8 câu · cần <span data-can="8">6/8</span></span><span>Đã làm 6 lượt</span></div>
+          </div>
+          <a class="btn sec" href="../B09-phong-thi/index.html">Làm lại</a>
+        </div>
         <div class="item">
           <div>
             <div class="row tight"><span class="chip err"><span class="dot"></span>Quá hạn, vẫn phải làm</span><span class="title"><a href="../B06-chi-tiet-bai-tap/index.html#hethan">Grammar 01 · Tenses</a></span></div>
-            <div class="meta"><span class="due">Hết hạn 23:59 10/12 · +<span data-q="diemPhat.moiBaiQuaHan">1</span> điểm phạt</span><span>Tốt nhất 5/10 câu · cần <span data-can="10">7/10</span></span></div>
+            <div class="meta"><span class="due">Hết hạn 06:00 11/12 · +<span data-q="diemPhat.moiBaiQuaHan">1</span> điểm phạt</span><span>Tốt nhất 5/10 câu · cần <span data-can="10">7/10</span></span></div>
           </div>
-          <a class="btn" href="../B09-phong-thi/index.html">Làm lại</a>
+          <a class="btn sec" href="../B09-phong-thi/index.html">Làm lại</a>
         </div>
         <div class="item">
           <div>
-            <div class="row tight"><span class="chip err"><span class="dot"></span>Cần làm lại</span><span class="title"><a href="../B06-chi-tiet-bai-tap/index.html">Reading 01 · Rooftop farming</a></span></div>
-            <div class="meta"><span class="due" data-ic="clock" data-icc="s"> Hạn 23:59 16/12 · còn 1 ngày</span><span>Tốt nhất 4/8 câu · cần <span data-can="8">6/8</span> (≥ <span data-q="nguongDat">70</span>%)</span><span>Đã làm 6 lượt</span></div>
+            <div class="row tight"><span class="chip">Sắp mở</span><span class="title">Reading 02 · Coral reefs</span></div>
+            <div class="meta"><span>Mở 06:00 16/12 · hạn 06:00 17/12</span></div>
           </div>
-          <a class="btn" href="../B09-phong-thi/index.html">Làm lại</a>
-        </div>
-        <div class="item">
-          <div>
-            <div class="row tight"><span class="chip info"><span class="dot"></span>Chưa làm</span><span class="title"><a href="../B17-nghe-chep/index.html">Nghe chép · Campus tour</a></span></div>
-            <div class="meta"><span>Nghe chép chính tả</span><span data-ic="clock" data-icc="s"> Hạn 23:59 17/12 · còn 2 ngày</span><span>8 câu</span></div>
-          </div>
-          <a class="btn sec" href="../B17-nghe-chep/index.html">Làm bài</a>
-        </div>
-        <div class="item">
-          <div>
-            <div class="row tight"><span class="chip info"><span class="dot"></span>Chưa làm</span><span class="title"><a href="../B06-chi-tiet-bai-tap/index.html">Reading 02 · Coral reefs</a></span></div>
-            <div class="meta"><span data-ic="clock" data-icc="s"> Hạn 23:59 18/12 · còn 3 ngày</span><span>1 passage · 8 câu · 20 phút</span></div>
-          </div>
-          <a class="btn sec" href="../B09-phong-thi/index.html">Làm bài</a>
-        </div>
-        <div class="item">
-          <div>
-            <div class="row tight"><span class="chip">Sắp mở</span><span class="title">Listening 01 · Campus tour</span></div>
-            <div class="meta"><span>Mở lúc 08:00 19/12 · hạn 23:59 21/12</span></div>
-          </div>
-          <span class="small muted">Mở sau 3 ngày</span>
+          <span class="small muted">Mở sáng mai</span>
         </div>
       </div>
 
       <div class="empty" data-show="empty" hidden>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
         <h3>Bạn đã làm xong mọi bài được giao</h3>
-        <p>Bài tiếp theo, Listening 01 · Campus tour, mở lúc 08:00 19/12.</p>
+        <p>Bài tiếp theo, Reading 02 · Coral reefs, mở lúc 06:00 16/12.</p>
         <a class="btn sec" href="../B07-luyen-thi/index.html">Luyện thêm một đề</a>
       </div>
 
