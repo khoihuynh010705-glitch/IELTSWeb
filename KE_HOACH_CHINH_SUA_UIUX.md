@@ -22,7 +22,7 @@ Ngày xem: 15/12/2026 · Khung hình 1440×900 · Tài khoản: 1 học viên (D
 |---|---|---|---|
 | 1 | **Đúng 0/1 câu (0%) mà vẫn hiện "Band quy đổi tham khảo 5.0"** | HV · Kết quả thi `/student/exam/.../result` | Sửa bảng quy đổi: 0 câu đúng thì không ra 5.0. Nếu bài quá ngắn (1 câu, 1 passage) để quy ra band thì ẩn ô band và ghi "Chưa đủ câu để quy đổi band". |
 | 2 | **Giáo viên không giao được bài.** Trang Giao bài báo "Chưa có khóa học nào đang hoạt động" (đã chọn 0/0), trong khi khóa IR221226 đã có học viên và đã có bài giao. Tổng quan GV cũng hiện "Khóa học hoạt động 0" và "Bài tập đã giao gần đây (0)". Thông báo lại ghi khóa đã "chuyển sang trạng thái hoạt động". | GV · Giao bài, Tổng quan, Khóa học | Cho phép giao bài cho khóa ở trạng thái "Sắp mở", hoặc tự chuyển trạng thái theo ngày khai giảng. Khi không có khóa để chọn, giải thích lý do và đặt link đến khóa học liên quan. Tổng quan đếm theo cùng một quy tắc. |
-| 3 | **Band mục tiêu mỗi nơi một số:** Tổng quan HV ghi 6.0, Hồ sơ HV ghi 7.0, khóa học ghi 5 → 6, thẻ đề ghi "Mục tiêu 6.5". GV xem học viên thì band là "Chưa cập nhật". | HV · Tổng quan, Hồ sơ, Luyện thi; GV · Khóa học | Chọn một nguồn dữ liệu duy nhất cho band đầu vào và band mục tiêu, các trang khác đọc từ đó. "Mục tiêu 6.5" trên thẻ đề nên đổi thành "Độ khó: band 6.5". |
+| 3 | **Band mục tiêu mỗi nơi một số:** Tổng quan HV ghi 6.0, Hồ sơ HV ghi 7.0, khóa học ghi 5 → 6, thẻ đề ghi "Mục tiêu 6.5". GV xem học viên thì band là "Chưa cập nhật". | HV · Tổng quan, Hồ sơ, Luyện thi; GV · Khóa học | **Đã chốt: lấy theo khóa học.** Band đầu vào và band mục tiêu lấy từ "Band xuất phát" và "Band mục tiêu" của khóa đang học (IR221226: 5 → 6). Tổng quan HV, Hồ sơ HV và trang học viên của GV đều đọc từ đó. Ô "Mục tiêu IELTS Band" trong hồ sơ HV đổi thành dữ liệu chỉ xem, ghi rõ nguồn: "Theo khóa Advanced IELTS Listening & Reading". Nếu học viên học nhiều khóa cùng lúc thì lấy khóa đang học có ngày khai giảng gần nhất, và ghi tên khóa cạnh con số. Trên thẻ đề, đổi "Mục tiêu 6.5" thành "Độ khó: band 6.5" để khỏi lẫn với mục tiêu của học viên. |
 | 4 | **Lời chào "Chào 1,"**: tên "Demo 1" bị cắt lấy chữ cuối | HV · Tổng quan | Chỉ lấy tên gọi khi tên có từ hai chữ trở lên và chữ cuối không phải số. Nếu không thì dùng nguyên tên. |
 | 5 | **`/teacher` trả về trang 404**, kể cả khi vào bằng link đăng nhập `?next=/teacher` | GV | Chuyển `/teacher` sang `/teacher/dashboard`, `/student` sang `/student/dashboard`. Trang 404 cần có tiếng Việt và nút về trang chủ. |
 | 6 | **Ngày giờ hiện dạng máy:** "trước 2026-12-13T06:00:00+07:00", "đến 2026-12-16T10:23:00+07:00", "(2026-12-15 – 2026-12-21)" | HV · Thông báo; GV · Thông báo | Định dạng mọi ngày giờ trong thông báo thành `06:00 13/12/2026`. |
@@ -33,7 +33,7 @@ Ngày xem: 15/12/2026 · Khung hình 1440×900 · Tài khoản: 1 học viên (D
 **Tiêu chí nghiệm thu đợt 1**
 1. Học viên nộp bài 0 câu đúng thì trang kết quả không hiện band 5.0.
 2. Giáo viên có khóa "Sắp mở" thì giao bài được. Nếu bị chặn, màn hình nói rõ vì sao và có nút đi tới khóa học.
-3. Band mục tiêu giống nhau ở Tổng quan, Hồ sơ HV và trang học viên của GV.
+3. Khi GV đổi band mục tiêu của khóa từ 6 sang 6.5, Tổng quan HV, Hồ sơ HV và trang học viên của GV đều hiện 6.5, kèm tên khóa.
 4. Vào `/teacher` hay `/student` khi đã đăng nhập đều tới đúng trang tổng quan.
 5. Không thông báo nào chứa chuỗi kiểu `T06:00:00+07:00` hoặc mã ID 24 ký tự.
 
@@ -97,6 +97,6 @@ Ngày xem: 15/12/2026 · Khung hình 1440×900 · Tài khoản: 1 học viên (D
 ---
 
 ## Cần bạn quyết định
-1. **Band mục tiêu:** lấy theo hồ sơ học viên hay theo khóa học? Mục 3 của đợt 1 phụ thuộc vào câu này.
+1. ~~**Band mục tiêu:** lấy theo hồ sơ học viên hay theo khóa học?~~ **Đã chốt 15/12/2026: theo khóa học** (xem mục 3 của đợt 1).
 2. **Trạng thái khóa học:** để giáo viên tự chọn hay tự chuyển theo ngày khai giảng và kết thúc? Mục 2 của đợt 1 phụ thuộc vào câu này.
 3. **Chỗ bạn chưa hài lòng:** nếu khác với danh sách trên thì cho tôi biết để xếp lại thứ tự ưu tiên.
