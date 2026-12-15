@@ -113,7 +113,7 @@
         <h2 style="font-size:16px">Từ bạn hay chép sai</h2>
         <table style="margin-top:8px" id="vw"><thead><tr><th style="width:48px"><span class="sr">Chọn</span></th><th>Từ đúng</th><th>Bạn đã gõ</th><th>Câu</th></tr></thead>
         <tbody><tr><td><input type="checkbox" checked id="vw0" value="science"></td><td><label for="vw0"><strong>science</strong></label></td><td class="strike">signs</td><td>3</td></tr><tr><td><input type="checkbox" checked id="vw1" value="lectures"></td><td><label for="vw1"><strong>lectures</strong></label></td><td class="strike">lecture</td><td>3</td></tr><tr><td><input type="checkbox" checked id="vw2" value="timetable"></td><td><label for="vw2"><strong>timetable</strong></label></td><td class="strike">time table</td><td>4</td></tr><tr><td><input type="checkbox" checked id="vw3" value="entrance"></td><td><label for="vw3"><strong>entrance</strong></label></td><td class="strike">entrants</td><td>7</td></tr></tbody></table>
-        <p class="row" style="margin-top:12px"><button class="btn sec s" type="button" id="vw-send"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span id="vw-t">Xuất 4 từ đã chọn qua email</span></button><span class="small muted">Email gửi tới địa chỉ tài khoản của bạn, chỉ gồm các từ đã tích.</span></p>
+        <p class="row" style="margin-top:12px"><button class="btn sec s" type="button" id="vw-send"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span id="vw-t">Thêm 4 từ vào Sổ từ vựng</span></button><a class="link small" href="../B11-so-tu-vung/index.html">Mở Sổ từ vựng</a></p>
       </div>
     </section>
   </main>
@@ -143,7 +143,7 @@
 ["Phím tắt","Mỗi thao tác một phím: Ctrl (nhấn rồi thả) nghe lại, Tab gợi ý 1 từ, Alt + N bỏ qua, Enter kiểm tra / sang câu. Shift + Tab để rời ô gõ (vì Tab đã dùng cho gợi ý)."],
 ["Gợi ý","Cứ 10 lần nghe chưa đúng thì tự mở 1 từ tiếp theo (từ đầu tiên đang sai hoặc thiếu). Vẫn có nút gợi ý bấm tay. Mọi gợi ý được ghi vào kết quả."],
 ["Chưa hoàn thành","Bỏ qua câu, hoặc nghe tới lần thứ 50 mà chưa chép đúng: câu tự đánh dấu Chưa hoàn thành ngay, không có lần kiểm tra thêm, 0 điểm, hiện lời đúng. Cuối bài có nút làm lại các câu này (lượt nghe tính lại từ 0). Bỏ qua không hỏi xác nhận, thông báo có Hoàn tác."],
-["Kết quả","Đạt khi hoàn thành ≥ 80% số câu, dưới mức này bài ghi Chưa hoàn thành (chủ dự án chốt). Số câu hoàn thành, bảng từng câu (lần nghe, gợi ý), từ hay sai (tích chọn rồi xuất qua email, thay cho sổ từ vựng đã bỏ). Giờ nộp theo giờ Việt Nam (A-1)."],
+["Kết quả","Đạt khi hoàn thành ≥ 80% số câu, dưới mức này bài ghi Chưa hoàn thành (chủ dự án chốt). Số câu hoàn thành, bảng từng câu (lần nghe, gợi ý), từ hay sai (tích chọn rồi thêm vào Sổ từ vựng B11). Giờ nộp theo giờ Việt Nam (A-1)."],
 ["A-8","Thoát và nộp sớm có hộp xác nhận vì có hệ quả (hạn nộp, câu chưa làm tính 0 điểm)."]],
 "skipped":[["Audio","Mockup dùng giọng đọc tiếng Anh có sẵn của trình duyệt. Website thật phát file audio giáo viên tải lên, cắt theo mốc giờ từng câu (xem C17)."],
 
@@ -296,8 +296,8 @@ window.pageInit=R=>{
     if(id==='ket-qua')drawResult();
   };
   const vw=()=>[...document.querySelectorAll('#vw input:checked')].map(i=>i.value);
-  $('vw').onchange=()=>{const n=vw().length;$('vw-t').textContent=n?`Xuất ${n} từ đã chọn qua email`:'Tích ít nhất 1 từ để xuất';$('vw-send').disabled=!n};
-  $('vw-send').onclick=()=>{const n=vw().length;R.toast(`Đã gửi ${n} từ tới email tài khoản của bạn.`)};
+  $('vw').onchange=()=>{const n=vw().length;$('vw-t').textContent=n?`Thêm ${n} từ vào Sổ từ vựng`:'Tích ít nhất 1 từ để thêm';$('vw-send').disabled=!n};
+  $('vw-send').onclick=()=>{const n=vw().length;R.toast(`Đã thêm ${n} từ vào Sổ từ vựng (bài nguồn: Nghe chép · Campus tour)`,{href:'../B11-so-tu-vung/index.html',linkText:'Mở sổ'})};
   base();draw();drawResult();
 };
 </script>

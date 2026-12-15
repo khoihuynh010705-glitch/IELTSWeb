@@ -5,17 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>B11 Sổ từ vựng · Mockup RISE IELTS</title>
 <link rel="stylesheet" href="../_chung/rise.css">
+<script src="../_chung/logo.js"></script>
+<style>.sheet{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.sheet .ico.l{width:32px;height:32px;color:var(--pass)}</style>
 </head>
-<body style="display:grid;place-items:center;min-height:100vh;padding:24px">
-<main class="card stack" style="max-width:600px">
-<h1 style="font-size:24px">B11 Sổ từ vựng: đã bỏ</h1>
-<p>Chủ dự án chốt ngày 15/12/2026: bỏ trang Sổ từ vựng và mục "Sổ từ vựng" trên menu học viên (menu còn 4 mục). Thay bằng tính năng gọn hơn:</p>
-<ol style="padding-left:20px;line-height:1.7">
-<li>Học viên tích chọn từ: bôi đen từ trong chế độ đọc (B09) rồi bấm "Chọn từ này", hoặc tích ở bảng "Từ bạn hay chép sai" trong kết quả nghe chép (B17).</li>
-<li>Từ đã chọn được lưu lại trong danh sách "Từ đã chọn", bỏ được từng từ.</li>
-<li>Bấm "Xuất qua email": hệ thống gửi email tới địa chỉ tài khoản học viên, <strong>chỉ gồm danh sách các từ</strong>. Gửi xong danh sách được làm trống.</li>
-</ol>
-<p><a class="btn" href="../B09-phong-thi/index.html#doc">Xem chế độ đọc</a> <a class="link" href="../index.html" style="margin-left:12px">Về mục lục</a></p>
+<body data-role="hv" data-nav="B11">
+<main class="main" id="main" tabindex="-1">
+<div class="wrap" style="max-width:900px">
+  <div class="head">
+    <div><h1>Sổ từ vựng</h1><p class="sub">Từ bạn thêm khi đọc bài hoặc làm bài. Bấm Xuất để chép sang Google Sheet của bạn; các từ đã xuất được xóa khỏi sổ.</p></div>
+    <button class="btn" type="button" id="exp" data-open="dlg-exp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span id="exp-t">Xuất 5 từ ra Google Sheet</span></button>
+  </div>
+
+  <section class="card sheet" aria-label="Google Sheet của bạn">
+    <svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 8h8M8 12h8M8 16h8M12 8v10"/></svg>
+    <div class="grow" id="sh-info"></div>
+    <button class="btn sec s" type="button" id="sh-open">Mở Google Sheet</button>
+  </section>
+
+  <section class="card" aria-labelledby="kh-h" id="kho">
+    <div class="spread"><h2 id="kh-h" style="font-size:17px">Từ đang trong sổ <span class="badge soft" id="kh-n">5</span></h2><span class="small muted">Sắp xếp: mới thêm trước</span></div>
+    <table style="margin-top:8px"><thead><tr><th>Từ</th><th>Bài nguồn</th><th>Ngày thêm</th><th style="width:56px"><span class="sr">Xóa</span></th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+
+  <section class="card" id="empty" hidden><div class="empty"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><h3 id="em-h">Sổ đang trống</h3>
+    <p id="em-p" style="max-width:460px">Trong phòng thi hoặc chế độ đọc, bôi đen một từ rồi bấm <strong>Sổ từ vựng</strong>. Ở kết quả nghe chép, tích các từ hay sai rồi bấm Thêm vào sổ.</p>
+    <a class="btn sec" href="../B09-phong-thi/index.html#doc">Mở một bài đọc</a></div></section>
+</div>
 </main>
+
+<dialog id="dlg-exp" data-state="xac-nhan" aria-labelledby="ex-h">
+  <div class="dlg"><h2 id="ex-h">Xuất <span class="xn">5</span> từ ra Google Sheet?</h2>
+  <p id="ex-p">Các từ được thêm xuống cuối Google Sheet "Từ vựng · Lê Minh Anh" (cột Từ, Bài nguồn, Ngày), rồi <strong>bị xóa khỏi sổ</strong>. Bạn nhận một email báo sheet đã được cập nhật.</p>
+  <div class="acts"><button class="btn ghost" type="button" data-close>Hủy</button><button class="btn" type="button" id="ex-go">Xuất <span class="xn">5</span> từ</button></div></div>
+</dialog>
+
+<script type="application/json" id="mock">{"code":"B11","name":"Sổ từ vựng (kho từ, xuất Google Sheet)","states":[["ready","Có 5 từ"],["xac-nhan","Hộp xác nhận xuất"],["da-xuat","Vừa xuất xong"],["lan-dau","Chưa có Google Sheet"],["trong","Sổ trống"]],
+"applied":[["Chủ dự án chốt 15/12/2026","Sổ từ vựng chỉ là kho chứa từ học viên thêm, cộng nút Xuất. Bỏ thẻ số liệu, \"Cần ôn tập\", \"Đã thuộc\", ô tìm, bộ lọc, cột nghĩa và ghi chú (HV-TV-1 đến 4 không còn áp dụng)."],
+["Thêm từ","Bôi đen từ trong phòng thi hoặc chế độ đọc, bấm \"Sổ từ vựng\" (B09). Ở kết quả nghe chép, tích từ rồi bấm thêm (B17)."],
+["Xuất","Thêm các từ xuống cuối một Google Sheet riêng của học viên (cột Từ, Bài nguồn, Ngày), rồi xóa các từ đó khỏi sổ. Mỗi lần xuất gửi email báo sheet đã được cập nhật."],
+["A-8","Xuất có hộp xác nhận vì các từ bị xóa khỏi sổ. Xóa một từ thì làm ngay, toast có Hoàn tác (A-7)."],
+["Lần đầu","Chưa có sheet thì lần xuất đầu tạo sheet, chia sẻ tới email tài khoản và gửi link qua email."],
+["Trống","Sổ trống chỉ hiện hướng dẫn cách thêm từ và nút mở một bài đọc."]],
+"skipped":[["Google","IT cần chọn cách tạo sheet (tài khoản Google của trung tâm tạo rồi chia sẻ cho email học viên, hoặc học viên đăng nhập Google) và mẫu email thông báo."]]}</script>
+<script>
+window.pageInit=R=>{
+  const $=id=>document.getElementById(id);
+  const D0=[['sustainable','Reading 01 · Rooftop farming','15/12/2026'],['hydroponic','Reading 01 · Rooftop farming','15/12/2026'],['modest','Reading 01 · Rooftop farming','15/12/2026'],['timetable','Nghe chép · Campus tour','14/12/2026'],['entrance','Nghe chép · Campus tour','14/12/2026']];
+  let W=[],sheet=true,last='16:40 14/12/2026',total=12;
+  function draw(){
+    const n=W.length;$('kh-n').textContent=n;$('kho').hidden=!n;$('empty').hidden=!!n;
+    $('rows').innerHTML=W.map((w,i)=>`<tr><td><strong>${R.esc(w[0])}</strong></td><td>${R.esc(w[1])}</td><td>${w[2]}</td><td><button class="btn icon s" type="button" data-rm="${i}" aria-label="Xóa ${R.esc(w[0])} khỏi sổ"><svg class="ico s" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></td></tr>`).join('');
+    $('exp-t').textContent=n?`Xuất ${n} từ ra Google Sheet`:'Chưa có từ để xuất';$('exp').disabled=!n;
+    document.querySelectorAll('.xn').forEach(x=>x.textContent=n);
+    $('sh-info').innerHTML=sheet?`<strong>Từ vựng · Lê Minh Anh</strong><div class="small muted">${total} từ · cập nhật lần cuối ${last} · chia sẻ tới email tài khoản của bạn</div>`:'<strong>Chưa có Google Sheet</strong><div class="small muted">Lần xuất đầu tiên sẽ tạo sheet "Từ vựng · Lê Minh Anh", chia sẻ tới email tài khoản và gửi link cho bạn.</div>';
+    $('sh-open').hidden=!sheet;
+    $('ex-p').innerHTML=sheet?'Các từ được thêm xuống cuối Google Sheet "Từ vựng · Lê Minh Anh" (cột Từ, Bài nguồn, Ngày), rồi <strong>bị xóa khỏi sổ</strong>. Bạn nhận một email báo sheet đã được cập nhật.':'Hệ thống tạo Google Sheet "Từ vựng · Lê Minh Anh" (cột Từ, Bài nguồn, Ngày), chia sẻ tới email tài khoản của bạn, rồi các từ <strong>bị xóa khỏi sổ</strong>. Link sheet được gửi qua email.';
+  }
+  $('rows').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const i=+b.dataset.rm,w=W[i];W.splice(i,1);draw();R.toast(`Đã xóa "${w[0]}" khỏi sổ`,{undo:()=>{W.splice(i,0,w);draw()},undoMsg:`Đã khôi phục "${w[0]}"`})};
+  function exportNow(){const n=W.length,first=!sheet;total+=n;sheet=true;last='16:45 15/12/2026';W=[];draw();
+    $('em-h').textContent=`Đã xuất ${n} từ ra Google Sheet`;$('em-p').textContent=first?'Đã tạo sheet "Từ vựng · Lê Minh Anh" và gửi link tới email tài khoản của bạn. Sổ đã được làm trống.':'Các từ đã được thêm xuống cuối sheet và một email thông báo đã gửi tới bạn. Sổ đã được làm trống.';
+    R.toast(first?`Đã tạo Google Sheet và xuất ${n} từ. Link đã gửi qua email.`:`Đã xuất ${n} từ ra Google Sheet. Email thông báo đã gửi.`)}
+  $('ex-go').onclick=()=>{$('dlg-exp').close();exportNow()};
+  $('sh-open').onclick=()=>R.toast('Mockup: website thật mở Google Sheet của bạn ở tab mới.',{icon:'info'});
+  let prev='';window.onMockState=id=>{const from=prev;prev=id;if(id==='xac-nhan'||(id==='ready'&&from==='xac-nhan'))return;W=D0.map(x=>[...x]);sheet=id!=='lan-dau';total=12;last='16:40 14/12/2026';$('em-h').textContent='Sổ đang trống';$('em-p').innerHTML='Trong phòng thi hoặc chế độ đọc, bôi đen một từ rồi bấm <strong>Sổ từ vựng</strong>. Ở kết quả nghe chép, tích các từ hay sai rồi bấm Thêm vào sổ.';
+    if(id==='trong')W=[];draw();if(id==='da-xuat')exportNow()};
+  window.onMockState('ready');
+};
+</script>
+<script src="../_chung/rise.js"></script>
 </body>
 </html>

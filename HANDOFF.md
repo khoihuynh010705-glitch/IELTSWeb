@@ -1,8 +1,8 @@
 # HANDOFF — Đánh giá UI/UX website RISE IELTS
 
-Cập nhật: 15/12/2026 (lần 5: xong Nghe chép mục 10, bỏ Sổ từ vựng mục 11) · Nhánh: `claude/blissful-wright-3yni6u` (nối tiếp `claude/exciting-bell-7du7m6`; repo `khoihuynh010705-glitch/IELTSWeb`)
+Cập nhật: 15/12/2026 (lần 6, cuối phiên: xong Nghe chép mục 10, làm lại Sổ từ vựng mục 11) · Nhánh: `claude/blissful-wright-3yni6u` (nối tiếp `claude/exciting-bell-7du7m6`; repo `khoihuynh010705-glitch/IELTSWeb`)
 
-> Phiên mới: mục 10 (Nghe chép) **đã làm xong**, chờ chủ dự án xem. Đọc file này, rồi `README.md` (mục lục và bảng phân công), rồi `docs/BOI_CANH.md`. Không cần đánh giá lại từ đầu.
+> **Phiên mới đọc trước:** mục 12 (tóm tắt phiên lần 5–6 và việc tiếp theo). Mục 10 (Nghe chép) và mục 11 (Sổ từ vựng) đã làm xong và đã chốt hết, chờ chủ dự án xem mockup. Sau đó đọc `README.md` (mục lục, bảng phân công) và `docs/BOI_CANH.md`. Không cần đánh giá lại từ đầu.
 
 ## 1. Bối cảnh
 - **Website:** https://riseielts.com, hệ thống học IELTS có 2 vai:
@@ -54,9 +54,10 @@ Cập nhật: 15/12/2026 (lần 5: xong Nghe chép mục 10, bỏ Sổ từ vự
    - Chờ phê duyệt (quản trị viên duyệt tay) → Sắp khai giảng → Đang hoạt động (từ 00:00 ngày khai giảng) → Đã kết thúc.
    - Trang Giao bài cho chọn cả khóa "Sắp khai giảng" và "Đang hoạt động".
 3. **Đề "Huhu (v3) (v5) (v6)" (mã `6b20b716eec531b98e80d4b9`) để nguyên.** Đề này bị xuất bản ngoài ý muốn trong lúc kiểm tra và hiện đang ở phiên bản v7, học viên thấy được. Không xóa. Gỡ xuất bản khi website có nút "Gỡ xuất bản" (`GV-KD-5`).
-4. **Kế hoạch đã duyệt hướng rút gọn.** Menu học viên từ 11 mục còn 5, sau đó còn 4 khi bỏ Sổ từ vựng (quyết định 5). Tổng quan học viên từ 9 khối còn 3. Chi tiết ở báo cáo, mục 5–6.
+4. **Kế hoạch đã duyệt hướng rút gọn.** Menu học viên từ 11 mục còn 5 (Tổng quan, Bài tập, Luyện thi, Lịch học, Sổ từ vựng). Tổng quan học viên từ 9 khối còn 3. Chi tiết ở báo cáo, mục 5–6.
 
-5. **Bỏ Sổ từ vựng (15/12/2026).** Bỏ trang B11 và mục menu. Học viên tích chọn từ, bấm xuất thì hệ thống gửi email chỉ gồm các từ đó. Chi tiết mục 11.
+5. **Nghe chép (B17, C17):** câu đúng 100% mới qua; Enter kiểm tra rồi Enter sang câu và tự phát; gợi ý 1 từ mỗi 10 lần nghe; Chưa hoàn thành khi bỏ qua hoặc nghe tới lần 50; bài đạt khi hoàn thành ≥ 80% số câu. Chi tiết mục 10.
+6. **Sổ từ vựng làm lại gọn (B11):** bôi đen chữ hiện Highlight · Note · Sổ từ vựng (phòng thi và chế độ đọc); sổ là kho từ; Xuất thì thêm vào Google Sheet cố định của học viên (cột Từ, Bài nguồn, Ngày), xóa từ khỏi sổ, gửi email báo sheet đã cập nhật. Chi tiết mục 11.
 
 ## 5. Dữ liệu thật đã thay đổi trong lúc kiểm tra
 - **Học viên Demo 1:**
@@ -95,7 +96,7 @@ Cập nhật: 15/12/2026 (lần 5: xong Nghe chép mục 10, bỏ Sổ từ vự
 - Làm đủ 33 trang (A, B01–B16, C01–C16).
 - Giữ giao diện hiện tại: màu tím, menu đen, góc cắt, phông Be Vietnam Pro. Đổi nhận diện để vòng 3.
 - Khi file nhiệm vụ và báo cáo lệch nhau thì **theo báo cáo**:
-  - menu học viên còn 5 mục (nay còn 4, xem mục 11);
+  - menu học viên còn 5 mục;
   - Gia hạn và Điểm phạt gộp vào Bài tập;
   - bỏ trang Khóa học học viên;
   - bỏ 4 thẻ số liệu ở Tổng quan học viên.
@@ -184,19 +185,34 @@ Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng 
 - **Hết 50 lần nghe:** chỉ tính theo số lần nghe. Nghe tới lần thứ 50 mà câu chưa đúng thì câu chuyển Chưa hoàn thành ngay, không cho kiểm tra thêm lần cuối.
 - Đã duyệt nốt 2 mặc định: bỏ qua câu không hỏi xác nhận (có Hoàn tác); làm lại câu thì lượt nghe tính lại từ 0. **Nghe chép không còn điểm nào chờ duyệt.**
 
-## 11. Bỏ Sổ từ vựng, thay bằng chọn từ rồi xuất email (15/12/2026)
-**Chủ dự án yêu cầu:** loại bỏ Sổ từ vựng. Tính năng thật chỉ cần: học viên tích vào từ, hệ thống lưu các từ đó; học viên nhấn Xuất thì gửi qua email của học viên, email chỉ hiển thị các từ đó.
+## 11. Sổ từ vựng: Highlight · Note · kho từ · xuất Google Sheet (15/12/2026, đã chốt, đã làm)
+**Diễn biến:** chủ dự án yêu cầu bỏ Sổ từ vựng (thay bằng chọn từ rồi gửi email). Agent làm xong thì chủ dự án đổi ý, chốt bản cuối dưới đây. Bản "gửi email danh sách từ" **không còn dùng**.
+
+**Yêu cầu chốt cuối (lời chủ dự án và câu trả lời khi được hỏi):**
+- Học viên bôi đen chữ thì hiện **Highlight**, **Note**, **Sổ từ vựng**. Dùng ở **cả phòng thi và chế độ đọc**.
+- Highlight: chữ được tô. Note: ghi chú **như giao diện thi IELTS**. Sổ từ vựng: từ được lưu vào kho.
+- Kho là **trang riêng trên menu** (menu học viên 5 mục). Học viên nhấn Xuất thì từ được gửi sang **Google Sheet** và **bị xóa khỏi kho**.
+- Google Sheet: **một sheet cố định cho mỗi học viên**, mỗi lần xuất thêm xuống cuối; **mỗi lần xuất gửi email báo sheet đã được cập nhật**. Cột: **Từ, Bài nguồn, Ngày**.
 
 **Đã làm:**
-- Menu học viên còn 4 mục (bỏ Sổ từ vựng trong `mockups/_chung/rise.js`); bỏ nhóm "Từ vựng" trong ô tìm nhanh Ctrl K.
-- `mockups/B11-so-tu-vung/` thành trang giải thích "đã bỏ"; mục lục ghi "Đã bỏ".
-- B09 chế độ đọc: menu bôi đen có "Chọn từ này" (chỉ ở chế độ đọc); khung phải "Từ đã chọn" (chỉ hiện từ, bỏ từng từ, bỏ chọn hết) và nút "Xuất n từ qua email". C09 đổi chữ theo.
-- B17 kết quả: bảng "Từ bạn hay chép sai" có ô tích, nút "Xuất các từ đã chọn qua email".
-- Sửa chữ liên quan ở B02, B08, A, C04, mục lục; file nhiệm vụ B11 (HV-TV-5 đến 7), B17; ghi chú trong kế hoạch, báo cáo, README.
+- `mockups/B11-so-tu-vung/` dựng mới: bảng kho (Từ · Bài nguồn · Ngày thêm, xóa từng từ có Hoàn tác), khung "Google Sheet của bạn", nút Xuất có hộp xác nhận. Trạng thái: có 5 từ, hộp xác nhận, vừa xuất xong, chưa có Google Sheet (lần đầu), sổ trống.
+- `mockups/B09-phong-thi/` (và `C09-xem-truoc-de/` dùng chung): menu bôi đen Highlight · Note · Sổ từ vựng · Bỏ highlight; ô note (Lưu, Đóng, Xóa; bấm lại chữ để sửa); thanh công cụ đếm "Sổ từ vựng · n từ"; chế độ đọc có khung "Thêm vào sổ trong bài này", "Note trong bài", nút mở sổ.
+- `mockups/B17-nghe-chep/` kết quả: tích từ hay sai, "Thêm n từ vào Sổ từ vựng".
+- Menu và Ctrl K có lại mục Sổ từ vựng (`mockups/_chung/rise.js`); sửa chữ ở A, B02, B08, C04, mục lục.
+- `tasks/hoc-vien/B11-so-tu-vung.md` viết lại (HV-TV-5 đến 8); ghi chú trong kế hoạch, báo cáo, README.
+- Kiểm tra Playwright: 36 trang, 109 trạng thái, không lỗi JS, không link hỏng; thử bấm Highlight, Note (lưu, mở lại), thêm vào sổ, xóa từ, xuất.
+
+**Lưu ý kỹ thuật:** chữ có note dùng class `inote` (không dùng `note` vì trùng class khung thông báo trong `rise.css`).
 
 **Mặc định agent tự đặt, chủ dự án chưa duyệt:**
-- Chọn từ chỉ có ở chế độ đọc và kết quả nghe chép, không có trong phòng thi tính giờ.
-- Danh sách từ đã chọn giữ lại giữa các bài cho tới khi xuất; xuất xong thì làm trống.
-- Email gửi tới địa chỉ tài khoản, không cho nhập địa chỉ khác.
+- Note đóng khi chưa gõ gì thì bỏ luôn phần tô.
+- Xóa một từ khỏi sổ làm ngay, có Hoàn tác; xuất thì có hộp xác nhận.
+- Trùng từ đã có trong sổ thì không thêm, báo "đã có trong sổ".
 
-`docs/LUONG_HOAT_DONG.md` và `docs/PHAM_VI_DA_QUET.md` mô tả website hiện tại nên giữ nguyên phần Sổ từ vựng.
+## 12. Tóm tắt cho phiên sau (cuối phiên 15/12/2026)
+- **Nhánh làm việc của phiên này:** `claude/blissful-wright-3yni6u` (nối tiếp `claude/exciting-bell-7du7m6`, đã gồm toàn bộ việc cũ). Phiên mới dùng nhánh được giao trong phiên đó; nếu nhánh mới tách từ `main` hoặc nhánh cũ, fetch và gộp nhánh này trước. Không tạo PR nếu chủ dự án không yêu cầu.
+- **Link riêng tư mockup:** đã đăng lại sau mọi thay đổi (artifact "Mockup vòng 1 · website học IELTS", tìm bằng `list_artifacts` từ khóa "Mockup vòng 1"). Cách dựng bản link ở mục 9. `chung/rise.js` bản link khác bản repo ở 2 chỗ: dòng chú thích đầu bỏ "RISE IELTS", và logo dùng `aria-label="Về trang tổng quan"` với chữ tạm `LOGO`.
+- **Đã chốt trong phiên:** toàn bộ câu hỏi Nghe chép (mục 10), Sổ từ vựng bản cuối (mục 11).
+- **Còn chờ chủ dự án:** 3 mặc định ở cuối mục 11; duyệt mockup vòng 1 từng trang (mục 9 "Còn mở trong mockup").
+- **Việc còn mở khác:** xem mục 7 (đáp án mở khóa và luyện dịch, đồng hồ 04:56, ảnh thao tác giáo viên, branding vòng 3, chuyển repo sang riêng tư).
+- **Cách kiểm tra lại mockup:** mở từng `mockups/*/index.html` bằng Playwright (file://), đi qua mọi trạng thái trong JSON `#mock`, bắt lỗi JS, kiểm link `file:` tồn tại, nút nào cũng có tên.

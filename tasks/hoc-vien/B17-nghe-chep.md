@@ -25,7 +25,7 @@
   - Câu Chưa hoàn thành tính **0 điểm**. Cuối bài có nút **"Làm lại các câu chưa hoàn thành"**; làm đúng thì câu chuyển thành Hoàn thành, kết quả vẫn ghi số gợi ý đã dùng.
   - Bỏ qua không hỏi xác nhận (giữ nhịp bàn phím), thông báo có nút Hoàn tác.
 - `HV-NC-5` (P1) Thanh tiến độ theo câu (hoàn thành, chưa hoàn thành, chưa làm), lưu tự động sau mỗi câu và cả số lần nghe, thoát rồi làm tiếp được.
-- `HV-NC-6` (P1) Màn hình kết quả: số câu hoàn thành so với ngưỡng đạt (hoàn thành ≥ 80% số câu là Đạt, dưới mức này bài ghi **Chưa hoàn thành**), bảng từng câu (kết quả, số lần nghe, số gợi ý), danh sách từ hay chép sai, nút "Làm lại các câu chưa hoàn thành"; ô tích từng từ hay sai và nút "Xuất các từ đã chọn qua email" (thay cho Sổ từ vựng đã bỏ).
+- `HV-NC-6` (P1) Màn hình kết quả: số câu hoàn thành so với ngưỡng đạt (hoàn thành ≥ 80% số câu là Đạt, dưới mức này bài ghi **Chưa hoàn thành**), bảng từng câu (kết quả, số lần nghe, số gợi ý), danh sách từ hay chép sai, nút "Làm lại các câu chưa hoàn thành"; ô tích từng từ hay sai và nút "Thêm các từ đã chọn vào Sổ từ vựng" (B11).
 - `HV-NC-7` (P2) Thoát và nộp sớm có hộp xác nhận, nói rõ bài đã lưu và câu chưa làm tính Chưa hoàn thành (0 điểm).
 
 **Chủ dự án đã duyệt:** bỏ qua không hỏi xác nhận; khi làm lại, lượt nghe của câu tính lại từ 0.

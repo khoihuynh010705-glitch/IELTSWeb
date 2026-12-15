@@ -41,7 +41,7 @@ Mỗi người hoặc agent nhận **một dòng** để không đè file của 
 | B8 | [Chi tiết đề](tasks/hoc-vien/B08-chi-tiet-de.md) | `/student/practice/:id` |
 | B9 | [Phòng thi](tasks/hoc-vien/B09-phong-thi.md) | `/student/exam/:id` |
 | B10 | [Kết quả thi](tasks/hoc-vien/B10-ket-qua-thi.md) | `/student/exam/:id/result` |
-| B11 | [Sổ từ vựng](tasks/hoc-vien/B11-so-tu-vung.md) (**bỏ trang**, thay bằng chọn từ rồi xuất email) | `/student/vocab-notebook` |
+| B11 | [Sổ từ vựng](tasks/hoc-vien/B11-so-tu-vung.md) (**làm lại gọn**: kho từ, xuất Google Sheet) | `/student/vocab-notebook` |
 | B12 | [Gia hạn](tasks/hoc-vien/B12-gia-han.md) | `/student/extensions` |
 | B13 | [Điểm phạt](tasks/hoc-vien/B13-diem-phat.md) | `/student/penalties` |
 | B14 | [Thông báo](tasks/hoc-vien/B14-thong-bao.md) | `/student/notifications` |
@@ -71,7 +71,7 @@ Mỗi người hoặc agent nhận **một dòng** để không đè file của 
 | C17 | [Soạn bài nghe chép](tasks/giao-vien/C17-soan-nghe-chep.md) (mới) | `/teacher/question-bank/dictation/new` (gợi ý) |
 
 ## Các việc phụ thuộc nhau (báo nhau trước khi làm)
-- **B5, B6, B12, B13:** menu rút còn 4 mục nên Gia hạn và Điểm phạt chuyển vào trang Bài tập. Giao chung một agent, hoặc thống nhất bố cục trước.
+- **B5, B6, B12, B13:** menu rút còn 5 mục nên Gia hạn và Điểm phạt chuyển vào trang Bài tập. Giao chung một agent, hoặc thống nhất bố cục trước.
 - **B2, B3, B4:** trang Khóa học bị bỏ khỏi menu, thông tin khóa chuyển lên Tổng quan và Lịch học.
 - **C5, C11, C2:** trạng thái khóa tự tính theo ngày ảnh hưởng cả sửa khóa, giao bài và lịch dạy.
 - **C7, C8, C9:** kho đề, soạn đề, xem trước đề dùng chung phiên bản đề và quy tắc xuất bản/gỡ xuất bản.

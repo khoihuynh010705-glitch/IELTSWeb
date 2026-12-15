@@ -175,7 +175,7 @@ Ngày đánh giá: 15/12/2026 · Khung hình 1440×900 · Tài khoản: học vi
 - **Đáp án bị khóa:** giữ khung khóa, ghi cụ thể "Còn thiếu 1 câu đúng để mở đáp án".
 
 ### B11. Sổ từ vựng `/student/vocab-notebook`
-> **Cập nhật 15/12/2026: chủ dự án chốt bỏ trang này.** Thay bằng chọn từ rồi xuất qua email, xem `tasks/hoc-vien/B11-so-tu-vung.md`. Các mục dưới đây không còn áp dụng.
+> **Cập nhật 15/12/2026: chủ dự án chốt làm lại gọn.** Sổ từ vựng chỉ là kho từ (thêm bằng menu bôi đen Highlight · Note · Sổ từ vựng) và nút Xuất ra Google Sheet. Xem `tasks/hoc-vien/B11-so-tu-vung.md`. Các mục dưới đây không còn áp dụng.
 
 **Lỗi / chưa ổn**
 - `HV-TV-1` (P2) Khi chưa có từ nào: vẫn hiện 3 thẻ số 0, nhãn "Cần ôn tập", "0%", cùng ô tìm và bộ lọc. Tiêu đề "Chưa có từ vựng nào phù hợp" lại là câu dành cho lúc lọc không ra kết quả.

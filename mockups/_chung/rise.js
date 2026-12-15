@@ -68,13 +68,13 @@ const go=(code,hash='')=>`../${F[code]}/index.html${hash?'#'+hash:''}`;
 
 const ROLE={
 hv:{name:'Lê Minh Anh',portal:'Cổng học viên',
-  nav:[[null,[['B02','Tổng quan','grid'],['B05','Bài tập','clip',1],['B07','Luyện thi','target'],['B03','Lịch học','cal']]]],
+  nav:[[null,[['B02','Tổng quan','grid'],['B05','Bài tập','clip',1],['B07','Luyện thi','target'],['B03','Lịch học','cal'],['B11','Sổ từ vựng','book']]]],
   menu:[['B16','Hồ sơ','user'],['B15','Góp ý ẩn danh','msg']],
   bell:[['B06','Bài tập sắp hết hạn: Reading 01 · Rooftop farming','Hạn 10:23 16/12. Bạn đang có 4/8 câu, cần 6/8 để đạt.','Hôm nay, 10:00','clock',1],
         ['B06','Đã gia hạn Reading 01 · Rooftop farming','Hạn mới 10:23 16/12/2026. Điểm phạt trễ hạn đã được gỡ.','Hôm nay, 10:22','check',1],
         ['B03','Lịch học khóa IR221226','Buổi đầu tiên: Thứ 3, 22/12 lúc 21:00.','Hôm qua, 09:15','cal',0]],
   bellAll:'B14',
-  cmd:[['Trang',[['B02','Tổng quan','grid'],['B05','Bài tập','clip'],['B07','Luyện thi','target'],['B03','Lịch học','cal'],['B14','Thông báo','bell'],['B13','Điểm phạt','shield'],['B12','Xin gia hạn','clock'],['B16','Hồ sơ','user'],['B15','Góp ý ẩn danh','msg']]],
+  cmd:[['Trang',[['B02','Tổng quan','grid'],['B05','Bài tập','clip'],['B07','Luyện thi','target'],['B03','Lịch học','cal'],['B11','Sổ từ vựng','book'],['B14','Thông báo','bell'],['B13','Điểm phạt','shield'],['B12','Xin gia hạn','clock'],['B16','Hồ sơ','user'],['B15','Góp ý ẩn danh','msg']]],
        ['Bài tập',[['B06','Reading 01 · Rooftop farming','clip','Cần làm lại · hạn 16/12'],['B06','Reading 02 · Coral reefs','clip','Chưa làm · hạn 18/12'],['B17','Nghe chép · Campus tour','clip','Chưa làm · hạn 17/12'],['B05','Listening 01 · Campus tour','clip','Sắp mở 19/12']]],
        ['Đề luyện thi',[['B08','Reading 03 · Urban heat islands','target','Độ khó: band 6.5'],['B08','Reading 04 · Sleep and memory','target','Độ khó: band 7.0'],['B08','Reading Full Test 01','target','3 passage · 40 câu']]]]},
 gv:{name:'Trần Thu Hà',portal:'Cổng giảng viên',
