@@ -1,8 +1,8 @@
 # HANDOFF — Đánh giá UI/UX website RISE IELTS
 
-Cập nhật: 15/12/2026 · Nhánh: `claude/laughing-davinci-7vi8qu` (repo `khoihuynh010705-glitch/IELTSWeb`)
+Cập nhật: 15/12/2026 (lần 2) · Nhánh: `claude/pensive-pascal-zt72np` (repo `khoihuynh010705-glitch/IELTSWeb`; nhánh `claude/laughing-davinci-7vi8qu` giữ bản handoff cũ)
 
-> Phiên mới: đọc file này trước, rồi mở 2 file trong mục 3. Không cần đánh giá lại từ đầu.
+> Phiên mới: đọc file này, rồi `README.md` (mục lục và bảng phân công), rồi `docs/BOI_CANH.md`. Không cần đánh giá lại từ đầu.
 
 ## 1. Bối cảnh
 - **Website:** https://riseielts.com, hệ thống học IELTS có 2 vai:
@@ -15,6 +15,16 @@ Cập nhật: 15/12/2026 · Nhánh: `claude/laughing-davinci-7vi8qu` (repo `khoi
 - **Phạm vi chủ dự án yêu cầu:** chỉ màn hình laptop (đã đánh giá ở 1440×900), không đánh giá điện thoại.
 - **Ngôn ngữ làm việc:** tiếng Việt.
 
+
+## 0. Tình trạng hiện tại và kế hoạch 3 vòng (mới)
+- **Đã xong:** đánh giá toàn bộ UI/UX; kế hoạch tách thành **33 file nhiệm vụ** (`tasks/00-sua-chung.md`, `tasks/hoc-vien/B01–B16`, `tasks/giao-vien/C01–C16`) để giao nhiều agent; **49 + 13 ảnh chụp** 1440×900 (`screenshots/`), văn bản từng trang (`snapshots/`), mô tả luồng từng bước (`docs/LUONG_HOAT_DONG.md`, gồm phòng thi).
+- **Chủ dự án không có mã nguồn website.** IT/đơn vị làm web giữ. Quy trình đã thống nhất (chi tiết `docs/VONG_LAM_VIEC.md`):
+  1. **Vòng 1, mockup:** agent dựng giao diện đề xuất cho từng trang (HTML tĩnh, `mockups/<mã trang>/`) để chủ dự án xem thử. **Chưa bắt đầu.** Chủ dự án nói "khoan hãy sửa, chỉ lưu lại"; chỉ bắt đầu khi họ yêu cầu.
+  2. **Vòng 2:** chủ dự án gửi báo cáo và mockup cho IT sửa thật. Báo cáo đã đăng thành trang riêng tư (xem mục 3, xin link từ chủ dự án nếu cần).
+  3. **Vòng 3, branding:** chỉnh hình ảnh sát nhận diện RISE, **làm sau cùng**, khi chức năng và UX đã xong. Cần chủ dự án cung cấp logo, màu, phông chữ (đặt vào `branding/`).
+- **Repo đang công khai.** Email trong ảnh và file văn bản đã được thay bằng `email@example.com`; mật khẩu không lưu. Khi thêm ảnh mới phải che email trước (xem cách làm: thay chữ trong trang bằng script trước khi chụp).
+- **Việc gợi ý đầu tiên khi được yêu cầu:** làm `tasks/00-sua-chung.md` (thành phần dùng chung) rồi chia trang theo bảng trong `README.md`.
+
 ## 2. Đã làm
 1. Xem toàn bộ 25 trang học viên và 33 trang giáo viên, chụp ảnh và lưu cấu trúc trang.
 2. Thao tác thật, có sự cho phép của chủ dự án:
@@ -24,12 +34,14 @@ Cập nhật: 15/12/2026 · Nhánh: `claude/laughing-davinci-7vi8qu` (repo `khoi
    - mở các hộp thoại;
    - dùng chế độ tối, ô tìm nhanh Ctrl K, thu gọn menu.
 3. Viết kế hoạch sửa theo từng trang và báo cáo đề xuất dạng bảng (mục 3).
+4. Tách kế hoạch thành file nhiệm vụ theo trang, chụp ảnh lại toàn bộ (học viên 27 ảnh, giáo viên 24 ảnh, 13 ảnh phòng thi và chế độ đọc), viết mô tả luồng. Phòng thi: Highlight và "Chữ lớn hơn" hoạt động (phải bật Highlight trước); thoát phòng thi không hỏi xác nhận.
 
 ## 3. File kết quả (trong repo)
 | File | Nội dung |
 |---|---|
 | `KE_HOACH_CHINH_SUA_UIUX.md` | Kế hoạch chi tiết: A = sửa chung cho toàn website, B = từng trang học viên, C = từng trang giáo viên, D = 3 đợt sửa kèm tiêu chí nghiệm thu. Mỗi vấn đề có mã (`HV-PT-1`, `GV-KD-5`…). |
 | `BAO_CAO_DE_XUAT_UIUX.md` | Báo cáo nhìn từ phía người dùng, dạng bảng (vấn đề, mô tả, hướng giải quyết, độ phức tạp): 13 lỗi P0, H1–H31 rút gọn phía học viên, G1–G17 rút gọn phía giáo viên, C1–C11 sửa chung, lộ trình 5 giai đoạn. |
+| `README.md`, `docs/`, `tasks/`, `screenshots/`, `snapshots/` | Mục lục, bối cảnh, luồng hoạt động, nhiệm vụ theo trang, ảnh, văn bản trang (xem mục 0). |
 | `HANDOFF.md` | File này. |
 
 ## 4. Quyết định chủ dự án đã chốt
@@ -50,6 +62,7 @@ Cập nhật: 15/12/2026 · Nhánh: `claude/laughing-davinci-7vi8qu` (repo `khoi
   - thêm lượt nộp #6 cho bài tập "Huhu (v3) (v5) (12/12/2026)";
   - thêm từ "tiếng" vào sổ từ vựng.
 - **Giáo viên:** đề `6b20b716…` bị xuất bản (v6), sau đó thành v7 khi thử "Lưu bản nháp".
+- **Học viên Demo 1, ngày 15/12 (lượt chụp phòng thi):** thêm **1 lượt làm bài đang dở, chưa nộp** (mã `6b210b2feec531b98e80f001`; đáp án NOT GIVEN, gắn cờ, có highlight). Không có thay đổi nào khác.
 
 ## 6. Phát hiện quan trọng nhất (để nhớ nhanh)
 - **Giờ lệch 7 tiếng (giờ UTC)** ở phòng thi và trang kết quả. Ngày dạng máy "2026-12-13T06:00:00+07:00" trong thông báo.
@@ -60,14 +73,17 @@ Cập nhật: 15/12/2026 · Nhánh: `claude/laughing-davinci-7vi8qu` (repo `khoi
 - **Chữ hệ thống lọt ra giao diện:** "Chào 1,", "NOT_GIVEN", câu tiếng Anh kèm mã ID ở trang điểm phạt.
 
 ## 7. Việc còn mở / bước tiếp theo
-- [ ] Hỏi chủ dự án vị trí **mã nguồn** website, để bắt đầu sửa theo lộ trình (giai đoạn 1: lỗi P0).
-- [ ] Kiểm tra phần **đáp án mở khóa, luyện dịch, chấm bài dịch.** Cần một đề có đáp án đúng; hỏi chủ dự án trước khi sửa đề.
-- [ ] Kiểm tra bằng tay: công cụ **Highlight** và **"Chữ lớn hơn"** trong phòng thi có hoạt động không (lúc thử tự động không thấy tác dụng).
-- [ ] Kiểm tra vì sao **đồng hồ phòng thi** chỉ còn 04:56 khi vào từ bài tập (đề 20 phút).
-- [ ] Tùy chọn: đăng báo cáo thành trang web riêng tư để chia sẻ (chủ dự án chưa yêu cầu).
+- [x] ~~Hỏi vị trí mã nguồn~~ → **không có**, chuyển IT sửa (mục 0).
+- [x] ~~Highlight và "Chữ lớn hơn"~~ → hoạt động; chỉ cần bật Highlight trước.
+- [ ] Vòng 1: dựng mockup theo `tasks/` khi chủ dự án yêu cầu (bắt đầu từ `tasks/00-sua-chung.md`).
+- [ ] Kiểm tra **đáp án mở khóa, luyện dịch, chấm bài dịch.** Cần một đề có đáp án đúng; hỏi chủ dự án trước khi sửa đề.
+- [ ] Đồng hồ phòng thi chỉ còn 04:56 khi vào từ **bài tập** (đề 20 phút), trong khi vào từ luyện tự do hiện 19:58: chưa rõ nguyên nhân, cần IT xác nhận. Chưa chụp phòng thi vào từ bài tập.
+- [ ] Chưa chụp các thao tác ghi dữ liệu thật phía giáo viên (báo lỗi form trống ở Giao bài, Tạo khóa, Tạo đề; hộp thoại xóa đề). Hỏi chủ dự án trước.
+- [ ] Vòng 3 branding: chờ chủ dự án cung cấp bộ nhận diện.
+- [ ] Cân nhắc chuyển repo sang riêng tư.
 
 ## 8. Lưu ý cho phiên mới
-- Commit lên nhánh `claude/laughing-davinci-7vi8qu`. Không tạo PR nếu chủ dự án không yêu cầu.
+- Commit lên nhánh `claude/pensive-pascal-zt72np` (hai nhánh từng trùng nhau ở commit `d8583eb`). Không tạo PR nếu chủ dự án không yêu cầu.
 - Không ghi mật khẩu vào repo hay file nào.
 - Hỏi trước khi thao tác làm thay đổi dữ liệu thật: xuất bản, xóa, giao bài, gia hạn, đổi mật khẩu.
-- Ảnh chụp màn hình của lần đánh giá nằm trong thư mục tạm của phiên cũ và **đã mất**. Muốn có ảnh thì chụp lại.
+- Ảnh của lần đánh giá đầu đã mất; bộ ảnh mới nằm trong `screenshots/`. Chụp lại cần mật khẩu hai tài khoản thử (hỏi chủ dự án; mật khẩu từng được gửi trong chat nên nên đổi). Script chụp dùng Playwright có sẵn, khung 1440×900, giờ `Asia/Ho_Chi_Minh`; nhớ che email trước khi chụp.
