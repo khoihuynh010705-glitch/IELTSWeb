@@ -50,7 +50,7 @@
       <div class="field"><label for="han">Hạn nộp<span class="req" aria-hidden="true">*</span></label><div class="dp" data-id="han" data-req="1" data-value="2026-12-18T23:59" data-min="2026-12-15T21:00" data-base="2026-12-15T23:59" data-quick="1,3,7"></div></div>
     </div>
     <div class="grid-h">
-      <div class="field" id="f-ng"><label for="ng">Ngưỡng đạt</label><select class="inp" id="ng"><option>≥ 60%</option><option selected>≥ 70%</option><option>≥ 80%</option></select></div>
+      <div class="field" id="f-ng"><label for="ng">Ngưỡng đạt</label><p class="inp" id="ng" style="display:flex;align-items:center;background:var(--bg2,#f4f4f6)">≥ 70% · cố định cho mọi bài</p><p class="hint">Quy định trung tâm: bài chỉ tính Hoàn thành khi đạt từ 70%. Giáo viên không đổi được.</p></div>
       <div class="field"><label for="lt">Số lượt làm tối đa</label><select class="inp" id="lt"><option>1</option><option>3</option><option selected>Không giới hạn</option></select></div>
     </div>
     <div class="row end" style="margin-top:8px"><a class="btn ghost" href="../C12-bai-tap-da-giao/index.html">Hủy</a><button class="btn" type="submit">Giao bài</button></div>
@@ -68,11 +68,11 @@
 window.pageInit=R=>{
   const DE={de:[['Reading 02 · Coral reefs','13 câu · 20 phút · band 6.0'],['Reading 03 · Urban heat islands','13 câu · 20 phút · band 6.5'],['Listening 01 · Campus tour','10 câu · 15 phút'],['Reading Full Test 01','3 passage · 40 câu · 60 phút']],
     dich:[['Rooftop farming, đoạn C','86 từ · bạn chấm tay'],['Coral reefs, đoạn A','112 từ · bạn chấm tay']],
-    nc:[['Nghe chép · Campus tour','8 câu · 1 phút 12 giây · đạt khi hoàn thành ≥ 80% số câu'],['Nghe chép · Library orientation','10 câu · 1 phút 40 giây · nháp, chưa giao được']]};
+    nc:[['Nghe chép · Campus tour','8 câu · 1 phút 12 giây · đạt khi hoàn thành ≥ 70% số câu'],['Nghe chép · Library orientation','10 câu · 1 phút 40 giây · nháp, chưa giao được']]};
   const $=id=>document.getElementById(id);let auto=true;
   const typ=()=>document.querySelector('[name=loai]:checked').value;
   const fill=()=>{const t=typ();$('de-list').innerHTML=DE[t].map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('');const m=DE[t].find(d=>d[0]===$('de').value);$('pv').innerHTML=m?`<span>${m[1]}</span><a class="link" href="${t==='nc'?'../B17-nghe-chep/index.html':'../C09-xem-truoc-de/index.html'}">Xem trước</a>`:'';
-    $('ng').innerHTML=t==='nc'?'<option>≥ 70% số từ</option><option selected>≥ 80% số từ</option><option>≥ 90% số từ</option>':t==='dich'?'<option selected>Bạn chấm đạt hoặc chưa đạt</option>':'<option>≥ 60%</option><option selected>≥ 70%</option><option>≥ 80%</option>';
+    $('ng').textContent=t==='nc'?'≥ 70% số câu chép đúng · cố định':t==='dich'?'≥ 70% điểm giáo viên chấm (từ 7/10) · cố định':'≥ 70% số câu đúng · cố định';
     if(auto){const mo=$('mo').value.split(' ')[0]||'';$('tt').value=$('de').value?`${t==='dich'?'Dịch bài · ':''}${$('de').value}${t==='dich'?'':''} · ${mo.slice(0,5)}`:''}};
   document.querySelectorAll('[name=loai]').forEach(r=>r.onchange=()=>{$('de').value='';auto=true;fill()});
   $('de').addEventListener('input',fill);$('f').addEventListener('change',e=>{if(e.target.id==='mo')fill()});

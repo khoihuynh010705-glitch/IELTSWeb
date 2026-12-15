@@ -216,3 +216,11 @@ Chủ dự án gửi cuối phiên trước, mở đầu bằng "B. Xây dựng 
 - **Còn chờ chủ dự án:** 3 mặc định ở cuối mục 11; duyệt mockup vòng 1 từng trang (mục 9 "Còn mở trong mockup").
 - **Việc còn mở khác:** xem mục 7 (đáp án mở khóa và luyện dịch, đồng hồ 04:56, ảnh thao tác giáo viên, branding vòng 3, chuyển repo sang riêng tư).
 - **Cách kiểm tra lại mockup:** mở từng `mockups/*/index.html` bằng Playwright (file://), đi qua mọi trạng thái trong JSON `#mock`, bắt lỗi JS, kiểm link `file:` tồn tại, nút nào cũng có tên.
+
+## 13. Quy định cốt lõi về bài tập (chủ dự án chốt 15/12/2026, phiên 7)
+- Bài tập giao mỗi ngày là **bắt buộc**.
+- Không kịp hạn thì học viên gửi **đơn xin nộp muộn**: tối đa **3 lượt mỗi tháng**, duyệt tự động nếu còn lượt. **Không có đơn xin bỏ bài.**
+- Bài chỉ tính **Hoàn thành khi đạt ≥ 70%**, cố định cho mọi loại bài (Luyện đề, Dịch bài: từ 7/10 điểm, Nghe chép: ≥ 70% số câu, thay cho 80% trước đây). Giáo viên không đổi ngưỡng ở C11.
+- Quá hạn mà không có đơn: +1 điểm phạt, bài vẫn nằm ở "Cần làm" cho tới khi đạt 70%.
+- Mockup đã đổi theo: toàn bộ chữ "gia hạn" thành "đơn xin nộp muộn" (B05, B06, B14, C01, C02, C04, C12, C14, C15, menu giáo viên); B05 có khung quy định đầu trang; C11 bỏ ô chọn ngưỡng; B17/C17/C07 đổi 80% thành 70%. Tên thư mục (B12-gia-han, C14-gia-han) giữ nguyên để không gãy link.
+- Link riêng tư chưa đăng lại sau thay đổi này.

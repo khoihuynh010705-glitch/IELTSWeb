@@ -58,7 +58,7 @@
 <script>
 window.pageInit=R=>{
   const EV={22:[['s','21:00 Buổi 1 · IR221226','21:00 – 23:00 · IR221226 · 6 học viên · meet.google.com/abc-defg-hij']],25:[['s','21:00 Buổi 2 · IR221226','21:00 – 23:00 · IR221226 · meet.google.com/abc-defg-hij']],29:[['s','21:00 Buổi 3 · IR221226','21:00 – 23:00 · IR221226 · meet.google.com/abc-defg-hij']],
-    13:[['d','Hạn Reading 01','06:00 13/12 · 5/6 đã nộp']],16:[['d','Hạn mới Reading 01 (1 HV)','Lê Minh Anh được gia hạn tới 10:23 16/12']],17:[['d','Hạn Nghe chép · Campus tour','23:59 17/12 · 2/6 đã nộp']],18:[['d','Hạn Reading 02','23:59 18/12 · 1/6 đã nộp']]};
+    13:[['d','Hạn Reading 01','06:00 13/12 · 5/6 đã nộp']],16:[['d','Hạn mới Reading 01 (1 HV)','Lê Minh Anh được nộp muộn tới 10:23 16/12']],17:[['d','Hạn Nghe chép · Campus tour','23:59 17/12 · 2/6 đã nộp']],18:[['d','Hạn Reading 02','23:59 18/12 · 1/6 đã nộp']]};
   let h=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'].map(d=>`<div class="dh">${d}</div>`).join('');
   for(let i=0;i<35;i++){const d=i-0;const day=d===0?30:d;const out=d===0||d>31;const n=out?(d===0?30:d-31):d;
     const ev=(!out&&EV[n]||[]).map(e=>`<a class="ev ${e[0]==='d'?'dl':''}" href="${e[0]==='d'?'../C12-bai-tap-da-giao/index.html#ketqua':'#'}" ${e[0]==='s'?'onclick="event.stopPropagation();return false"':''}>${e[1]}<span class="tt" role="tooltip">${e[2]}</span></a>`).join('');

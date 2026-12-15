@@ -15,12 +15,12 @@
   <div class="head"><h1>Thông báo</h1><button class="btn ghost s" type="button" id="all">Đánh dấu tất cả đã đọc</button></div>
   <section class="card" style="padding:8px 0" id="list">
     <h2 class="grp-h">Hôm nay</h2>
-    <a class="ntf unread" href="../C14-gia-han/index.html"><span class="ic" data-ic="clock"></span><span><span class="t">Lê Minh Anh tự gia hạn Reading 01 · Rooftop farming</span><span class="d">Hạn mới 10:23 16/12/2026. Học viên đã dùng 1/3 lượt gia hạn tháng 12.</span></span><time datetime="2026-12-15T10:22" title="10:22 15/12/2026">6 giờ trước</time></a>
+    <a class="ntf unread" href="../C14-gia-han/index.html"><span class="ic" data-ic="clock"></span><span><span class="t">Lê Minh Anh gửi đơn nộp muộn Reading 01 · Rooftop farming</span><span class="d">Hạn mới 10:23 16/12/2026. Học viên đã dùng 1/3 lượt xin nộp muộn tháng 12.</span></span><time datetime="2026-12-15T10:22" title="10:22 15/12/2026">6 giờ trước</time></a>
     <a class="ntf unread" href="../C13-cham-bai-dich/index.html"><span class="ic" data-ic="lang"></span><span><span class="t">2 bản dịch chờ chấm</span><span class="d">Reading 01 · Rooftop farming, đoạn B và C.</span></span><time datetime="2026-12-15T09:40" title="09:40 15/12/2026">7 giờ trước</time></a>
     <div class="ntf unread" style="cursor:default"><span class="ic" data-ic="send"></span><span><span class="t">Nhắc giao bài tuần 21/12 – 27/12/2026</span><span class="d">Khóa IR221226 chưa có bài nào cho tuần sau. Nhắc lần 2, cập nhật lúc 08:00 hôm nay.</span>
       <span class="ntf-a"><a class="btn s" href="../C11-giao-bai/index.html">Giao bài ngay</a><button class="btn ghost s" type="button" onclick="this.closest('.ntf').remove();RISE.toast('Đã tắt nhắc cho tuần 21/12 – 27/12',{undo:()=>location.reload()})">Tắt nhắc tuần này</button></span></span><time datetime="2026-12-15T08:00" title="08:00 15/12/2026">8 giờ trước</time></div>
     <h2 class="grp-h">Hôm qua</h2>
-    <a class="ntf" href="../C12-bai-tap-da-giao/index.html#ketqua"><span class="ic" data-ic="clip"></span><span><span class="t">Reading 01 · Rooftop farming đã hết hạn chung</span><span class="d">5/6 học viên đã nộp, 2/6 đạt. 1 học viên còn hạn tới 16/12 do gia hạn.</span></span><time datetime="2026-12-13T06:00" title="06:00 13/12/2026">2 ngày trước</time></a>
+    <a class="ntf" href="../C12-bai-tap-da-giao/index.html#ketqua"><span class="ic" data-ic="clip"></span><span><span class="t">Reading 01 · Rooftop farming đã hết hạn chung</span><span class="d">5/6 học viên đã nộp, 2/6 đạt. 1 học viên còn hạn tới 16/12 do có đơn nộp muộn.</span></span><time datetime="2026-12-13T06:00" title="06:00 13/12/2026">2 ngày trước</time></a>
     <h2 class="grp-h">Trước đó</h2>
     <a class="ntf" href="../C05-khoa-hoc/index.html"><span class="ic" data-ic="check"></span><span><span class="t">Khóa IR221226 đã được duyệt</span><span class="d">Khóa tự chuyển sang Đang hoạt động ngày 22/12/2026.</span></span><time datetime="2026-12-08T14:30" title="14:30 08/12/2026">7 ngày trước</time></a>
   </section>
@@ -29,7 +29,7 @@
 <script type="application/json" id="mock">{"code":"C15","name":"Thông báo giáo viên","states":[["ready","Có thông báo"]],
 "applied":[["GV-TB-1 / A-2","Không còn \"2026-12-16T10:23:00+07:00\" hay \"(2026-12-15 – 2026-12-21)\". Giờ tương đối, rê chuột thấy giờ đầy đủ; khoảng ngày viết 21/12 – 27/12/2026."],
 ["GV-TB-2","Hai lời nhắc giao bài gộp thành một, ghi \"Nhắc lần 2, cập nhật lúc 08:00\" thay vì tạo thông báo mới. Lời nhắc có nút \"Giao bài ngay\" và \"Tắt nhắc tuần này\"."],
-["Hạn mức gia hạn","Bỏ nhãn \"Hạn mức tự gia hạn: 3 lượt/tháng\" lạc chỗ; số lượt đã dùng nằm ngay trong thông báo gia hạn và ở trang Gia hạn."],
+["Hạn mức đơn nộp muộn","Bỏ nhãn \"Hạn mức đơn nộp muộn: 3 lượt/tháng\" lạc chỗ; số lượt đã dùng nằm ngay trong thông báo đơn nộp muộn và ở trang Đơn nộp muộn."],
 ["Giống HV-TB","Nhóm theo ngày, bấm cả thẻ để mở, loại thông báo thể hiện bằng biểu tượng."]]}</script>
 <script>window.pageInit=R=>{document.getElementById('all').onclick=()=>{document.querySelectorAll('#list .unread').forEach(x=>x.classList.remove('unread'));R.toast('Đã đánh dấu tất cả là đã đọc')}};</script>
 <script src="../_chung/rise.js"></script>
