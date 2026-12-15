@@ -12,7 +12,7 @@ Ngày đánh giá: 15/12/2026 · Khung hình 1440×900 · Tài khoản: học vi
 ## Phạm vi đã kiểm tra
 
 - **Học viên, tất cả trang:**
-  - Đã làm và nộp 3 lượt luyện thi và 1 lượt bài tập trong phòng thi CBT.
+  - Đã làm và nộp 2 lượt luyện thi và 1 lượt bài tập trong phòng thi CBT.
   - Đã thử công cụ Highlight, cỡ chữ, chia khung, gắn cờ, hộp xác nhận nộp bài.
   - Đã thử chế độ Đọc & Học từ vựng: lưu 1 từ, mở hộp thoại xóa rồi hủy.
   - Đã thử ô tìm nhanh Ctrl K, chế độ tối, thu gọn menu, đăng xuất.
@@ -28,7 +28,7 @@ Ngày đánh giá: 15/12/2026 · Khung hình 1440×900 · Tài khoản: học vi
 
 ### Dữ liệu đã thay đổi trong lúc kiểm tra
 - **Học viên Demo 1:**
-  - Thêm 3 lượt luyện thi đề "Huhu (v3) (v5)", đều 0%.
+  - Thêm 2 lượt luyện thi đề "Huhu (v3) (v5)", đều 0%.
   - Thêm lượt nộp #6 cho bài tập "Huhu (v3) (v5) (12/12/2026)".
   - Thêm 1 từ "tiếng" vào sổ từ vựng.
 - **Giáo viên:** đề "Huhu (v3) (v5) (v6)" (mã `6b20b716…`) **đã bị xuất bản**. Nút "Xuất bản" không hỏi xác nhận, xem `GV-KD-3`. Thử gỡ bằng "Lưu bản nháp" thì đề vẫn ở trạng thái xuất bản, chỉ tăng lên v7 (xem `GV-SD-5`). Hiện học viên thấy đề này trong Thư viện luyện thi. Giao diện không có cách gỡ xuất bản (xem `GV-KD-5`), chỉ còn cách xóa đề.
